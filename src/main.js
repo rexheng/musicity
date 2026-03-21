@@ -54,28 +54,6 @@ import { CameraController } from "./camera-controller.js";
       font: 11px 'Courier New', monospace; color: #999;
       z-index: 10; display: none; white-space: pre;
     }
-    #splash {
-      position: fixed; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 14px;
-      background: #0d1117; color: #c9d1d9; font-family: 'Press Start 2P', 'Courier New', monospace;
-      z-index: 100;
-    }
-    #splash h1 { font-size: 18px; letter-spacing: 2px; line-height: 1.6; text-align: center; }
-    #splash p { font-size: 10px; color: #7d8590; line-height: 1.8; text-align: center; }
-    #vibe-input {
-      font: 14px 'Press Start 2P', monospace; background: #161b22; color: #e6edf3;
-      border: 2px solid #30363d; padding: 12px 16px; width: 400px; max-width: 90vw;
-      text-align: center; outline: none; border-radius: 4px;
-    }
-    #vibe-input:focus { border-color: #58a6ff; }
-    #vibe-input::placeholder { color: #484f58; font-size: 9px; }
-    #vibe-go {
-      font: 12px 'Press Start 2P', monospace; background: #238636; color: #fff;
-      border: none; padding: 10px 24px; cursor: pointer; border-radius: 4px;
-    }
-    #vibe-go:hover { background: #2ea043; }
-    #vibe-go:disabled { background: #21262d; color: #484f58; cursor: wait; }
-    #vibe-status { font-size: 9px; color: #7d8590; min-height: 16px; }
     #key-selector { position: fixed; top: 8px; right: 8px; z-index: 20; display: flex; gap: 4px; }
     #key-selector select { font: 10px 'Press Start 2P', monospace; background: rgba(0,0,0,0.7); color: #c9d1d9; border: 1px solid rgba(255,255,255,0.15); padding: 6px 8px; cursor: pointer; outline: none; }
     #reward-toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 30; pointer-events: none; text-align: center; opacity: 0; transition: opacity 0.5s; }
@@ -172,14 +150,6 @@ import { CameraController } from "./camera-controller.js";
     </div>
     <div id="cam-mode"></div>
     <div id="cam-toast"></div>
-    <div id="splash">
-      <h1>VOXEL MUSIC<br>CITY</h1>
-      <p>describe the vibe</p>
-      <input id="vibe-input" type="text" placeholder="dark synthwave, jazz noir, studio ghibli..." autocomplete="off" />
-      <button id="vibe-go">ENTER THE VIBE</button>
-      <div id="vibe-status"></div>
-      <p>keyboard = piano (Z-M, Q-P) | MIDI supported<br>C = camera mode | ESC = reset | &#96; = hud | F11 = fullscreen</p>
-    </div>
   `;
 })();
 
