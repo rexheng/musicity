@@ -5,7 +5,6 @@ import { UnrealBloomPass } from "https://cdn.jsdelivr.net/npm/three@0.162.0/exam
 import { OutputPass } from "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/postprocessing/OutputPass.js";
 
 import {
-  TOTAL_SLOTS,
   RINGS,
   DAY_SUN,
   NIGHT_SUN,
@@ -280,9 +279,9 @@ async function init() {
       bloomPass.threshold = THREE.MathUtils.lerp(0.9, 0.6, np);
     }
 
-    const progress = Math.min(1, growth.placed / TOTAL_SLOTS);
-    const camRadius = 15 + progress * 30;
-    const camHeight = 8 + progress * 22;
+    const progress = Math.min(1, growth.placed / 40);
+    const camRadius = 30 + progress * 35;
+    const camHeight = 18 + progress * 25;
     const camAngle = growth.elapsed * 0.04;
     camera.position.set(
       Math.sin(camAngle) * camRadius,
@@ -315,7 +314,7 @@ async function init() {
         `Notes: ${music.noteCount}`,
         `Chord: ${music.chordName || "-"}`,
         `Vel: ${Math.round(music.velocity)}`,
-        `Placed: ${growth.placed}/${TOTAL_SLOTS}`,
+        `Placed: ${growth.placed}`,
         `Ring: ${growth.ringIdx}/${RINGS.length}`,
         `T: ${growth.elapsed.toFixed(1)}s`,
         `Night: ${(np * 100).toFixed(0)}%`,
