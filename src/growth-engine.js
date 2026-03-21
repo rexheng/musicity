@@ -12,7 +12,24 @@ import { Tonal } from "./music-analyzer.js";
 import { DISCOVERY_STRUCTURES } from "./structure-library.js";
 import { selectRandom } from "./environments/index.js";
 
-const MAX_OVERLAP_BLOCKS = 6; // max bounding-box overlap area allowed
+const MIN_GAP = 3; // minimum blocks of empty space between structures
+
+// Rotate blocks 0°/90°/180°/270° around origin (y-axis)
+function rotateBlocks(blocks, rotation) {
+  if (rotation === 0) return blocks;
+  return blocks.map((b) => {
+    switch (rotation) {
+      case 1:
+        return { x: -b.z, y: b.y, z: b.x, type: b.type }; // 90°
+      case 2:
+        return { x: -b.x, y: b.y, z: -b.z, type: b.type }; // 180°
+      case 3:
+        return { x: b.z, y: b.y, z: -b.x, type: b.type }; // 270°
+      default:
+        return b;
+    }
+  });
+}
 
 export class GrowthEngine {
   constructor(world, cascade, weather, fireworks, scene) {
@@ -157,66 +174,57 @@ export class GrowthEngine {
     this._checkMilestones();
   }
 
-  // Try the natural slot position first. If it overlaps too much,
-  // try small offsets. Returns {x, z} or null.
+  // Find a position with MIN_GAP clearance from all existing structures
   _findValidPosition(ring) {
     const basePos = this._slotPos(this.ringIdx, this.slotIdx);
 
-    // Test base position
-    if (this._checkOverlap(basePos.x, basePos.z) <= MAX_OVERLAP_BLOCKS) {
-      return basePos;
-    }
+    if (this._hasGap(basePos.x, basePos.z)) return basePos;
 
-    // Try offsets along the ring tangent direction
+    // Try tangent offsets along the ring
     const angle =
       (this.slotIdx / ring.count) * Math.PI * 2 + ring.offset - Math.PI / 2;
     const tangentX = -Math.sin(angle);
     const tangentZ = Math.cos(angle);
 
-    for (const offset of [3, -3, 6, -6, 9, -9]) {
+    for (const offset of [4, -4, 8, -8, 12, -12]) {
       const tx = Math.round(basePos.x + tangentX * offset);
       const tz = Math.round(basePos.z + tangentZ * offset);
-      if (this._checkOverlap(tx, tz) <= MAX_OVERLAP_BLOCKS) {
-        return { x: tx, z: tz };
-      }
+      if (this._hasGap(tx, tz)) return { x: tx, z: tz };
     }
 
-    // Push outward as last resort
+    // Push outward
     const radialX = Math.cos(angle);
     const radialZ = Math.sin(angle);
-    for (const push of [5, 10, 15]) {
+    for (const push of [6, 12, 18]) {
       const tx = Math.round(basePos.x + radialX * push);
       const tz = Math.round(basePos.z + radialZ * push);
-      if (this._checkOverlap(tx, tz) <= MAX_OVERLAP_BLOCKS) {
-        return { x: tx, z: tz };
-      }
+      if (this._hasGap(tx, tz)) return { x: tx, z: tz };
     }
 
-    return basePos; // fallback — place anyway
+    return basePos;
   }
 
-  // Estimate overlap with existing structures at position (cx, cz)
-  // Uses a generous ~15×15 bounding box estimate for new structures
-  _checkOverlap(cx, cz) {
+  // Check if placing a ~16×16 structure at (cx,cz) has MIN_GAP clearance
+  _hasGap(cx, cz) {
     const halfW = 8;
     const newZone = {
-      x1: cx - halfW,
-      z1: cz - halfW,
-      x2: cx + halfW,
-      z2: cz + halfW,
+      x1: cx - halfW - MIN_GAP,
+      z1: cz - halfW - MIN_GAP,
+      x2: cx + halfW + MIN_GAP,
+      z2: cz + halfW + MIN_GAP,
     };
-    let totalOverlap = 0;
     for (const zone of this.occupiedZones) {
-      totalOverlap += this._overlapArea(newZone, zone);
-      if (totalOverlap > MAX_OVERLAP_BLOCKS) return totalOverlap;
+      // Check if expanded zone overlaps any existing zone
+      if (
+        newZone.x1 < zone.x2 &&
+        newZone.x2 > zone.x1 &&
+        newZone.z1 < zone.z2 &&
+        newZone.z2 > zone.z1
+      ) {
+        return false;
+      }
     }
-    return totalOverlap;
-  }
-
-  _overlapArea(a, b) {
-    const xOverlap = Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1));
-    const zOverlap = Math.max(0, Math.min(a.z2, b.z2) - Math.max(a.z1, b.z1));
-    return xOverlap * zOverlap;
+    return true;
   }
 
   // Register a placed structure's footprint for collision checks
@@ -301,9 +309,10 @@ export class GrowthEngine {
       return;
     }
 
-    // Library-based structure
+    // Library-based structure — random rotation
     if (entry && entry.factory) {
-      const blocks = entry.factory();
+      const rotation = Math.floor(Math.random() * 4); // 0,1,2,3 = 0°,90°,180°,270°
+      const blocks = rotateBlocks(entry.factory(), rotation);
       this.cascade.add(offsetBlocks(blocks, x, y, z), entry.cascade || 15);
       this.chimneys.push({ x, y: y + (entry.chimneyH || 8), z });
       this._registerFootprint(blocks, x, y, z);
