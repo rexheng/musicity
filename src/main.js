@@ -3,6 +3,7 @@ import { EffectComposer } from "https://cdn.jsdelivr.net/npm/three@0.162.0/examp
 import { RenderPass } from "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/postprocessing/OutputPass.js";
+import { ShaderPass } from "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/postprocessing/ShaderPass.js";
 
 import { RINGS } from "./constants.js";
 import { VoxelWorld } from "./voxel-world.js";
@@ -65,23 +66,18 @@ import { CameraController } from "./camera-controller.js";
     #theory-info.show { opacity: 1; }
     #theory-info .numeral { font: 14px 'Press Start 2P', monospace; color: #aaddff; text-shadow: 2px 2px 0 #000; }
     #theory-info .prog { font: 9px 'Press Start 2P', monospace; color: #88ffaa; text-shadow: 1px 1px 0 #000; margin-top: 2px; }
-    #song-panel-toggle {
+    #top-toolbar {
       position: fixed; top: 8px; left: 8px; z-index: 25;
-      font: 10px 'Press Start 2P', monospace; background: rgba(0,0,0,0.7); color: #c9d1d9;
-      border: 1px solid rgba(255,255,255,0.15); padding: 6px 10px; cursor: pointer; outline: none;
-      display: none;
+      display: none; gap: 4px; align-items: center;
     }
-    #song-panel-toggle.visible { display: block; }
-    #song-panel-toggle:hover { background: rgba(255,255,255,0.15); }
-    #vibe-selector {
-      position: fixed; top: 8px; left: 80px; z-index: 25;
+    #top-toolbar.visible { display: flex; }
+    #top-toolbar button, #top-toolbar select {
       font: 10px 'Press Start 2P', monospace; background: rgba(0,0,0,0.7); color: #c9d1d9;
       border: 1px solid rgba(255,255,255,0.15); padding: 6px 8px; cursor: pointer; outline: none;
-      display: none;
     }
-    #vibe-selector.visible { display: block; }
-    #vibe-selector:hover { background: rgba(255,255,255,0.15); }
+    #top-toolbar button:hover, #top-toolbar select:hover { background: rgba(255,255,255,0.15); }
     #vibe-selector option { background: #0d1117; color: #c9d1d9; }
+    #reset-btn { color: #f85149; }
     #song-panel {
       position: fixed; top: 0; right: 0; width: 340px; height: 100%; z-index: 20;
       background: rgba(13,17,23,0.92); border-left: 1px solid rgba(255,255,255,0.1);
@@ -128,6 +124,46 @@ import { CameraController } from "./camera-controller.js";
       opacity: 0; transition: opacity 0.3s;
     }
     #cam-toast.show { opacity: 1; }
+    #settings-toggle {
+      position: fixed; top: 36px; left: 8px; z-index: 25;
+      font: 10px 'Press Start 2P', monospace; background: rgba(0,0,0,0.7); color: #c9d1d9;
+      border: 1px solid rgba(255,255,255,0.15); padding: 6px 10px; cursor: pointer; outline: none;
+      display: none;
+    }
+    #settings-toggle.visible { display: block; }
+    #settings-toggle:hover { background: rgba(255,255,255,0.15); }
+    #settings-panel {
+      position: fixed; top: 62px; left: 8px; z-index: 25;
+      background: rgba(13,17,23,0.92); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px; padding: 12px 14px; display: none; min-width: 250px;
+    }
+    #settings-panel.open { display: block; }
+    .setting-row {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
+    }
+    .setting-row:last-child { margin-bottom: 0; }
+    .setting-label {
+      font: 7px 'Press Start 2P', monospace; color: #8b949e; min-width: 78px;
+    }
+    .setting-val {
+      font: 7px 'Press Start 2P', monospace; color: #58a6ff; min-width: 36px; text-align: right;
+    }
+    #settings-panel input[type="range"] {
+      flex: 1; height: 4px; cursor: pointer;
+      -webkit-appearance: none; appearance: none;
+      background: #30363d; outline: none; border-radius: 2px;
+    }
+    #settings-panel input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: #58a6ff; cursor: pointer;
+    }
+    #settings-reset {
+      font: 7px 'Press Start 2P', monospace; background: none; color: #484f58;
+      border: 1px solid #30363d; padding: 4px 8px; cursor: pointer;
+      margin-top: 8px; width: 100%;
+    }
+    #settings-reset:hover { color: #c9d1d9; border-color: #484f58; }
   `;
   document.head.appendChild(style);
 
@@ -152,8 +188,11 @@ import { CameraController } from "./camera-controller.js";
       </select>
     </div>
     <div id="hud"></div>
-    <button id="song-panel-toggle">SONGS</button>
-    <select id="vibe-selector"></select>
+    <div id="top-toolbar">
+      <button id="song-panel-toggle">SONGS</button>
+      <select id="vibe-selector"></select>
+      <button id="reset-btn">RESET</button>
+    </div>
     <div id="song-panel">
       <h3>SONG LOOKUP</h3>
       <input id="song-search" type="text" placeholder="Wonderwall - Oasis" autocomplete="off" />
@@ -162,6 +201,35 @@ import { CameraController } from "./camera-controller.js";
     </div>
     <div id="cam-mode"></div>
     <div id="cam-toast"></div>
+    <button id="settings-toggle">VISUAL</button>
+    <div id="settings-panel">
+      <div class="setting-row">
+        <span class="setting-label">BRIGHTNESS</span>
+        <input type="range" id="sl-brightness" min="0.1" max="3" step="0.05" value="1">
+        <span class="setting-val" id="sv-brightness">1.00</span>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">CONTRAST</span>
+        <input type="range" id="sl-contrast" min="-0.5" max="0.5" step="0.05" value="0">
+        <span class="setting-val" id="sv-contrast">0.00</span>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">FOG</span>
+        <input type="range" id="sl-fog" min="0" max="0.03" step="0.001" value="0.006">
+        <span class="setting-val" id="sv-fog">0.006</span>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">BLOOM</span>
+        <input type="range" id="sl-bloom" min="0" max="2" step="0.05" value="0.15">
+        <span class="setting-val" id="sv-bloom">0.15</span>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">THRESHOLD</span>
+        <input type="range" id="sl-bloom-thresh" min="0" max="1" step="0.05" value="0.9">
+        <span class="setting-val" id="sv-bloom-thresh">0.90</span>
+      </div>
+      <button id="settings-reset">RESET TO PRESET</button>
+    </div>
   `;
 })();
 
@@ -172,6 +240,36 @@ let camCtrl;
 let hudEl, chordEl, theoryInfoEl, rewardToastEl;
 let showHud = false;
 let theory;
+let contrastPass;
+let baseFogDensity = 0.006;
+
+const ContrastShader = {
+  uniforms: {
+    tDiffuse: { value: null },
+    contrast: { value: 0 },
+  },
+  vertexShader: `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform sampler2D tDiffuse;
+    uniform float contrast;
+    varying vec2 vUv;
+    void main() {
+      vec4 color = texture2D(tDiffuse, vUv);
+      if (contrast > 0.0) {
+        color.rgb = (color.rgb - 0.5) / (1.0 - contrast) + 0.5;
+      } else if (contrast < 0.0) {
+        color.rgb = (color.rgb - 0.5) * (1.0 + contrast) + 0.5;
+      }
+      gl_FragColor = color;
+    }
+  `,
+};
 
 async function init(presetName = "synthwave") {
   const canvas = document.getElementById("c");
@@ -226,6 +324,8 @@ async function init(presetName = "synthwave") {
     0.9,
   );
   composer.addPass(bloomPass);
+  contrastPass = new ShaderPass(ContrastShader);
+  composer.addPass(contrastPass);
   composer.addPass(new OutputPass());
 
   world = new VoxelWorld(scene);
@@ -252,6 +352,8 @@ async function init(presetName = "synthwave") {
   });
   growth.vibeBias = getStructuralBias(presetName);
   growth.environment = resolveEnvironment(presetName);
+  baseFogDensity = scene.fog.density;
+  syncSettingsSliders();
 
   camCtrl = new CameraController(camera, renderer.domElement);
 
@@ -342,13 +444,6 @@ async function init(presetName = "synthwave") {
 
     if (vel > 100 && camCtrl) {
       camCtrl.applyShake(0.08, 0.15);
-    }
-
-    if (note < 48) {
-      scene.fog.density = 0.012;
-      setTimeout(() => {
-        scene.fog.density = 0.006;
-      }, 400);
     }
   };
 
@@ -471,9 +566,11 @@ async function init(presetName = "synthwave") {
 export async function initApp(presetName = "synthwave") {
   await init(presetName);
   initSongPanel();
-  const songToggleEl = document.getElementById("song-panel-toggle");
-  if (songToggleEl) songToggleEl.classList.add("visible");
   initVibeSelector(presetName);
+  initResetButton();
+  const toolbar = document.getElementById("top-toolbar");
+  if (toolbar) toolbar.classList.add("visible");
+  initSettings();
 }
 
 // ── Vibe Palette Dropdown ──
@@ -489,7 +586,6 @@ function initVibeSelector(currentPreset) {
     if (name === currentPreset) opt.selected = true;
     sel.appendChild(opt);
   }
-  sel.classList.add("visible");
 
   sel.addEventListener("change", () => {
     const picked = sel.value;
@@ -506,7 +602,109 @@ function initVibeSelector(currentPreset) {
     });
     growth.vibeBias = getStructuralBias(picked);
     growth.environment = resolveEnvironment(picked);
+    baseFogDensity = scene.fog.density;
+    syncSettingsSliders();
   });
+}
+
+// ── Reset Button ──
+function initResetButton() {
+  const btn = document.getElementById("reset-btn");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    location.reload();
+  });
+}
+
+// ── Visual Settings Panel ──
+function initSettings() {
+  const toggle = document.getElementById("settings-toggle");
+  const panel = document.getElementById("settings-panel");
+  if (!toggle || !panel) return;
+  toggle.classList.add("visible");
+  toggle.addEventListener("click", () => panel.classList.toggle("open"));
+
+  const sliders = {
+    brightness: document.getElementById("sl-brightness"),
+    contrast: document.getElementById("sl-contrast"),
+    fog: document.getElementById("sl-fog"),
+    bloom: document.getElementById("sl-bloom"),
+    bloomThresh: document.getElementById("sl-bloom-thresh"),
+  };
+  const vals = {
+    brightness: document.getElementById("sv-brightness"),
+    contrast: document.getElementById("sv-contrast"),
+    fog: document.getElementById("sv-fog"),
+    bloom: document.getElementById("sv-bloom"),
+    bloomThresh: document.getElementById("sv-bloom-thresh"),
+  };
+
+  sliders.brightness.addEventListener("input", () => {
+    const v = parseFloat(sliders.brightness.value);
+    renderer.toneMappingExposure = v;
+    vals.brightness.textContent = v.toFixed(2);
+  });
+  sliders.contrast.addEventListener("input", () => {
+    const v = parseFloat(sliders.contrast.value);
+    contrastPass.uniforms.contrast.value = v;
+    vals.contrast.textContent = v.toFixed(2);
+  });
+  sliders.fog.addEventListener("input", () => {
+    const v = parseFloat(sliders.fog.value);
+    scene.fog.density = v;
+    baseFogDensity = v;
+    vals.fog.textContent = v.toFixed(3);
+  });
+  sliders.bloom.addEventListener("input", () => {
+    const v = parseFloat(sliders.bloom.value);
+    bloomPass.strength = v;
+    vals.bloom.textContent = v.toFixed(2);
+  });
+  sliders.bloomThresh.addEventListener("input", () => {
+    const v = parseFloat(sliders.bloomThresh.value);
+    bloomPass.threshold = v;
+    vals.bloomThresh.textContent = v.toFixed(2);
+  });
+
+  document.getElementById("settings-reset").addEventListener("click", () => {
+    renderer.toneMappingExposure = 1.0;
+    contrastPass.uniforms.contrast.value = 0;
+    const p = scene.userData.vibePreset;
+    if (p) {
+      scene.fog.density = p.fog.density;
+      baseFogDensity = p.fog.density;
+      bloomPass.strength = p.bloom.strength;
+      bloomPass.threshold = p.bloom.threshold;
+    }
+    syncSettingsSliders();
+  });
+}
+
+function syncSettingsSliders() {
+  const s = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.value = val;
+  };
+  const v = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+  const exposure = renderer.toneMappingExposure;
+  const contrast = contrastPass.uniforms.contrast.value;
+  const fogDensity = scene.fog.density;
+  const bloomStr = bloomPass.strength;
+  const bloomThr = bloomPass.threshold;
+
+  s("sl-brightness", exposure);
+  v("sv-brightness", exposure.toFixed(2));
+  s("sl-contrast", contrast);
+  v("sv-contrast", contrast.toFixed(2));
+  s("sl-fog", fogDensity);
+  v("sv-fog", fogDensity.toFixed(3));
+  s("sl-bloom", bloomStr);
+  v("sv-bloom", bloomStr.toFixed(2));
+  s("sl-bloom-thresh", bloomThr);
+  v("sv-bloom-thresh", bloomThr.toFixed(2));
 }
 
 // ── Song Lookup Panel (deferred — DOM created by setupDOM inside init) ──
