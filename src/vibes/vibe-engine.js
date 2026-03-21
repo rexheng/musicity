@@ -20,7 +20,7 @@ export async function fetchVibe(prompt) {
 // Apply a preset to the entire scene
 export function applyPreset(
   presetName,
-  { scene, sun, ambient, hemi, skyMat, bloomPass, fog, world },
+  { scene, sun, ambient, hemi, skyMat, bloomPass, fog, world, weather },
 ) {
   const p = PRESETS[presetName];
   if (!p) return;
@@ -69,8 +69,11 @@ export function applyPreset(
   bloomPass.strength = p.bloom.strength;
   bloomPass.threshold = p.bloom.threshold;
 
-  // 9. Update cached day colors for night transition
-  // Store on the scene for the animate loop to use
+  // 9. Weather particles
+  if (weather && p.weather) {
+    weather.applyConfig(p.weather);
+  }
+
   scene.userData.vibePreset = p;
   scene.userData.vibeName = presetName;
 }

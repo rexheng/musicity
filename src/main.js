@@ -7,7 +7,7 @@ import { OutputPass } from "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/
 import { RINGS } from "./constants.js";
 import { VoxelWorld } from "./voxel-world.js";
 import { Cascade } from "./cascade.js";
-import { SnowSystem, FireworkSystem } from "./effects.js";
+import { WeatherSystem, FireworkSystem } from "./effects.js";
 import { createSky } from "./sky.js";
 import { MusicAnalyzer } from "./music-analyzer.js";
 import { GrowthEngine } from "./growth-engine.js";
@@ -164,7 +164,7 @@ import { analyzeSong } from "./chord-analyzer.js";
 })();
 
 let renderer, scene, camera, composer, bloomPass;
-let world, cascade, music, growth, snow, fireworks, skyMat;
+let world, cascade, music, growth, weather, fireworks, skyMat;
 let sun, ambient, hemi;
 let cameraShake = null;
 let hudEl, chordEl, theoryInfoEl, rewardToastEl;
@@ -229,10 +229,10 @@ async function init(presetName = "synthwave") {
   world = new VoxelWorld(scene);
   cascade = new Cascade(world);
 
-  snow = new SnowSystem(scene);
+  weather = new WeatherSystem(scene);
   fireworks = new FireworkSystem(scene);
 
-  growth = new GrowthEngine(world, cascade, snow, fireworks, scene);
+  growth = new GrowthEngine(world, cascade, weather, fireworks, scene);
   theory = new TheoryEngine();
 
   // Apply vibe preset — colors, lighting, atmosphere, structural bias
@@ -245,6 +245,7 @@ async function init(presetName = "synthwave") {
     bloomPass,
     fog: scene.fog,
     world,
+    weather,
   });
   growth.vibeBias = getStructuralBias(presetName);
 
@@ -378,7 +379,7 @@ async function init(presetName = "synthwave") {
     // Rebuild dirty chunks (throttled — max 2 per frame)
     world.rebuildChunks();
 
-    snow.update(dt);
+    weather.update(dt);
     fireworks.update(dt);
 
     if (growth.chimneys.length > 0 && Math.random() < 0.12) {
@@ -438,7 +439,7 @@ async function init(presetName = "synthwave") {
         `Key: ${theory.currentKey ? theory.currentKey.tonic + " " + theory.currentKey.mode : "detecting..."}`,
         `Discovered: ${theory.discoveries.size}/${totalProgressions}`,
         `T: ${growth.elapsed.toFixed(1)}s`,
-        `Night: ${(np * 100).toFixed(0)}%`,
+        `Vibe: ${scene.userData.vibeName || "-"}`,
         `MIDI: ${music.midiConnected ? "YES" : "NO"}`,
         `Cascades: ${cascade.queues.length}`,
         `Blocks: ${Object.values(world.types).reduce((s, d) => s + d.count, 0)}`,
@@ -501,26 +502,27 @@ async function searchSong() {
   const song = await lookupSong(query);
 
   if (!song) {
-    songResult.innerHTML = '<span class="song-error">Song not found — try "Song Name - Artist"</span>';
+    songResult.innerHTML =
+      '<span class="song-error">Song not found — try "Song Name - Artist"</span>';
     songSearchBtn.disabled = false;
     return;
   }
 
   const analysis = analyzeSong(song);
 
-  let html = `<div class="song-title">${song.title}${song.artist ? ' — ' + song.artist : ''}</div>`;
+  let html = `<div class="song-title">${song.title}${song.artist ? " — " + song.artist : ""}</div>`;
   html += `<div class="song-key">Key: ${analysis.key}</div>`;
 
   for (const [section, data] of Object.entries(analysis.sections)) {
-    const chordStr = data.chords.join(' → ');
-    const numeralStr = data.numerals.join(' → ');
+    const chordStr = data.chords.join(" → ");
+    const numeralStr = data.numerals.join(" → ");
     html += `<div class="song-section">${section.charAt(0).toUpperCase() + section.slice(1)}</div>`;
     html += `<div class="song-chords">${chordStr}</div>`;
     html += `<div class="song-numerals">${numeralStr}</div>`;
   }
 
   if (analysis.progressions.length > 0) {
-    html += `<div class="song-progs">Progressions: ${analysis.progressions.join(', ')}</div>`;
+    html += `<div class="song-progs">Progressions: ${analysis.progressions.join(", ")}</div>`;
   }
 
   songResult.innerHTML = html;

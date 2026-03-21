@@ -18,10 +18,10 @@ import {
 const MAX_OVERLAP_BLOCKS = 6; // max bounding-box overlap area allowed
 
 export class GrowthEngine {
-  constructor(world, cascade, snow, fireworks, scene) {
+  constructor(world, cascade, weather, fireworks, scene) {
     this.world = world;
     this.cascade = cascade;
-    this.snow = snow;
+    this.weather = weather;
     this.fireworks = fireworks;
     this.scene = scene;
 
@@ -35,7 +35,7 @@ export class GrowthEngine {
     this.pointLights = [];
     this.pathSet = new Set();
 
-    this.snowStarted = false;
+    this.weatherStarted = false;
     this.lightsOn = false;
     this.terrainRing = 0;
     this.currentTerrainRadius = 0;
@@ -341,9 +341,9 @@ export class GrowthEngine {
   }
 
   _checkMilestones() {
-    if (!this.snowStarted && this.placed >= 3) {
-      this.snow.start();
-      this.snowStarted = true;
+    if (!this.weatherStarted && this.placed >= 3) {
+      this.weather.start();
+      this.weatherStarted = true;
     }
     if (!this.lightsOn && this.placed >= 8) {
       this._turnOnLights();
