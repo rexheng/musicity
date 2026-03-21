@@ -20,6 +20,7 @@ import {
 } from "./vibes/vibe-engine.js";
 import { lookupSong } from "./song-lookup.js";
 import { analyzeSong } from "./chord-analyzer.js";
+import { CameraController } from "./camera-controller.js";
 
 // DOM setup
 (function setupDOM() {
@@ -122,8 +123,22 @@ import { analyzeSong } from "./chord-analyzer.js";
     #song-result .song-chords { color: #c9d1d9; }
     #song-result .song-numerals { color: #aaddff; }
     #song-result .song-progs { color: #ffaa88; margin-top: 8px; }
+    #song-result .song-source { color: #484f58; margin-top: 6px; font-size: 8px; }
     #song-result .song-error { color: #f85149; }
     #song-spinner { color: #7d8590; }
+    #cam-mode {
+      position: fixed; bottom: 8px; right: 8px; z-index: 20;
+      font: 10px 'Press Start 2P', monospace; color: #c9d1d9;
+      background: rgba(0,0,0,0.5); padding: 6px 10px;
+      pointer-events: none; display: none;
+    }
+    #cam-toast {
+      position: fixed; bottom: 40px; right: 8px; z-index: 20;
+      font: 9px 'Press Start 2P', monospace; color: #ffd700;
+      text-shadow: 1px 1px 0 #000; pointer-events: none;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    #cam-toast.show { opacity: 1; }
   `;
   document.head.appendChild(style);
 
@@ -155,13 +170,15 @@ import { analyzeSong } from "./chord-analyzer.js";
       <button id="song-search-btn">SEARCH</button>
       <div id="song-result"></div>
     </div>
+    <div id="cam-mode"></div>
+    <div id="cam-toast"></div>
     <div id="splash">
       <h1>VOXEL MUSIC<br>CITY</h1>
       <p>describe the vibe</p>
       <input id="vibe-input" type="text" placeholder="dark synthwave, jazz noir, studio ghibli..." autocomplete="off" />
       <button id="vibe-go">ENTER THE VIBE</button>
       <div id="vibe-status"></div>
-      <p>keyboard = piano (Z-M, Q-P) | MIDI supported<br>ESC = reset | &#96; = hud | F11 = fullscreen</p>
+      <p>keyboard = piano (Z-M, Q-P) | MIDI supported<br>C = camera mode | ESC = reset | &#96; = hud | F11 = fullscreen</p>
     </div>
   `;
 })();
@@ -169,7 +186,7 @@ import { analyzeSong } from "./chord-analyzer.js";
 let renderer, scene, camera, composer, bloomPass;
 let world, cascade, music, growth, weather, fireworks, skyMat;
 let sun, ambient, hemi;
-let cameraShake = null;
+let camCtrl;
 let hudEl, chordEl, theoryInfoEl, rewardToastEl;
 let showHud = false;
 let theory;
@@ -253,6 +270,31 @@ async function init(presetName = "synthwave") {
   growth.vibeBias = getStructuralBias(presetName);
   growth.environment = resolveEnvironment(presetName);
 
+  camCtrl = new CameraController(camera, renderer.domElement);
+
+  // Camera mode UI
+  const camModeEl = document.getElementById("cam-mode");
+  const camToastEl = document.getElementById("cam-toast");
+  camModeEl.style.display = "block";
+  camModeEl.textContent = "ORBIT";
+
+  const MODES = ["orbit", "pan", "fly"];
+  window.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    if (e.key.toLowerCase() === "c") {
+      const idx = (MODES.indexOf(camCtrl.mode) + 1) % MODES.length;
+      camCtrl.setMode(MODES[idx]);
+      camModeEl.textContent = MODES[idx].toUpperCase();
+      camToastEl.textContent = MODES[idx].toUpperCase() + " MODE";
+      camToastEl.classList.add("show");
+      clearTimeout(camToastEl._timer);
+      camToastEl._timer = setTimeout(
+        () => camToastEl.classList.remove("show"),
+        1500,
+      );
+    }
+  });
+
   music = new MusicAnalyzer();
   await music.initMIDI();
   music.initKeyboard();
@@ -311,8 +353,8 @@ async function init(presetName = "synthwave") {
       fireworks.burst(ch.x, ch.y, ch.z);
     }
 
-    if (vel > 100) {
-      cameraShake = { intensity: 0.08, duration: 0.15, elapsed: 0 };
+    if (vel > 100 && camCtrl) {
+      camCtrl.applyShake(0.08, 0.15);
     }
 
     if (note < 48) {
@@ -403,26 +445,7 @@ async function init(presetName = "synthwave") {
     }
 
     const progress = Math.min(1, growth.placed / 40);
-    const camRadius = 30 + progress * 35;
-    const camHeight = 18 + progress * 25;
-    const camAngle = growth.elapsed * 0.04;
-    camera.position.set(
-      Math.sin(camAngle) * camRadius,
-      camHeight,
-      Math.cos(camAngle) * camRadius,
-    );
-    camera.lookAt(0, 2 + progress * 2, 0);
-
-    if (cameraShake) {
-      cameraShake.elapsed += dt;
-      if (cameraShake.elapsed < cameraShake.duration) {
-        const s =
-          cameraShake.intensity *
-          (1 - cameraShake.elapsed / cameraShake.duration);
-        camera.position.x += (Math.random() - 0.5) * s;
-        camera.position.y += (Math.random() - 0.5) * s;
-      } else cameraShake = null;
-    }
+    camCtrl.update(dt, progress, growth.elapsed);
 
     if (music.chordName) {
       chordEl.textContent = music.chordName;
@@ -447,6 +470,7 @@ async function init(presetName = "synthwave") {
         `MIDI: ${music.midiConnected ? "YES" : "NO"}`,
         `Cascades: ${cascade.queues.length}`,
         `Blocks: ${Object.values(world.types).reduce((s, d) => s + d.count, 0)}`,
+        `Camera: ${camCtrl.mode.toUpperCase()}`,
       ].join("\n");
     }
 
@@ -517,6 +541,8 @@ function initSongPanel() {
     if (analysis.progressions.length > 0) {
       html += `<div class="song-progs">Progressions: ${analysis.progressions.join(", ")}</div>`;
     }
+
+    html += `<div class="song-source">source: ${song.source === "local" ? "verified database" : "AI generated"}</div>`;
 
     songResult.innerHTML = html;
     songSearchBtn.disabled = false;

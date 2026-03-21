@@ -135,10 +135,14 @@ export class MusicAnalyzer {
     this._keyMap = KEY_MAP;
     this._keysHeld = new Set();
 
+    const FLY_GUARD = new Set(["w", "a", "s", "d", " ", "shift"]);
     window.addEventListener("keydown", (e) => {
       if (e.repeat) return;
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")
         return;
+      // Skip WASD/Space/Shift when fly camera is active
+      const k = e.key === " " ? " " : e.key.toLowerCase();
+      if (window.__cameraFlyActive && FLY_GUARD.has(k)) return;
       const note = KEY_MAP[e.key.toLowerCase()];
       if (note === undefined) return;
       if (this._keysHeld.has(e.key.toLowerCase())) return;
@@ -157,6 +161,8 @@ export class MusicAnalyzer {
 
     window.addEventListener("keyup", (e) => {
       this._keysHeld.delete(e.key.toLowerCase());
+      const kUp = e.key === " " ? " " : e.key.toLowerCase();
+      if (window.__cameraFlyActive && FLY_GUARD.has(kUp)) return;
       const note = KEY_MAP[e.key.toLowerCase()];
       if (note === undefined) return;
       this.notes.delete(note);
