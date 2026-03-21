@@ -9,7 +9,11 @@ import {
   makePond,
 } from "./structures.js";
 import { Tonal } from "./music-analyzer.js";
-import { STRUCTURE_LIBRARY, selectRandom, DISCOVERY_STRUCTURES } from "./structure-library.js";
+import {
+  STRUCTURE_LIBRARY,
+  selectRandom,
+  DISCOVERY_STRUCTURES,
+} from "./structure-library.js";
 
 const MAX_OVERLAP_BLOCKS = 6; // max bounding-box overlap area allowed
 
@@ -33,9 +37,6 @@ export class GrowthEngine {
 
     this.snowStarted = false;
     this.lightsOn = false;
-    this.nightStarted = false;
-    this.nightStartTime = null;
-    this.nightProgress = 0;
     this.terrainRing = 0;
     this.currentTerrainRadius = 0;
 
@@ -128,7 +129,10 @@ export class GrowthEngine {
         this._placeStructure(dStruct, pos.x, gy, pos.z);
         this._generatePath(pos.x, pos.z);
         this.slotIdx++;
-        if (this.slotIdx >= ring.count) { this.ringIdx++; this.slotIdx = 0; }
+        if (this.slotIdx >= ring.count) {
+          this.ringIdx++;
+          this.slotIdx = 0;
+        }
         this.placed++;
         this._checkMilestones();
         return;
@@ -345,10 +349,6 @@ export class GrowthEngine {
       this._turnOnLights();
       this.lightsOn = true;
     }
-    if (!this.nightStarted && this.placed >= 22) {
-      this.nightStartTime = performance.now() / 1000;
-      this.nightStarted = true;
-    }
   }
 
   _turnOnLights() {
@@ -359,17 +359,9 @@ export class GrowthEngine {
 
   _addPointLight(x, y, z) {
     if (this.pointLights.length >= 30) return;
-    const light = new THREE.PointLight(0xffe082, 0, 12, 1.5);
+    const light = new THREE.PointLight(0xffe082, 1.5, 12, 1.5);
     light.position.set(x, y + 0.5, z);
     this.scene.add(light);
     this.pointLights.push(light);
-  }
-
-  updateNight() {
-    if (!this.nightStarted) return;
-    const elapsed = performance.now() / 1000 - this.nightStartTime;
-    this.nightProgress = Math.min(1, elapsed / 20);
-    const intensity = this.nightProgress * 3.5;
-    for (const pl of this.pointLights) pl.intensity = intensity;
   }
 }

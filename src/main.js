@@ -4,17 +4,7 @@ import { RenderPass } from "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/
 import { UnrealBloomPass } from "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/postprocessing/OutputPass.js";
 
-import {
-  RINGS,
-  DAY_SUN,
-  NIGHT_SUN,
-  DAY_SKY_T,
-  NIGHT_SKY_T,
-  DAY_SKY_B,
-  NIGHT_SKY_B,
-  DAY_FOG,
-  NIGHT_FOG,
-} from "./constants.js";
+import { RINGS } from "./constants.js";
 import { VoxelWorld } from "./voxel-world.js";
 import { Cascade } from "./cascade.js";
 import { SnowSystem, FireworkSystem } from "./effects.js";
@@ -223,20 +213,27 @@ async function init(presetName = "synthwave") {
 
     // Show theory info below chord name
     if (theory.lastNumeral) {
-      theoryInfoEl.querySelector('.numeral').textContent = theory.lastNumeral;
-      theoryInfoEl.querySelector('.prog').textContent = theory.lastProgressionName || '';
-      theoryInfoEl.classList.add('show');
+      theoryInfoEl.querySelector(".numeral").textContent = theory.lastNumeral;
+      theoryInfoEl.querySelector(".prog").textContent =
+        theory.lastProgressionName || "";
+      theoryInfoEl.classList.add("show");
       clearTimeout(theoryInfoEl._timer);
-      theoryInfoEl._timer = setTimeout(() => theoryInfoEl.classList.remove('show'), 2000);
+      theoryInfoEl._timer = setTimeout(
+        () => theoryInfoEl.classList.remove("show"),
+        2000,
+      );
     }
 
     // Show reward toast on new discovery
     if (discovery) {
-      rewardToastEl.querySelector('.title').textContent = discovery.name;
-      rewardToastEl.querySelector('.desc').textContent = discovery.desc;
-      rewardToastEl.classList.add('show');
+      rewardToastEl.querySelector(".title").textContent = discovery.name;
+      rewardToastEl.querySelector(".desc").textContent = discovery.desc;
+      rewardToastEl.classList.add("show");
       clearTimeout(rewardToastEl._timer);
-      rewardToastEl._timer = setTimeout(() => rewardToastEl.classList.remove('show'), 3000);
+      rewardToastEl._timer = setTimeout(
+        () => rewardToastEl.classList.remove("show"),
+        3000,
+      );
     }
   };
 
@@ -270,10 +267,7 @@ async function init(presetName = "synthwave") {
     if (note < 48) {
       scene.fog.density = 0.012;
       setTimeout(() => {
-        scene.fog.density =
-          growth.nightProgress > 0
-            ? THREE.MathUtils.lerp(0.006, 0.01, growth.nightProgress)
-            : 0.006;
+        scene.fog.density = 0.006;
       }, 400);
     }
   };
@@ -327,7 +321,6 @@ async function init(presetName = "synthwave") {
     lastTime = now;
 
     music.decay();
-    growth.updateNight();
 
     const cascadeActive = cascade.update();
     if (cascadeActive) {
@@ -356,22 +349,6 @@ async function init(presetName = "synthwave") {
         life: 2 + Math.random() * 2,
         age: 0,
       });
-    }
-
-    const np = growth.nightProgress;
-    if (np > 0) {
-      sun.intensity = THREE.MathUtils.lerp(1.2, 0.2, np);
-      sun.color.copy(DAY_SUN).lerp(NIGHT_SUN, np);
-      ambient.intensity = THREE.MathUtils.lerp(0.35, 0.12, np);
-
-      skyMat.uniforms.uTop.value.copy(DAY_SKY_T).lerp(NIGHT_SKY_T, np);
-      skyMat.uniforms.uBottom.value.copy(DAY_SKY_B).lerp(NIGHT_SKY_B, np);
-
-      scene.fog.color.copy(DAY_FOG).lerp(NIGHT_FOG, np);
-      scene.fog.density = THREE.MathUtils.lerp(0.006, 0.01, np);
-
-      bloomPass.strength = THREE.MathUtils.lerp(0.15, 0.6, np);
-      bloomPass.threshold = THREE.MathUtils.lerp(0.9, 0.6, np);
     }
 
     const progress = Math.min(1, growth.placed / 40);
@@ -412,7 +389,7 @@ async function init(presetName = "synthwave") {
         `Vel: ${Math.round(music.velocity)}`,
         `Placed: ${growth.placed}`,
         `Ring: ${growth.ringIdx}/${RINGS.length}`,
-        `Key: ${theory.currentKey ? theory.currentKey.tonic + ' ' + theory.currentKey.mode : 'detecting...'}`,
+        `Key: ${theory.currentKey ? theory.currentKey.tonic + " " + theory.currentKey.mode : "detecting..."}`,
         `Discovered: ${theory.discoveries.size}/${totalProgressions}`,
         `T: ${growth.elapsed.toFixed(1)}s`,
         `Night: ${(np * 100).toFixed(0)}%`,
