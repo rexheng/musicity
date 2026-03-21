@@ -89,6 +89,19 @@ export class VoxelWorld {
     }
   }
 
+  clear() {
+    for (const d of Object.values(this.types)) {
+      d.count = 0;
+      d.mesh.count = 0;
+      d.mesh.instanceMatrix.needsUpdate = true;
+      if (d.mesh.instanceColor) d.mesh.instanceColor.needsUpdate = true;
+    }
+    this.pending = [];
+    this.dirty.clear();
+    this.bakeReady = false;
+    this.chunkManager.clear();
+  }
+
   get hasPending() {
     return this.pending.length > 0;
   }

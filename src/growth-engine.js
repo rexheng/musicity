@@ -70,6 +70,40 @@ export class GrowthEngine {
     this.startTime = performance.now() / 1000;
   }
 
+  reset() {
+    // Remove point lights from scene
+    for (const light of this.pointLights) {
+      this.scene.remove(light);
+      light.dispose();
+    }
+
+    // Clear all voxel data
+    this.cascade.clear();
+    this.world.clear();
+
+    // Stop weather
+    this.weather.active = false;
+
+    // Reset growth state
+    this.ringIdx = 0;
+    this.slotIdx = 0;
+    this.placed = 0;
+    this.terrainReady = false;
+    this.started = false;
+    this.startTime = null;
+    this.chimneys = [];
+    this.pointLights = [];
+    this.pathSet = new Set();
+    this.weatherStarted = false;
+    this.lightsOn = false;
+    this.terrainRing = 0;
+    this.currentTerrainRadius = 0;
+    this.occupiedZones = [];
+
+    // Trim dynamic rings back to original 4
+    RINGS.length = 4;
+  }
+
   // Dynamically create rings beyond the predefined ones
   _getOrCreateRing(idx) {
     while (idx >= RINGS.length) {

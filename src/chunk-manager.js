@@ -148,6 +148,17 @@ export class ChunkManager {
     return !BLOCKS[type]?.transparent;
   }
 
+  clear() {
+    for (const [, mesh] of this.chunks) {
+      this.scene.remove(mesh);
+      mesh.geometry.dispose();
+    }
+    this.chunks.clear();
+    this.occupancy.clear();
+    this.chunkIndex.clear();
+    this.dirtyChunks.clear();
+  }
+
   get hasDirty() {
     return this.dirtyChunks.size > 0;
   }

@@ -25,5 +25,7 @@ export class Cascade {
     return any;
   }
 
+  clear() { this.queues = []; }
+
   get active() { return this.queues.length > 0; }
 }

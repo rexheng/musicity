@@ -164,6 +164,36 @@ import { CameraController } from "./camera-controller.js";
       margin-top: 8px; width: 100%;
     }
     #settings-reset:hover { color: #c9d1d9; border-color: #484f58; }
+    #progress-btn {
+      position: fixed; left: 8px; top: 50%; transform: translateY(-50%);
+      z-index: 25; font: 9px 'Press Start 2P', monospace;
+      background: rgba(0,0,0,0.7); color: #ffd700;
+      border: 1px solid rgba(255,215,0,0.3); padding: 8px 10px;
+      cursor: pointer; outline: none; display: none;
+      text-shadow: 1px 1px 0 #000;
+    }
+    #progress-btn.visible { display: block; }
+    #progress-btn:hover { background: rgba(255,215,0,0.15); }
+    #progress-panel {
+      position: fixed; top: 0; left: 0; width: 300px; height: 100%; z-index: 20;
+      background: rgba(13,17,23,0.95); border-right: 1px solid rgba(255,215,0,0.15);
+      font-family: 'Press Start 2P', monospace; color: #c9d1d9;
+      transform: translateX(-100%); transition: transform 0.3s ease;
+      display: flex; flex-direction: column; padding: 16px; overflow-y: auto;
+    }
+    #progress-panel.open { transform: translateX(0); }
+    #progress-panel h3 { font-size: 11px; color: #ffd700; margin-bottom: 4px; }
+    .prog-count { font-size: 8px; color: #7d8590; margin-bottom: 14px; }
+    .prog-section { font-size: 8px; color: #58a6ff; margin: 12px 0 6px; border-bottom: 1px solid #21262d; padding-bottom: 4px; }
+    .prog-item { margin-bottom: 8px; padding: 8px; border: 1px solid #21262d; border-radius: 3px; }
+    .prog-item.unlocked { border-color: rgba(255,215,0,0.3); background: rgba(255,215,0,0.05); }
+    .prog-item .prog-name { font-size: 9px; margin-bottom: 3px; }
+    .prog-item.unlocked .prog-name { color: #ffd700; }
+    .prog-item.locked .prog-name { color: #484f58; }
+    .prog-item .prog-numerals { font-size: 8px; color: #aaddff; margin-bottom: 3px; }
+    .prog-item .prog-desc { font-size: 7px; color: #8b949e; line-height: 1.6; }
+    .prog-item.locked .prog-desc { color: #30363d; }
+    .prog-item .prog-building { font-size: 7px; color: #88ffaa; margin-top: 3px; }
   `;
   document.head.appendChild(style);
 
@@ -229,6 +259,12 @@ import { CameraController } from "./camera-controller.js";
         <span class="setting-val" id="sv-bloom-thresh">0.90</span>
       </div>
       <button id="settings-reset">RESET TO PRESET</button>
+    </div>
+    <button id="progress-btn">0/13</button>
+    <div id="progress-panel">
+      <h3>DISCOVERIES</h3>
+      <div class="prog-count">0 / 13 unlocked</div>
+      <div id="progress-list"></div>
     </div>
   `;
 })();
@@ -416,6 +452,8 @@ async function init(presetName = "synthwave") {
         () => rewardToastEl.classList.remove("show"),
         3000,
       );
+      const pp = document.getElementById("progress-panel");
+      if (pp?._render) pp._render();
     }
   };
 
@@ -571,6 +609,7 @@ export async function initApp(presetName = "synthwave") {
   const toolbar = document.getElementById("top-toolbar");
   if (toolbar) toolbar.classList.add("visible");
   initSettings();
+  initProgressPanel();
 }
 
 // ── Vibe Palette Dropdown ──
@@ -612,7 +651,7 @@ function initResetButton() {
   const btn = document.getElementById("reset-btn");
   if (!btn) return;
   btn.addEventListener("click", () => {
-    location.reload();
+    growth.reset();
   });
 }
 
@@ -705,6 +744,89 @@ function syncSettingsSliders() {
   v("sv-bloom", bloomStr.toFixed(2));
   s("sl-bloom-thresh", bloomThr);
   v("sv-bloom-thresh", bloomThr.toFixed(2));
+}
+
+// ── Progress / Discoveries Panel ──
+function initProgressPanel() {
+  const btn = document.getElementById("progress-btn");
+  const panel = document.getElementById("progress-panel");
+  const list = document.getElementById("progress-list");
+  const countEl = panel.querySelector(".prog-count");
+  if (!btn || !panel) return;
+
+  btn.classList.add("visible");
+  btn.addEventListener("click", () => panel.classList.toggle("open"));
+
+  const BUILDINGS = {
+    "The Pop Progression": "Pop Stage",
+    "The Sensitive Progression": "Gazebo",
+    "The 50s Progression": "Record Shop",
+    "The Axis Progression": "Concert Hall",
+    "12-Bar Blues (short)": "Blues Bar",
+    "The Jazz Turnaround": "Jazz Club",
+    "Authentic Cadence": "Triumphal Arch",
+    "Plagal Cadence": "Bell Tower",
+    "Minor to Subdominant": "Weeping Willow",
+    "Plagal Motion": "Wishing Well",
+    "Neapolitan Resolution": "Opera House",
+    "Backdoor Resolution": "Secret Garden",
+    "Tritone Substitution": "Glass Tower",
+  };
+
+  const allItems = [
+    ...PROGRESSIONS.map((p) => ({
+      name: p.name,
+      numerals: p.numerals.join(" - "),
+      desc: p.desc,
+      tier: p.tier || "progression",
+    })),
+    {
+      name: "Tritone Substitution",
+      numerals: "bII - I (dom7)",
+      desc: "The jazz player's secret weapon",
+      tier: "special",
+    },
+  ];
+
+  function render() {
+    const discovered = theory.discoveries;
+    const total = allItems.length;
+    const count = discovered.size;
+
+    btn.textContent = `${count}/${total}`;
+    countEl.textContent = `${count} / ${total} unlocked`;
+
+    const groups = [
+      ["PROGRESSIONS", allItems.filter((p) => p.tier === "progression")],
+      ["CADENCES", allItems.filter((p) => p.tier === "cadence")],
+      ["SPECIAL", allItems.filter((p) => p.tier === "special")],
+    ];
+
+    let html = "";
+    for (const [title, items] of groups) {
+      html += `<div class="prog-section">${title}</div>`;
+      for (const p of items) {
+        const unlocked = discovered.has(p.name);
+        if (unlocked) {
+          html += `<div class="prog-item unlocked">`;
+          html += `<div class="prog-name">${p.name}</div>`;
+          html += `<div class="prog-numerals">${p.numerals}</div>`;
+          html += `<div class="prog-desc">${p.desc}</div>`;
+          html += `<div class="prog-building">Unlocks: ${BUILDINGS[p.name]}</div>`;
+        } else {
+          html += `<div class="prog-item locked">`;
+          html += `<div class="prog-name">???</div>`;
+          html += `<div class="prog-desc">Play to discover</div>`;
+        }
+        html += "</div>";
+      }
+    }
+
+    list.innerHTML = html;
+  }
+
+  render();
+  panel._render = render;
 }
 
 // ── Song Lookup Panel (deferred — DOM created by setupDOM inside init) ──
