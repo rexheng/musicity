@@ -17,6 +17,8 @@ import {
   applyPreset,
   getStructuralBias,
 } from "./vibes/vibe-engine.js";
+import { lookupSong } from "./song-lookup.js";
+import { analyzeSong } from "./chord-analyzer.js";
 
 // DOM setup
 (function setupDOM() {
@@ -82,6 +84,41 @@ import {
     #theory-info.show { opacity: 1; }
     #theory-info .numeral { font: 14px 'Press Start 2P', monospace; color: #aaddff; text-shadow: 2px 2px 0 #000; }
     #theory-info .prog { font: 9px 'Press Start 2P', monospace; color: #88ffaa; text-shadow: 1px 1px 0 #000; margin-top: 2px; }
+    #song-panel-toggle {
+      position: fixed; top: 8px; left: 8px; z-index: 25;
+      font: 10px 'Press Start 2P', monospace; background: rgba(0,0,0,0.7); color: #c9d1d9;
+      border: 1px solid rgba(255,255,255,0.15); padding: 6px 10px; cursor: pointer; outline: none;
+    }
+    #song-panel-toggle:hover { background: rgba(255,255,255,0.15); }
+    #song-panel {
+      position: fixed; top: 0; right: 0; width: 340px; height: 100%; z-index: 20;
+      background: rgba(13,17,23,0.92); border-left: 1px solid rgba(255,255,255,0.1);
+      font-family: 'Press Start 2P', 'Courier New', monospace; color: #c9d1d9;
+      transform: translateX(100%); transition: transform 0.3s ease;
+      display: flex; flex-direction: column; padding: 16px; overflow-y: auto;
+    }
+    #song-panel.open { transform: translateX(0); }
+    #song-panel h3 { font-size: 11px; margin-bottom: 12px; color: #58a6ff; }
+    #song-search {
+      font: 10px 'Press Start 2P', monospace; background: #161b22; color: #e6edf3;
+      border: 1px solid #30363d; padding: 8px 10px; width: 100%; outline: none; margin-bottom: 8px;
+    }
+    #song-search:focus { border-color: #58a6ff; }
+    #song-search-btn {
+      font: 9px 'Press Start 2P', monospace; background: #238636; color: #fff;
+      border: none; padding: 8px 16px; cursor: pointer; width: 100%; margin-bottom: 12px;
+    }
+    #song-search-btn:hover { background: #2ea043; }
+    #song-search-btn:disabled { background: #21262d; color: #484f58; cursor: wait; }
+    #song-result { font-size: 9px; line-height: 2; white-space: pre-wrap; }
+    #song-result .song-title { font-size: 11px; color: #ffd700; margin-bottom: 4px; }
+    #song-result .song-key { color: #58a6ff; margin-bottom: 8px; }
+    #song-result .song-section { color: #88ffaa; margin-top: 6px; }
+    #song-result .song-chords { color: #c9d1d9; }
+    #song-result .song-numerals { color: #aaddff; }
+    #song-result .song-progs { color: #ffaa88; margin-top: 8px; }
+    #song-result .song-error { color: #f85149; }
+    #song-spinner { color: #7d8590; }
   `;
   document.head.appendChild(style);
 
@@ -106,6 +143,13 @@ import {
       </select>
     </div>
     <div id="hud"></div>
+    <button id="song-panel-toggle">SONGS</button>
+    <div id="song-panel">
+      <h3>SONG LOOKUP</h3>
+      <input id="song-search" type="text" placeholder="Wonderwall - Oasis" autocomplete="off" />
+      <button id="song-search-btn">SEARCH</button>
+      <div id="song-result"></div>
+    </div>
     <div id="splash">
       <h1>VOXEL MUSIC<br>CITY</h1>
       <p>describe the vibe</p>
@@ -431,4 +475,56 @@ async function startWithVibe() {
 goBtn.addEventListener("click", startWithVibe);
 vibeInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") startWithVibe();
+});
+
+// ── Song Lookup Panel ──────────────────────────────────────
+const songToggle = document.getElementById("song-panel-toggle");
+const songPanel = document.getElementById("song-panel");
+const songSearch = document.getElementById("song-search");
+const songSearchBtn = document.getElementById("song-search-btn");
+const songResult = document.getElementById("song-result");
+
+songToggle.addEventListener("click", () => {
+  songPanel.classList.toggle("open");
+});
+
+async function searchSong() {
+  const query = songSearch.value.trim();
+  if (!query) return;
+
+  songSearchBtn.disabled = true;
+  songResult.innerHTML = '<span id="song-spinner">searching...</span>';
+
+  const song = await lookupSong(query);
+
+  if (!song) {
+    songResult.innerHTML = '<span class="song-error">Song not found — try "Song Name - Artist"</span>';
+    songSearchBtn.disabled = false;
+    return;
+  }
+
+  const analysis = analyzeSong(song);
+
+  let html = `<div class="song-title">${song.title}${song.artist ? ' — ' + song.artist : ''}</div>`;
+  html += `<div class="song-key">Key: ${analysis.key}</div>`;
+
+  for (const [section, data] of Object.entries(analysis.sections)) {
+    const chordStr = data.chords.join(' → ');
+    const numeralStr = data.numerals.join(' → ');
+    html += `<div class="song-section">${section.charAt(0).toUpperCase() + section.slice(1)}</div>`;
+    html += `<div class="song-chords">${chordStr}</div>`;
+    html += `<div class="song-numerals">${numeralStr}</div>`;
+  }
+
+  if (analysis.progressions.length > 0) {
+    html += `<div class="song-progs">Progressions: ${analysis.progressions.join(', ')}</div>`;
+  }
+
+  songResult.innerHTML = html;
+  songSearchBtn.disabled = false;
+}
+
+songSearchBtn.addEventListener("click", searchSong);
+songSearch.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") searchSong();
 });

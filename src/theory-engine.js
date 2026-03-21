@@ -181,6 +181,16 @@ export class TheoryEngine {
     this.lastDiscovery = { name, desc, isNew, tier };
   }
 
+  // ── Public analysis (no side effects) ────────────────────
+  /** Returns the Roman numeral for a chord in the current (or given) key, without mutating state. */
+  analyzeChordInKey(chordName, tonic, mode) {
+    const saved = this.currentKey;
+    this.currentKey = { tonic, mode: mode || 'major' };
+    const numeral = this._analyzeChord(chordName);
+    this.currentKey = saved;
+    return numeral;
+  }
+
   // ── Helpers ───────────────────────────────────────────────
   _parseChordName(name) {
     if (!Tonal) return null;
