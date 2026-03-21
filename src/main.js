@@ -94,7 +94,7 @@ import {
       <input id="vibe-input" type="text" placeholder="dark synthwave, jazz noir, studio ghibli..." autocomplete="off" />
       <button id="vibe-go">ENTER THE VIBE</button>
       <div id="vibe-status"></div>
-      <p>N = next (no MIDI) | R = reset | H = hud | F = fullscreen</p>
+      <p>keyboard = piano (Z-M, Q-P) | MIDI supported<br>ESC = reset | &#96; = hud | F11 = fullscreen</p>
     </div>
   `;
 })();
@@ -184,6 +184,7 @@ async function init(presetName = "synthwave") {
 
   music = new MusicAnalyzer();
   await music.initMIDI();
+  music.initKeyboard();
 
   music.onChord = (chordName, noteCount, velocity) => {
     growth.onChord(chordName, noteCount, velocity);
@@ -238,30 +239,19 @@ async function init(presetName = "synthwave") {
   });
 
   window.addEventListener("keydown", (e) => {
-    switch (e.key.toLowerCase()) {
-      case "r":
+    if (e.target.tagName === "INPUT") return;
+    switch (e.key) {
+      case "Escape":
         location.reload();
         break;
-      case "n": {
-        const roots = [60, 62, 64, 65, 67, 69, 71];
-        const root = roots[Math.floor(Math.random() * roots.length)];
-        const types = [
-          [0, 4, 7],
-          [0, 3, 7],
-          [0, 4, 7, 11],
-          [0, 3, 7, 10],
-        ];
-        const intervals = types[Math.floor(Math.random() * types.length)];
-        music.simChord(intervals.map((i) => root + i));
-        break;
-      }
-      case "h":
-        showHud = !showHud;
-        hudEl.style.display = showHud ? "block" : "none";
-        break;
-      case "f":
+      case "F11":
+        e.preventDefault();
         if (document.fullscreenElement) document.exitFullscreen();
         else document.documentElement.requestFullscreen();
+        break;
+      case "`": // backtick toggles HUD (no piano conflict)
+        showHud = !showHud;
+        hudEl.style.display = showHud ? "block" : "none";
         break;
     }
   });
