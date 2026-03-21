@@ -108,8 +108,9 @@ import { CameraController } from "./camera-controller.js";
       position: fixed; bottom: 8px; right: 8px; z-index: 20;
       font: 10px 'Press Start 2P', monospace; color: #c9d1d9;
       background: rgba(0,0,0,0.5); padding: 6px 10px;
-      pointer-events: none; display: none;
+      cursor: pointer; display: none;
     }
+    #cam-mode:hover { background: rgba(255,255,255,0.15); }
     #cam-toast {
       position: fixed; bottom: 40px; right: 8px; z-index: 20;
       font: 9px 'Press Start 2P', monospace; color: #ffd700;
@@ -128,7 +129,7 @@ import { CameraController } from "./camera-controller.js";
     <div id="key-selector">
       <select id="key-tonic">
         <option value="">Auto</option>
-        <option value="C">C</option><option value="C#">C#</option>
+        <option value="C" selected>C</option><option value="C#">C#</option>
         <option value="D">D</option><option value="Eb">Eb</option>
         <option value="E">E</option><option value="F">F</option>
         <option value="F#">F#</option><option value="G">G</option>
@@ -224,6 +225,7 @@ async function init(presetName = "synthwave") {
 
   growth = new GrowthEngine(world, cascade, weather, fireworks, scene);
   theory = new TheoryEngine();
+  theory.setKey("C", "major");
 
   // Apply vibe preset — colors, lighting, atmosphere, structural bias
   applyPreset(presetName, {
@@ -249,20 +251,24 @@ async function init(presetName = "synthwave") {
   camModeEl.textContent = "ORBIT";
 
   const MODES = ["orbit", "pan", "fly"];
+  function cycleCamera() {
+    const idx = (MODES.indexOf(camCtrl.mode) + 1) % MODES.length;
+    camCtrl.setMode(MODES[idx]);
+    camModeEl.textContent = MODES[idx].toUpperCase();
+    camToastEl.textContent = MODES[idx].toUpperCase() + " MODE";
+    camToastEl.classList.add("show");
+    clearTimeout(camToastEl._timer);
+    camToastEl._timer = setTimeout(
+      () => camToastEl.classList.remove("show"),
+      1500,
+    );
+  }
+
+  camModeEl.addEventListener("click", cycleCamera);
+
   window.addEventListener("keydown", (e) => {
     if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-    if (e.key.toLowerCase() === "c") {
-      const idx = (MODES.indexOf(camCtrl.mode) + 1) % MODES.length;
-      camCtrl.setMode(MODES[idx]);
-      camModeEl.textContent = MODES[idx].toUpperCase();
-      camToastEl.textContent = MODES[idx].toUpperCase() + " MODE";
-      camToastEl.classList.add("show");
-      clearTimeout(camToastEl._timer);
-      camToastEl._timer = setTimeout(
-        () => camToastEl.classList.remove("show"),
-        1500,
-      );
-    }
+    if (e.key.toLowerCase() === "c") cycleCamera();
   });
 
   music = new MusicAnalyzer();
