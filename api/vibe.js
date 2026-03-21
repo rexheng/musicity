@@ -38,12 +38,13 @@ export default async function handler(req, res) {
   const { prompt } = req.body;
   if (!prompt) return res.status(400).json({ error: "prompt required" });
 
-  const apiKey = process.env.KIMI_API_KEY;
-  if (!apiKey) return res.status(500).json({ error: "KIMI_API_KEY not set" });
+  const apiKey = process.env.OPENROUTER_API_KEY;
+  if (!apiKey)
+    return res.status(500).json({ error: "OPENROUTER_API_KEY not set" });
 
   try {
     const response = await fetch(
-      "https://api.moonshot.cn/v1/chat/completions",
+      "https://openrouter.ai/api/v1/chat/completions",
       {
         method: "POST",
         headers: {
@@ -51,7 +52,7 @@ export default async function handler(req, res) {
           Authorization: `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          model: "kimi-k2.5",
+          model: "nvidia/nemotron-3-nano-30b-a3b:free",
           messages: [
             { role: "system", content: SYSTEM_PROMPT },
             { role: "user", content: prompt },
