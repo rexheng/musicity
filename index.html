@@ -417,21 +417,26 @@ function makePond(w = 7, d = 5) {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// TERRAIN
+// TERRAIN — generates ring-by-ring, expanding as village grows
 // ═══════════════════════════════════════════════════════════════
-function generateTerrain() {
+function generateTerrainRing(innerR, outerR) {
   const blocks = [];
-  for (let x = -WORLD_R; x < WORLD_R; x++)
-    for (let z = -WORLD_R; z < WORLD_R; z++) {
-      if (x * x + z * z > WORLD_R * WORLD_R) continue;
+  const ir2 = innerR * innerR;
+  const or2 = outerR * outerR;
+  for (let x = -outerR; x <= outerR; x++)
+    for (let z = -outerR; z <= outerR; z++) {
+      const d2 = x * x + z * z;
+      if (d2 > or2 || d2 < ir2) continue;
       const h = terrainHeight(x, z);
       blocks.push({ x, y: h, z, type: 'snow' });
       if (h > 0) blocks.push({ x, y: h - 1, z, type: 'dirt' });
     }
-  // Radial sort — cascades outward from center
   blocks.sort((a, b) => (a.x * a.x + a.z * a.z) - (b.x * b.x + b.z * b.z));
   return blocks;
 }
+
+// Terrain radius per growth ring
+const TERRAIN_RADIUS = [8, 15, 23, 30];
 
 // ═══════════════════════════════════════════════════════════════
 // CASCADE ANIMATOR
@@ -584,6 +589,7 @@ class GrowthEngine {
     this.nightStarted = false;
     this.nightStartTime = null;
     this.nightProgress = 0;
+    this.terrainRing = 0; // tracks which terrain ring is revealed
   }
 
   get elapsed() {
@@ -600,14 +606,15 @@ class GrowthEngine {
   onChord(chordName, noteCount, velocity) {
     this.start();
 
-    // First chord → terrain + center tree
+    // First chord → initial terrain (small circle) + center tree
     if (!this.terrainReady) {
-      this.cascade.add(generateTerrain(), 250);
+      this.cascade.add(generateTerrainRing(0, TERRAIN_RADIUS[0]), 200);
+      this.terrainRing = 1;
       setTimeout(() => {
         const gy = terrainHeight(0, 0) + 1;
         this.cascade.add(offsetBlocks(christmasTree(), 0, gy, 0), 8);
         this._addPointLight(0, gy + 11, 0);
-      }, 1200);
+      }, 600);
       this.terrainReady = true;
       this.ringIdx = 1;
       this.slotIdx = 0;
@@ -648,6 +655,13 @@ class GrowthEngine {
     if (this.slotIdx >= ring.count) {
       this.ringIdx++;
       this.slotIdx = 0;
+      // Expand terrain for the new ring
+      if (this.terrainRing < TERRAIN_RADIUS.length) {
+        const prevR = TERRAIN_RADIUS[this.terrainRing - 1];
+        const nextR = TERRAIN_RADIUS[this.terrainRing];
+        this.cascade.add(generateTerrainRing(prevR, nextR), 150);
+        this.terrainRing++;
+      }
     }
     this.placed++;
     this._checkMilestones();
@@ -763,7 +777,7 @@ class GrowthEngine {
       this._turnOnLights();
       this.lightsOn = true;
     }
-    if (!this.nightStarted && this.placed >= 15) {
+    if (!this.nightStarted && this.placed >= 22) {
       this.nightStartTime = performance.now() / 1000;
       this.nightStarted = true;
     }
@@ -776,8 +790,8 @@ class GrowthEngine {
   }
 
   _addPointLight(x, y, z) {
-    if (this.pointLights.length >= 20) return;
-    const light = new THREE.PointLight(0xffe082, 0, 8, 2);
+    if (this.pointLights.length >= 30) return;
+    const light = new THREE.PointLight(0xffe082, 0, 12, 1.5);
     light.position.set(x, y + 0.5, z);
     this.scene.add(light);
     this.pointLights.push(light);
@@ -786,8 +800,8 @@ class GrowthEngine {
   updateNight() {
     if (!this.nightStarted) return;
     const elapsed = performance.now() / 1000 - this.nightStartTime;
-    this.nightProgress = Math.min(1, elapsed / 15);
-    const intensity = this.nightProgress * 1.8;
+    this.nightProgress = Math.min(1, elapsed / 20); // slower transition (20s)
+    const intensity = this.nightProgress * 3.5; // brighter point lights
     for (const pl of this.pointLights) pl.intensity = intensity;
   }
 }
@@ -1137,9 +1151,9 @@ async function init() {
     // Night transition
     const np = growth.nightProgress;
     if (np > 0) {
-      sun.intensity = THREE.MathUtils.lerp(1.2, 0.05, np);
+      sun.intensity = THREE.MathUtils.lerp(1.2, 0.2, np);
       sun.color.copy(DAY_SUN).lerp(NIGHT_SUN, np);
-      ambient.intensity = THREE.MathUtils.lerp(0.35, 0.03, np);
+      ambient.intensity = THREE.MathUtils.lerp(0.35, 0.12, np);
 
       skyMat.uniforms.uTop.value.copy(DAY_SKY_T).lerp(NIGHT_SKY_T, np);
       skyMat.uniforms.uBottom.value.copy(DAY_SKY_B).lerp(NIGHT_SKY_B, np);
@@ -1147,8 +1161,8 @@ async function init() {
       scene.fog.color.copy(DAY_FOG).lerp(NIGHT_FOG, np);
       scene.fog.density = THREE.MathUtils.lerp(0.006, 0.01, np);
 
-      bloomPass.strength = THREE.MathUtils.lerp(0.15, 0.8, np);
-      bloomPass.threshold = THREE.MathUtils.lerp(0.9, 0.5, np);
+      bloomPass.strength = THREE.MathUtils.lerp(0.15, 0.6, np);
+      bloomPass.threshold = THREE.MathUtils.lerp(0.9, 0.6, np);
     }
 
     // Camera — orbit + pull back based on growth
