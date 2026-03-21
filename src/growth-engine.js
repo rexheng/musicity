@@ -41,6 +41,7 @@ export class GrowthEngine {
 
     // Collision tracking — bounding boxes of placed structures
     this.occupiedZones = []; // [{x1, z1, x2, z2}]
+    this.vibeBias = []; // structural tags from vibe preset
   }
 
   get elapsed() {
@@ -121,7 +122,8 @@ export class GrowthEngine {
 
     const gy = terrainHeight(pos.x, pos.z) + 1;
 
-    const tags = this._chordToTags(chordName, noteCount, this.ringIdx);
+    const chordTags = this._chordToTags(chordName, noteCount, this.ringIdx);
+    const tags = [...chordTags, ...this.vibeBias];
     const entry = selectRandom(tags);
     this._placeStructure(entry, pos.x, gy, pos.z);
     this._generatePath(pos.x, pos.z);
