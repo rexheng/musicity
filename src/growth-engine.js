@@ -134,34 +134,39 @@ export class GrowthEngine {
     // Ensure terrain covers this ring
     this._expandTerrain(ring.r + 8);
 
-    // Find a non-overlapping position
-    const pos = this._findValidPosition(ring);
+    // Determine what we're placing so we can compute its actual size
+    let entry;
+    let preGenBlocks = null;
+    let preGenRotation = 0;
+
+    if (discovery) {
+      const dStruct = DISCOVERY_STRUCTURES[discovery.name];
+      if (dStruct) entry = dStruct;
+    }
+    if (!entry) {
+      const chordTags = this._chordToTags(chordName, noteCount, this.ringIdx);
+      const tags = [...chordTags, ...this.vibeBias];
+      const pool = this.environment?.structures ?? null;
+      entry = selectRandom(tags, pool);
+    }
+
+    // Pre-generate blocks for library structures to measure actual extents
+    let halfW = 8, halfD = 8;
+    if (entry && entry.factory) {
+      preGenRotation = Math.floor(Math.random() * 4);
+      preGenBlocks = rotateBlocks(entry.factory(), preGenRotation);
+      const ext = this._blockExtents(preGenBlocks);
+      halfW = ext.halfW;
+      halfD = ext.halfD;
+    }
+
+    // Find a non-overlapping position using actual building size
+    const pos = this._findValidPosition(ring, halfW, halfD);
     if (!pos) return; // extremely unlikely edge case
 
     const gy = terrainHeight(pos.x, pos.z) + 1;
 
-    // Discovery landmark placement — unique structure for first-time discoveries
-    if (discovery) {
-      const dStruct = DISCOVERY_STRUCTURES[discovery.name];
-      if (dStruct) {
-        this._placeStructure(dStruct, pos.x, gy, pos.z);
-        this._generatePath(pos.x, pos.z);
-        this.slotIdx++;
-        if (this.slotIdx >= ring.count) {
-          this.ringIdx++;
-          this.slotIdx = 0;
-        }
-        this.placed++;
-        this._checkMilestones();
-        return;
-      }
-    }
-
-    const chordTags = this._chordToTags(chordName, noteCount, this.ringIdx);
-    const tags = [...chordTags, ...this.vibeBias];
-    const pool = this.environment?.structures ?? null;
-    const entry = selectRandom(tags, pool);
-    this._placeStructure(entry, pos.x, gy, pos.z);
+    this._placeStructure(entry, pos.x, gy, pos.z, preGenBlocks, preGenRotation);
     this._generatePath(pos.x, pos.z);
 
     // Advance slot
@@ -174,11 +179,26 @@ export class GrowthEngine {
     this._checkMilestones();
   }
 
+  // Compute half-extents of a block array (from origin)
+  _blockExtents(blocks) {
+    let mnX = Infinity, mxX = -Infinity, mnZ = Infinity, mxZ = -Infinity;
+    for (const b of blocks) {
+      if (b.x < mnX) mnX = b.x;
+      if (b.x > mxX) mxX = b.x;
+      if (b.z < mnZ) mnZ = b.z;
+      if (b.z > mxZ) mxZ = b.z;
+    }
+    return {
+      halfW: Math.max(Math.abs(mnX), Math.abs(mxX), 1),
+      halfD: Math.max(Math.abs(mnZ), Math.abs(mxZ), 1),
+    };
+  }
+
   // Find a position with MIN_GAP clearance from all existing structures
-  _findValidPosition(ring) {
+  _findValidPosition(ring, halfW = 8, halfD = 8) {
     const basePos = this._slotPos(this.ringIdx, this.slotIdx);
 
-    if (this._hasGap(basePos.x, basePos.z)) return basePos;
+    if (this._hasGap(basePos.x, basePos.z, halfW, halfD)) return basePos;
 
     // Try tangent offsets along the ring
     const angle =
@@ -189,7 +209,7 @@ export class GrowthEngine {
     for (const offset of [4, -4, 8, -8, 12, -12]) {
       const tx = Math.round(basePos.x + tangentX * offset);
       const tz = Math.round(basePos.z + tangentZ * offset);
-      if (this._hasGap(tx, tz)) return { x: tx, z: tz };
+      if (this._hasGap(tx, tz, halfW, halfD)) return { x: tx, z: tz };
     }
 
     // Push outward
@@ -198,20 +218,19 @@ export class GrowthEngine {
     for (const push of [6, 12, 18]) {
       const tx = Math.round(basePos.x + radialX * push);
       const tz = Math.round(basePos.z + radialZ * push);
-      if (this._hasGap(tx, tz)) return { x: tx, z: tz };
+      if (this._hasGap(tx, tz, halfW, halfD)) return { x: tx, z: tz };
     }
 
     return basePos;
   }
 
-  // Check if placing a ~16×16 structure at (cx,cz) has MIN_GAP clearance
-  _hasGap(cx, cz) {
-    const halfW = 8;
+  // Check if placing a structure at (cx,cz) has MIN_GAP clearance
+  _hasGap(cx, cz, halfW = 8, halfD = 8) {
     const newZone = {
       x1: cx - halfW - MIN_GAP,
-      z1: cz - halfW - MIN_GAP,
+      z1: cz - halfD - MIN_GAP,
       x2: cx + halfW + MIN_GAP,
-      z2: cz + halfW + MIN_GAP,
+      z2: cz + halfD + MIN_GAP,
     };
     for (const zone of this.occupiedZones) {
       // Check if expanded zone overlaps any existing zone
@@ -273,7 +292,7 @@ export class GrowthEngine {
     return ["residential", "cozy"];
   }
 
-  _placeStructure(entry, x, y, z) {
+  _placeStructure(entry, x, y, z, preGenBlocks = null, preGenRotation = 0) {
     if (entry === "trees") {
       this.cascade.add(offsetBlocks(evergreen(), x, y, z), 8);
       this.cascade.add(offsetBlocks(evergreen(), x + 4, y, z + 2), 8);
@@ -309,10 +328,9 @@ export class GrowthEngine {
       return;
     }
 
-    // Library-based structure — random rotation
+    // Library-based structure — use pre-generated blocks if available
     if (entry && entry.factory) {
-      const rotation = Math.floor(Math.random() * 4); // 0,1,2,3 = 0°,90°,180°,270°
-      const blocks = rotateBlocks(entry.factory(), rotation);
+      const blocks = preGenBlocks || rotateBlocks(entry.factory(), preGenRotation);
       this.cascade.add(offsetBlocks(blocks, x, y, z), entry.cascade || 15);
       this.chimneys.push({ x, y: y + (entry.chimneyH || 8), z });
       this._registerFootprint(blocks, x, y, z);

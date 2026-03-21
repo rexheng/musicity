@@ -18,6 +18,7 @@ import {
   getStructuralBias,
   resolveEnvironment,
 } from "./vibes/vibe-engine.js";
+import { PRESET_NAMES, PRESETS } from "./vibes/presets.js";
 import { lookupSong } from "./song-lookup.js";
 import { analyzeSong } from "./chord-analyzer.js";
 import { CameraController } from "./camera-controller.js";
@@ -72,6 +73,15 @@ import { CameraController } from "./camera-controller.js";
     }
     #song-panel-toggle.visible { display: block; }
     #song-panel-toggle:hover { background: rgba(255,255,255,0.15); }
+    #vibe-selector {
+      position: fixed; top: 8px; left: 80px; z-index: 25;
+      font: 10px 'Press Start 2P', monospace; background: rgba(0,0,0,0.7); color: #c9d1d9;
+      border: 1px solid rgba(255,255,255,0.15); padding: 6px 8px; cursor: pointer; outline: none;
+      display: none;
+    }
+    #vibe-selector.visible { display: block; }
+    #vibe-selector:hover { background: rgba(255,255,255,0.15); }
+    #vibe-selector option { background: #0d1117; color: #c9d1d9; }
     #song-panel {
       position: fixed; top: 0; right: 0; width: 340px; height: 100%; z-index: 20;
       background: rgba(13,17,23,0.92); border-left: 1px solid rgba(255,255,255,0.1);
@@ -143,6 +153,7 @@ import { CameraController } from "./camera-controller.js";
     </div>
     <div id="hud"></div>
     <button id="song-panel-toggle">SONGS</button>
+    <select id="vibe-selector"></select>
     <div id="song-panel">
       <h3>SONG LOOKUP</h3>
       <input id="song-search" type="text" placeholder="Wonderwall - Oasis" autocomplete="off" />
@@ -462,6 +473,40 @@ export async function initApp(presetName = "synthwave") {
   initSongPanel();
   const songToggleEl = document.getElementById("song-panel-toggle");
   if (songToggleEl) songToggleEl.classList.add("visible");
+  initVibeSelector(presetName);
+}
+
+// ── Vibe Palette Dropdown ──
+function initVibeSelector(currentPreset) {
+  const sel = document.getElementById("vibe-selector");
+  if (!sel) return;
+
+  // Populate options
+  for (const name of PRESET_NAMES) {
+    const opt = document.createElement("option");
+    opt.value = name;
+    opt.textContent = PRESETS[name].label;
+    if (name === currentPreset) opt.selected = true;
+    sel.appendChild(opt);
+  }
+  sel.classList.add("visible");
+
+  sel.addEventListener("change", () => {
+    const picked = sel.value;
+    applyPreset(picked, {
+      scene,
+      sun,
+      ambient,
+      hemi,
+      skyMat,
+      bloomPass,
+      fog: scene.fog,
+      world,
+      weather,
+    });
+    growth.vibeBias = getStructuralBias(picked);
+    growth.environment = resolveEnvironment(picked);
+  });
 }
 
 // ── Song Lookup Panel (deferred — DOM created by setupDOM inside init) ──

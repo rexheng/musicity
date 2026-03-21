@@ -18,6 +18,7 @@ export class CameraController {
     this._orbitDragStart = { x: 0, y: 0 };
     this._orbitAngleOffset = 0;
     this._orbitElevationOffset = 0;
+    this._orbitZoom = 1; // multiplier on orbit radius (scroll to zoom)
 
     // Pan state
     this.panOffset = new THREE.Vector3(0, 18, 0);
@@ -73,6 +74,7 @@ export class CameraController {
       this.autoRotate = true;
       this._orbitAngleOffset = 0;
       this._orbitElevationOffset = 0;
+      this._orbitZoom = 1;
     } else if (mode === "fly") {
       window.__cameraFlyActive = true;
       // Initialize fly orientation from current camera
@@ -116,15 +118,16 @@ export class CameraController {
   }
 
   _updateOrbit(dt, progress, elapsed) {
-    const camRadius = 30 + progress * 35;
-    const camHeight = 18 + progress * 25;
+    const baseRadius = 30 + progress * 35;
+    const camRadius = baseRadius * this._orbitZoom;
+    const camHeight = (18 + progress * 25) * this._orbitZoom;
 
     if (this.autoRotate && !this._orbitDragging) {
       this.orbitAngle = elapsed * 0.04;
     }
 
     const angle = this.orbitAngle + this._orbitAngleOffset;
-    const elevOffset = this._orbitElevationOffset * 15; // map drag to height
+    const elevOffset = this._orbitElevationOffset * 15;
 
     this.camera.position.set(
       Math.sin(angle) * camRadius,
@@ -231,14 +234,22 @@ export class CameraController {
   _onWheel(e) {
     e.preventDefault();
     if (this.mode === "orbit") {
-      // Adjust nothing — orbit radius is driven by progress
-      // Instead zoom by moving closer/further via a radius multiplier isn't needed
-      // We'll adjust the elevation offset for scroll
+      this._orbitZoom = THREE.MathUtils.clamp(
+        this._orbitZoom + e.deltaY * 0.001,
+        0.3,
+        2.5,
+      );
     } else if (this.mode === "pan") {
       this.panZoom = THREE.MathUtils.clamp(
         this.panZoom + e.deltaY * 0.03,
         10,
         120,
+      );
+    } else if (this.mode === "fly") {
+      this._flySpeed = THREE.MathUtils.clamp(
+        this._flySpeed + (e.deltaY > 0 ? -3 : 3),
+        5,
+        80,
       );
     }
   }
