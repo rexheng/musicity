@@ -16,6 +16,7 @@ import {
   fetchVibe,
   applyPreset,
   getStructuralBias,
+  resolveEnvironment,
 } from "./vibes/vibe-engine.js";
 import { lookupSong } from "./song-lookup.js";
 import { analyzeSong } from "./chord-analyzer.js";
@@ -250,6 +251,7 @@ async function init(presetName = "synthwave") {
     weather,
   });
   growth.vibeBias = getStructuralBias(presetName);
+  growth.environment = resolveEnvironment(presetName);
 
   music = new MusicAnalyzer();
   await music.initMIDI();

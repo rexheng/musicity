@@ -9,11 +9,8 @@ import {
   makePond,
 } from "./structures.js";
 import { Tonal } from "./music-analyzer.js";
-import {
-  STRUCTURE_LIBRARY,
-  selectRandom,
-  DISCOVERY_STRUCTURES,
-} from "./structure-library.js";
+import { DISCOVERY_STRUCTURES } from "./structure-library.js";
+import { selectRandom } from "./environments/index.js";
 
 const MAX_OVERLAP_BLOCKS = 6; // max bounding-box overlap area allowed
 
@@ -43,6 +40,7 @@ export class GrowthEngine {
     // Collision tracking — bounding boxes of placed structures
     this.occupiedZones = []; // [{x1, z1, x2, z2}]
     this.vibeBias = []; // structural tags from vibe preset
+    this.environment = null; // set by main.js after vibe selection
   }
 
   get elapsed() {
@@ -86,13 +84,16 @@ export class GrowthEngine {
       this.terrainRing = 1;
       setTimeout(() => {
         const gy = terrainHeight(0, 0) + 1;
-        const tree = STRUCTURE_LIBRARY.find(
-          (s) => s.id === "grand_christmas_tree",
-        );
-        const blocks = tree.factory();
-        this.cascade.add(offsetBlocks(blocks, 0, gy, 0), 8);
-        this._addPointLight(0, gy + 16, 0);
-        this._registerFootprint(blocks, 0, gy, 0);
+        const landmark = this.environment?.centerLandmark;
+        if (landmark) {
+          const blocks = landmark.factory();
+          this.cascade.add(
+            offsetBlocks(blocks, 0, gy, 0),
+            landmark.cascade || 8,
+          );
+          this._addPointLight(0, gy + (landmark.chimneyH || 16), 0);
+          this._registerFootprint(blocks, 0, gy, 0);
+        }
       }, 100);
       this.terrainReady = true;
       this.ringIdx = 1;
@@ -141,7 +142,8 @@ export class GrowthEngine {
 
     const chordTags = this._chordToTags(chordName, noteCount, this.ringIdx);
     const tags = [...chordTags, ...this.vibeBias];
-    const entry = selectRandom(tags);
+    const pool = this.environment?.structures ?? null;
+    const entry = selectRandom(tags, pool);
     this._placeStructure(entry, pos.x, gy, pos.z);
     this._generatePath(pos.x, pos.z);
 

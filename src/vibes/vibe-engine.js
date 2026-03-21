@@ -1,6 +1,7 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js";
 import { PRESETS } from "./presets.js";
 import { BLOCKS } from "../constants.js";
+import { getEnvironment } from "../environments/index.js";
 
 // Fetch vibe preset from API
 export async function fetchVibe(prompt) {
@@ -78,8 +79,31 @@ export function applyPreset(
   scene.userData.vibeName = presetName;
 }
 
-// Get structural bias tags for a preset (merges with chord-derived tags)
+// Get structural bias tags for a preset
 export function getStructuralBias(presetName) {
   const p = PRESETS[presetName];
   return p ? p.structuralBias : [];
+}
+
+// Map vibes → environments
+const VIBE_ENV_MAP = {
+  cyberpunk: "futuristic",
+  synthwave: "futuristic",
+  noir: "urban",
+  industrial: "industrial",
+  steampunk: "industrial",
+  gothic_cathedral: "gothic",
+  bioluminescent_cave: "gothic",
+  celestial: "gothic",
+  ancient_ruins: "ruins",
+  solar_desert: "ruins",
+  deep_ocean: "ruins",
+  enchanted_forest: "forest",
+  overgrown_city: "forest",
+  ice_palace: "winter",
+};
+
+export function resolveEnvironment(presetName) {
+  const envId = VIBE_ENV_MAP[presetName] ?? "village";
+  return getEnvironment(envId);
 }
