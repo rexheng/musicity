@@ -194,6 +194,31 @@ import { CameraController } from "./camera-controller.js";
     .prog-item .prog-desc { font-size: 7px; color: #8b949e; line-height: 1.6; }
     .prog-item.locked .prog-desc { color: #30363d; }
     .prog-item .prog-building { font-size: 7px; color: #88ffaa; margin-top: 3px; }
+    #chorddict-btn {
+      position: fixed; right: 8px; top: 50%; transform: translateY(-50%);
+      z-index: 25; font: 9px 'Press Start 2P', monospace;
+      background: rgba(0,0,0,0.7); color: #58a6ff;
+      border: 1px solid rgba(88,166,255,0.3); padding: 8px 10px;
+      cursor: pointer; outline: none; display: none;
+      text-shadow: 1px 1px 0 #000;
+    }
+    #chorddict-btn.visible { display: block; }
+    #chorddict-btn:hover { background: rgba(88,166,255,0.15); }
+    #chorddict-panel {
+      position: fixed; top: 0; right: 0; width: 320px; height: 100%; z-index: 20;
+      background: rgba(13,17,23,0.95); border-left: 1px solid rgba(88,166,255,0.15);
+      font-family: 'Press Start 2P', monospace; color: #c9d1d9;
+      transform: translateX(100%); transition: transform 0.3s ease;
+      display: flex; flex-direction: column; padding: 16px; overflow-y: auto;
+    }
+    #chorddict-panel.open { transform: translateX(0); }
+    #chorddict-panel h3 { font-size: 11px; color: #58a6ff; margin-bottom: 14px; }
+    .dict-section { font-size: 8px; color: #ffd700; margin: 14px 0 6px; border-bottom: 1px solid #21262d; padding-bottom: 4px; }
+    .dict-item { margin-bottom: 8px; padding: 8px; border: 1px solid #21262d; border-radius: 3px; }
+    .dict-item .dict-symbol { font-size: 10px; color: #e6edf3; margin-bottom: 2px; }
+    .dict-item .dict-name { font-size: 8px; color: #58a6ff; margin-bottom: 3px; }
+    .dict-item .dict-formula { font-size: 7px; color: #aaddff; margin-bottom: 3px; }
+    .dict-item .dict-fn { font-size: 7px; color: #8b949e; line-height: 1.6; }
   `;
   document.head.appendChild(style);
 
@@ -265,6 +290,11 @@ import { CameraController } from "./camera-controller.js";
       <h3>DISCOVERIES</h3>
       <div class="prog-count">0 / 13 unlocked</div>
       <div id="progress-list"></div>
+    </div>
+    <button id="chorddict-btn">CHORDS</button>
+    <div id="chorddict-panel">
+      <h3>CHORD DICTIONARY</h3>
+      <div id="chorddict-list"></div>
     </div>
   `;
 })();
@@ -610,6 +640,7 @@ export async function initApp(presetName = "synthwave") {
   if (toolbar) toolbar.classList.add("visible");
   initSettings();
   initProgressPanel();
+  initChordDict();
 }
 
 // ── Vibe Palette Dropdown ──
@@ -827,6 +858,79 @@ function initProgressPanel() {
 
   render();
   panel._render = render;
+}
+
+// ── Chord Dictionary Panel ──
+function initChordDict() {
+  const btn = document.getElementById("chorddict-btn");
+  const panel = document.getElementById("chorddict-panel");
+  const list = document.getElementById("chorddict-list");
+  if (!btn || !panel) return;
+
+  btn.classList.add("visible");
+  btn.addEventListener("click", () => panel.classList.toggle("open"));
+
+  const DICT = [
+    {
+      section: "TRIADS",
+      chords: [
+        { sym: "C", name: "Major", formula: "1 - 3 - 5", fn: "Stable and bright. The home base of most songs — conveys resolution and happiness." },
+        { sym: "Cm", name: "Minor", formula: "1 - b3 - 5", fn: "Darker, emotional. Sadness, introspection, tension that wants to move somewhere." },
+        { sym: "Cdim", name: "Diminished", formula: "1 - b3 - b5", fn: "Tense and unstable. Creates urgency — pulls strongly toward resolution. Often a passing chord." },
+        { sym: "Caug", name: "Augmented", formula: "1 - 3 - #5", fn: "Mysterious, dreamlike. Raises the 5th to create an unsettled, floating quality." },
+      ],
+    },
+    {
+      section: "SUSPENDED",
+      chords: [
+        { sym: "Csus2", name: "Suspended 2nd", formula: "1 - 2 - 5", fn: "Open and airy. Replaces the 3rd with the 2nd — neither major nor minor. Ambiguous mood." },
+        { sym: "Csus4", name: "Suspended 4th", formula: "1 - 4 - 5", fn: "Tense, wants to resolve. The 4th hangs in suspense before falling to the 3rd." },
+      ],
+    },
+    {
+      section: "SEVENTHS",
+      chords: [
+        { sym: "Cmaj7", name: "Major 7th", formula: "1 - 3 - 5 - 7", fn: "Lush and jazzy. Adds warmth and sophistication to a major chord. Dreamy." },
+        { sym: "Cm7", name: "Minor 7th", formula: "1 - b3 - 5 - b7", fn: "Smooth and mellow. The bread and butter of jazz and neo-soul. Relaxed sadness." },
+        { sym: "C7", name: "Dominant 7th", formula: "1 - 3 - 5 - b7", fn: "Bluesy tension. Wants to resolve down a 5th — the engine of the V-I cadence." },
+        { sym: "Cdim7", name: "Diminished 7th", formula: "1 - b3 - b5 - bb7", fn: "Maximum tension. Symmetrical and dissonant — used for dramatic key changes." },
+        { sym: "Cm7b5", name: "Half-Diminished", formula: "1 - b3 - b5 - b7", fn: "Bittersweet tension. The ii chord in minor keys — sets up the V-i resolution." },
+      ],
+    },
+    {
+      section: "EXTENSIONS",
+      chords: [
+        { sym: "Cadd9", name: "Add 9", formula: "1 - 3 - 5 - 9", fn: "Sparkle on top. Adds color without the 7th — bright, modern pop sound." },
+        { sym: "C9", name: "Dominant 9th", formula: "1 - 3 - 5 - b7 - 9", fn: "Funky and full. Stacks a 9th on a dominant 7th — R&B and funk staple." },
+        { sym: "C11", name: "11th", formula: "1 - 3 - 5 - b7 - 9 - 11", fn: "Wide and complex. Thick voicing used in jazz and gospel for rich harmonic color." },
+        { sym: "C13", name: "13th", formula: "1 - 3 - 5 - b7 - 9 - 11 - 13", fn: "Full stack. All 7 notes — the ultimate jazz chord. Smooth, sophisticated closure." },
+        { sym: "C6", name: "Major 6th", formula: "1 - 3 - 5 - 6", fn: "Vintage warmth. Classic jazz and oldies sound — sweet without the tension of a 7th." },
+        { sym: "Cm6", name: "Minor 6th", formula: "1 - b3 - 5 - 6", fn: "Noir and moody. The minor detective-movie chord — elegant melancholy." },
+      ],
+    },
+    {
+      section: "ALTERED",
+      chords: [
+        { sym: "C7#9", name: "7 Sharp 9", formula: "1 - 3 - 5 - b7 - #9", fn: "The Hendrix chord. Major and minor clash at once — raw, aggressive, iconic." },
+        { sym: "C7b9", name: "7 Flat 9", formula: "1 - 3 - 5 - b7 - b9", fn: "Dark dominant. Extreme pull toward resolution — tension you can feel in your teeth." },
+        { sym: "C7#5", name: "7 Sharp 5", formula: "1 - 3 - #5 - b7", fn: "Augmented dominant. Unstable and exotic — jazz voice leading tool." },
+      ],
+    },
+  ];
+
+  let html = "";
+  for (const group of DICT) {
+    html += `<div class="dict-section">${group.section}</div>`;
+    for (const c of group.chords) {
+      html += `<div class="dict-item">`;
+      html += `<div class="dict-symbol">${c.sym}</div>`;
+      html += `<div class="dict-name">${c.name}</div>`;
+      html += `<div class="dict-formula">${c.formula}</div>`;
+      html += `<div class="dict-fn">${c.fn}</div>`;
+      html += `</div>`;
+    }
+  }
+  list.innerHTML = html;
 }
 
 // ── Song Lookup Panel (deferred — DOM created by setupDOM inside init) ──
