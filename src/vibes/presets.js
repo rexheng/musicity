@@ -518,6 +518,38 @@ export const PRESETS = {
     ],
     smokeColor: 0xccaaff,
   },
+  christmas: {
+    label: "CHRISTMAS",
+    structuralBias: ["festive", "cozy", "warm", "natural", "landmark"],
+    palette: {
+      snow: 0xf5f5f5,
+      dirt: 0x8b6914,
+      stone: 0x9e9e9e,
+      oak_planks: 0xd7ccc8,
+      spruce_wood: 0x5d4037,
+      glass: 0xadd8e6,
+      red_wool: 0xcc0000,
+      green_wool: 0x006600,
+      blue_wool: 0x1e88e5,
+      gold: 0xffd700,
+      glowstone: 0xffe082,
+      leaves: 0x2e7d32,
+      ice: 0xb3e5fc,
+      cobblestone: 0x757575,
+    },
+    sky: { top: 0x1a2a4a, bottom: 0x3a4a6a },
+    fog: { color: 0x2a3a5a, density: 0.005 },
+    sun: { color: 0xeeeeff, intensity: 0.7 },
+    ambient: { color: 0x4a5a7a, intensity: 0.4 },
+    hemi: { sky: 0x5a6a8a, ground: 0x3a3a4a, intensity: 0.3 },
+    bloom: { strength: 0.4, threshold: 0.55 },
+    glowIntensity: 2.0,
+    weather: [
+      { type: "snow", color: 0xffffff, count: 1000, speed: 1.2, size: 0.1 },
+      { type: "sparkles", color: 0xffd700, count: 80, speed: 0.08, size: 0.06 },
+    ],
+    smokeColor: 0xcccccc,
+  },
 };
 
 export const PRESET_NAMES = Object.keys(PRESETS);

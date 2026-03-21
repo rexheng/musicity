@@ -380,63 +380,202 @@ function northPoleWorkshop() {
   return sortBuild(b);
 }
 
+// ── candy_cane_arch  10×3×12 ──────────────────────────────────
+function candyCaneArch() {
+  const b = [];
+  // Two candy cane pillars: alternating red_wool / snow
+  for (let y = 0; y <= 10; y++) {
+    const t = y % 2 === 0 ? "red_wool" : "snow";
+    add(b, 0, y, 0, t);
+    add(b, 1, y, 0, t);
+    add(b, 8, y, 0, t);
+    add(b, 9, y, 0, t);
+  }
+  // Arch span across top
+  for (let x = 2; x <= 7; x++) {
+    const t = x % 2 === 0 ? "red_wool" : "snow";
+    add(b, x, 11, 0, t);
+    add(b, x, 10, 0, t);
+  }
+  // Gold star at center top
+  add(b, 4, 12, 0, "gold");
+  add(b, 5, 12, 0, "gold");
+  add(b, 4, 11, 0, "glowstone");
+  add(b, 5, 11, 0, "glowstone");
+  return sortBuild(b);
+}
+
+// ── gift_pile  8×8×6 ─────────────────────────────────────────
+function giftPile() {
+  const b = [];
+  const gifts = [
+    { x: 0, z: 0, w: 3, d: 3, h: 2, color: "red_wool" },
+    { x: 4, z: 0, w: 4, d: 3, h: 3, color: "blue_wool" },
+    { x: 1, z: 4, w: 3, d: 3, h: 2, color: "green_wool" },
+    { x: 5, z: 4, w: 3, d: 4, h: 2, color: "red_wool" },
+    { x: 2, z: 2, w: 2, d: 2, h: 4, color: "gold" },
+  ];
+  for (const g of gifts) {
+    for (let x = g.x; x < g.x + g.w; x++)
+      for (let z = g.z; z < g.z + g.d; z++)
+        for (let y = 0; y < g.h; y++) add(b, x, y, z, g.color);
+    // Ribbon on top (spruce_wood cross)
+    const cx = g.x + Math.floor(g.w / 2);
+    const cz = g.z + Math.floor(g.d / 2);
+    for (let x = g.x; x < g.x + g.w; x++) add(b, x, g.h, cz, "spruce_wood");
+    for (let z = g.z; z < g.z + g.d; z++) add(b, cx, g.h, z, "spruce_wood");
+    // Bow (gold dot)
+    add(b, cx, g.h + 1, cz, "gold");
+  }
+  return sortBuild(b);
+}
+
+// ── advent_house  14×10×10 ───────────────────────────────────
+function adventHouse() {
+  const b = [];
+  const W = 14,
+    D = 10,
+    H = 7;
+  addFloor(b, 0, 0, W - 1, D - 1, 0, "stone");
+  addWalls(b, 0, 0, W - 1, D - 1, 1, H, "oak_planks");
+  // 24 tiny "doors" on the front wall (colored squares in grid)
+  const colors = ["red_wool", "green_wool", "blue_wool", "gold"];
+  let doorNum = 0;
+  for (let row = 0; row < 4; row++)
+    for (let col = 0; col < 6; col++) {
+      const x = 1 + col * 2;
+      const y = 1 + row;
+      add(b, x, y, 0, colors[doorNum % colors.length]);
+      doorNum++;
+    }
+  // Star door at center for #25
+  add(b, 6, 5, 0, "gold");
+  add(b, 7, 5, 0, "gold");
+  add(b, 6, 6, 0, "glowstone");
+  add(b, 7, 6, 0, "glowstone");
+  // Pitched snow roof
+  addPitchedRoof(b, 0, 0, W - 1, D - 1, H + 1, "snow");
+  // Chimney
+  addColumn(b, 11, 2, H + 1, H + 4, "stone");
+  add(b, 6, 1, 5, "glowstone");
+  return sortBuild(b);
+}
+
+// ── wreath_tower  8×8×14 ─────────────────────────────────────
+function wreathTower() {
+  const b = [];
+  // Stone tower base
+  for (let y = 0; y <= 10; y++) addRing(b, 4, 4, 3, y, "stone");
+  // Wreath ring at top (leaves + red_wool berries)
+  for (let y = 8; y <= 10; y++) {
+    addRing(b, 4, 4, 4, y, "leaves");
+    // Red berries at cardinal points
+    for (const [dx, dz] of [
+      [4, 0],
+      [-4, 0],
+      [0, 4],
+      [0, -4],
+    ]) {
+      add(b, 4 + dx, y, 4 + dz, "red_wool");
+    }
+  }
+  // Bow at bottom of wreath
+  add(b, 4, 7, 0, "red_wool");
+  add(b, 3, 7, 0, "red_wool");
+  add(b, 5, 7, 0, "red_wool");
+  // Glowing candle at top center
+  addColumn(b, 4, 4, 11, 13, "gold");
+  add(b, 4, 14, 4, "glowstone");
+  return sortBuild(b);
+}
+
 // ═══════════════════════════════════════════════════════════════
 // WINTER ENVIRONMENT EXPORT
 // ═══════════════════════════════════════════════════════════════
+const _npw = {
+  id: "north_pole_workshop",
+  factory: northPoleWorkshop,
+  tags: ["landmark", "grand", "festive", "christmas", "warm"],
+  chimneyH: 15,
+  cascade: 8,
+};
+
 export const WINTER = {
   id: "winter",
   label: "Winter Wonderland",
-  centerLandmark: "north_pole_workshop",
+  centerLandmark: _npw,
   structures: [
     {
       id: "grand_christmas_tree",
       factory: grandChristmasTree,
-      tags: ["natural", "tall", "festive"],
+      tags: ["natural", "tall", "festive", "christmas"],
       chimneyH: 16,
       cascade: 8,
     },
     {
       id: "gingerbread_house",
       factory: gingerbreadHouse,
-      tags: ["residential", "cozy", "festive"],
+      tags: ["residential", "cozy", "festive", "christmas", "warm"],
       chimneyH: 10,
       cascade: 15,
     },
     {
       id: "ice_castle",
       factory: iceCastle,
-      tags: ["grand", "dramatic", "landmark"],
+      tags: ["grand", "dramatic", "landmark", "festive"],
       chimneyH: 15,
       cascade: 8,
     },
     {
       id: "ski_lodge",
       factory: skiLodge,
-      tags: ["residential", "large", "warm"],
+      tags: ["residential", "large", "warm", "cozy"],
       chimneyH: 10,
       cascade: 12,
     },
     {
       id: "snowman_field",
       factory: snowmanField,
-      tags: ["natural", "small", "festive"],
+      tags: ["natural", "small", "festive", "christmas"],
       chimneyH: 5,
       cascade: 20,
     },
     {
       id: "reindeer_stable",
       factory: reindeerStable,
-      tags: ["utility", "wide", "festive"],
+      tags: ["utility", "wide", "festive", "christmas", "warm"],
       chimneyH: 7,
       cascade: 15,
     },
     {
-      id: "north_pole_workshop",
-      factory: northPoleWorkshop,
-      tags: ["landmark", "grand", "festive"],
-      chimneyH: 15,
-      cascade: 8,
+      id: "candy_cane_arch",
+      factory: candyCaneArch,
+      tags: ["festive", "christmas", "landmark", "small"],
+      chimneyH: 12,
+      cascade: 10,
     },
+    {
+      id: "gift_pile",
+      factory: giftPile,
+      tags: ["festive", "christmas", "small", "cozy"],
+      chimneyH: 5,
+      cascade: 20,
+    },
+    {
+      id: "advent_house",
+      factory: adventHouse,
+      tags: ["residential", "festive", "christmas", "cozy", "warm"],
+      chimneyH: 10,
+      cascade: 15,
+    },
+    {
+      id: "wreath_tower",
+      factory: wreathTower,
+      tags: ["festive", "christmas", "tall", "landmark", "natural"],
+      chimneyH: 14,
+      cascade: 10,
+    },
+    _npw,
   ],
   defaultPalette: {
     wall: 0xd7ccc8,

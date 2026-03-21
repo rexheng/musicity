@@ -13,6 +13,7 @@ const VALID_PRESETS = [
   "bioluminescent_cave",
   "steampunk",
   "celestial",
+  "christmas",
 ];
 
 const SYSTEM_PROMPT = `You are a music vibe classifier for a voxel building visualizer.

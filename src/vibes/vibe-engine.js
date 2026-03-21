@@ -101,6 +101,7 @@ const VIBE_ENV_MAP = {
   enchanted_forest: "forest",
   overgrown_city: "forest",
   ice_palace: "winter",
+  christmas: "winter",
 };
 
 export function resolveEnvironment(presetName) {
