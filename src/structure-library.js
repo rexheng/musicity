@@ -711,6 +711,371 @@ export const STRUCTURE_LIBRARY = [
   },
 ];
 
+// ═══════════════════════════════════════════════════════════════
+// DISCOVERY LANDMARK STRUCTURES — unique buildings for progression discoveries
+// ═══════════════════════════════════════════════════════════════
+
+function popStage() {
+  const b = [];
+  // Raised wooden stage platform
+  addFloor(b, 0, 0, 9, 7, 0, 'oak_planks');
+  addFloor(b, 1, 1, 8, 6, 1, 'oak_planks');
+  addFloor(b, 1, 1, 8, 6, 2, 'oak_planks');
+  // Stage back wall
+  addWalls(b, 1, 1, 8, 6, 3, 5, 'spruce_wood');
+  // Gold spotlight posts
+  addColumn(b, 0, 0, 3, 7, 'spruce_wood');
+  addColumn(b, 9, 0, 3, 7, 'spruce_wood');
+  add(b, 0, 7, 0, 'gold'); add(b, 0, 8, 0, 'glowstone');
+  add(b, 9, 7, 0, 'gold'); add(b, 9, 8, 0, 'glowstone');
+  // Red & blue banners on back wall
+  addColumn(b, 2, 1, 3, 5, 'red_wool');
+  addColumn(b, 4, 1, 3, 5, 'blue_wool');
+  addColumn(b, 6, 1, 3, 5, 'red_wool');
+  addColumn(b, 8, 1, 3, 5, 'blue_wool');
+  // Stage lights
+  add(b, 5, 2, 3, 'glowstone');
+  return sortBuild(b);
+}
+
+function gazebo() {
+  const b = [];
+  // Floor
+  addFloor(b, 0, 0, 6, 6, 0, 'oak_planks');
+  // 4 spruce corner posts
+  addColumn(b, 0, 0, 1, 5, 'spruce_wood');
+  addColumn(b, 6, 0, 1, 5, 'spruce_wood');
+  addColumn(b, 0, 6, 1, 5, 'spruce_wood');
+  addColumn(b, 6, 6, 1, 5, 'spruce_wood');
+  // Open — no walls
+  // Glowstone roof
+  addFloor(b, 0, 0, 6, 6, 6, 'glowstone');
+  // Peaked cap
+  addFloor(b, 1, 1, 5, 5, 7, 'spruce_wood');
+  addFloor(b, 2, 2, 4, 4, 8, 'spruce_wood');
+  add(b, 3, 3, 9, 'gold');
+  // Interior light
+  add(b, 3, 3, 1, 'glowstone');
+  return sortBuild(b);
+}
+
+function recordShop() {
+  const b = [];
+  const W = 8, D = 7, H = 4;
+  addFloor(b, 0, 0, W-1, D-1, 0, 'stone');
+  // Walls
+  for (let y = 1; y <= H; y++)
+    for (let x = 0; x < W; x++)
+      for (let z = 0; z < D; z++) {
+        if (x > 0 && x < W-1 && z > 0 && z < D-1) continue;
+        // Glass storefront
+        if (z === 0 && x >= 1 && x <= 5 && y >= 1 && y <= 3) {
+          add(b, x, y, z, 'glass'); continue;
+        }
+        // Door
+        if (z === 0 && x === 6 && y <= 2) continue;
+        add(b, x, y, z, 'oak_planks');
+      }
+  // Flat roof
+  addFloor(b, 0, 0, W-1, D-1, H+1, 'spruce_wood');
+  // Gold disc on roof
+  add(b, 3, 3, H+2, 'gold'); add(b, 4, 3, H+2, 'gold');
+  add(b, 3, 3, H+3, 'gold'); add(b, 4, 3, H+3, 'gold');
+  add(b, 3, 3, H+4, 'glowstone');
+  // Interior
+  add(b, 3, 3, 1, 'glowstone');
+  return sortBuild(b);
+}
+
+function concertHall() {
+  const b = [];
+  const W = 15, D = 10, H = 6;
+  addFloor(b, 0, 0, W-1, D-1, 0, 'stone');
+  // Walls
+  for (let y = 1; y <= H; y++)
+    for (let x = 0; x < W; x++)
+      for (let z = 0; z < D; z++) {
+        if (x > 0 && x < W-1 && z > 0 && z < D-1) continue;
+        // Grand entrance
+        if (z === 0 && x >= 5 && x <= 9 && y <= 4) continue;
+        // Big glass windows on sides
+        if (y >= 2 && y <= 5 && (x === 0 || x === W-1) && z >= 2 && z <= D-3 && z % 2 === 0) {
+          add(b, x, y, z, 'glass'); continue;
+        }
+        add(b, x, y, z, 'stone');
+      }
+  // Roof with gold trim
+  addPitchedRoof(b, 0, 0, W-1, D-1, H+1, 'stone');
+  // Gold trim along roof base
+  for (let z = 0; z < D; z++) { add(b, 0, H+1, z, 'gold'); add(b, W-1, H+1, z, 'gold'); }
+  // Interior lights
+  add(b, 7, 1, 5, 'glowstone'); add(b, 3, 1, 5, 'glowstone'); add(b, 11, 1, 5, 'glowstone');
+  return sortBuild(b);
+}
+
+function bluesBar() {
+  const b = [];
+  const W = 10, D = 7, H = 4;
+  addFloor(b, 0, 0, W-1, D-1, 0, 'spruce_wood');
+  for (let y = 1; y <= H; y++)
+    for (let x = 0; x < W; x++)
+      for (let z = 0; z < D; z++) {
+        if (x > 0 && x < W-1 && z > 0 && z < D-1) continue;
+        if (z === 0 && x === 4 && y <= 2) continue; // door
+        // Small windows
+        if (y === 3 && z === 0 && (x === 1 || x === 8)) {
+          add(b, x, y, z, 'glass'); continue;
+        }
+        add(b, x, y, z, 'spruce_wood');
+      }
+  addFloor(b, 0, 0, W-1, D-1, H+1, 'spruce_wood');
+  // Glowstone sign above door
+  add(b, 3, H, 0, 'glowstone'); add(b, 4, H, 0, 'glowstone'); add(b, 5, H, 0, 'glowstone');
+  // Interior bar counter + lights
+  for (let x = 2; x <= 7; x++) add(b, x, 1, 3, 'oak_planks');
+  add(b, 5, 1, 5, 'glowstone');
+  return sortBuild(b);
+}
+
+function jazzClub() {
+  const b = [];
+  const W = 11, D = 9, H = 5;
+  addFloor(b, 0, 0, W-1, D-1, 0, 'stone');
+  for (let y = 1; y <= H; y++)
+    for (let x = 0; x < W; x++)
+      for (let z = 0; z < D; z++) {
+        if (x > 0 && x < W-1 && z > 0 && z < D-1) continue;
+        if (z === 0 && x >= 4 && x <= 6 && y <= 3) continue; // entrance
+        // Elegant glass windows
+        if (y >= 2 && y <= 4) {
+          if ((x === 0 || x === W-1) && (z === 2 || z === 4 || z === 6)) {
+            add(b, x, y, z, 'glass'); continue;
+          }
+          if (z === 0 && (x === 1 || x === 2 || x === 8 || x === 9)) {
+            add(b, x, y, z, 'glass'); continue;
+          }
+        }
+        const isCorner = (x === 0 || x === W-1) && (z === 0 || z === D-1);
+        add(b, x, y, z, isCorner ? 'gold' : 'stone');
+      }
+  addPitchedRoof(b, 0, 0, W-1, D-1, H+1, 'stone');
+  // Gold accents on roof ridge
+  for (let z = 0; z <= D-1; z++) add(b, Math.floor(W/2), H+1+Math.ceil((W-1)/2), z, 'gold');
+  // Warm glow inside
+  add(b, 5, 1, 4, 'glowstone'); add(b, 3, 1, 2, 'glowstone'); add(b, 7, 1, 6, 'glowstone');
+  return sortBuild(b);
+}
+
+function triumphalArch() {
+  const b = [];
+  // Two stone pillars
+  addBox(b, 0, 0, 0, 2, 7, 2, 'stone');
+  addBox(b, 8, 0, 0, 10, 7, 2, 'stone');
+  // Arch span
+  addBox(b, 0, 7, 0, 10, 8, 2, 'stone');
+  // Arch opening — clear center
+  addBox(b, 3, 0, 0, 7, 6, 2, 'stone'); // fill then carve
+  // Carve the archway
+  for (let x = 3; x <= 7; x++)
+    for (let y = 0; y <= 5; y++)
+      for (let z = 0; z <= 2; z++)
+        b.push({ x, y, z, type: null }); // remove
+  // Actually build it properly — just pillars + top
+  const result = [];
+  // Left pillar
+  addBox(result, 0, 0, 0, 2, 7, 2, 'stone');
+  // Right pillar
+  addBox(result, 8, 0, 0, 10, 7, 2, 'stone');
+  // Top span
+  addBox(result, 0, 8, 0, 10, 9, 2, 'stone');
+  // Gold keystone
+  add(result, 5, 9, 1, 'gold');
+  add(result, 5, 10, 1, 'gold');
+  // Decorative gold on pillars
+  add(result, 1, 7, 1, 'gold'); add(result, 9, 7, 1, 'gold');
+  add(result, 5, 8, 1, 'glowstone');
+  return sortBuild(result);
+}
+
+function bellTower() {
+  const b = [];
+  const W = 5, D = 5;
+  // Base
+  addFloor(b, 0, 0, W-1, D-1, 0, 'stone');
+  // Tall narrow tower
+  for (let y = 1; y <= 12; y++)
+    for (let x = 0; x < W; x++)
+      for (let z = 0; z < D; z++) {
+        if (x > 0 && x < W-1 && z > 0 && z < D-1) continue;
+        if (z === 0 && x === 2 && y <= 2) continue; // door
+        if (y % 4 === 0 && x === 2 && (z === 0 || z === D-1)) {
+          add(b, x, y, z, 'glass'); continue;
+        }
+        add(b, x, y, z, 'stone');
+      }
+  // Gold bell cap
+  addFloor(b, 0, 0, W-1, D-1, 13, 'stone');
+  addFloor(b, 1, 1, W-2, D-2, 14, 'gold');
+  add(b, 2, 2, 15, 'gold');
+  // Bell
+  add(b, 2, 2, 12, 'gold');
+  add(b, 2, 2, 11, 'glowstone');
+  return sortBuild(b);
+}
+
+function weepingWillow() {
+  const b = [];
+  // Thick trunk
+  for (let y = 0; y <= 6; y++) {
+    add(b, 0, y, 0, 'spruce_wood');
+    add(b, 1, y, 0, 'spruce_wood');
+    add(b, 0, y, 1, 'spruce_wood');
+    add(b, 1, y, 1, 'spruce_wood');
+  }
+  // Wide canopy top
+  for (let x = -4; x <= 5; x++)
+    for (let z = -4; z <= 5; z++) {
+      const d = Math.abs(x) + Math.abs(z);
+      if (d <= 6) add(b, x, 7, z, 'leaves');
+      if (d <= 5) add(b, x, 8, z, 'leaves');
+      if (d <= 3) add(b, x, 9, z, 'leaves');
+    }
+  // Hanging leaf curtains (drooping down)
+  for (let x = -4; x <= 5; x++)
+    for (let z = -4; z <= 5; z++) {
+      const d = Math.abs(x) + Math.abs(z);
+      if (d === 5 || d === 6) {
+        const hangLen = 3 + Math.floor(Math.random() * 3);
+        for (let y = 6; y >= 7 - hangLen; y--) {
+          if (y < 1) break;
+          add(b, x, y, z, 'leaves');
+        }
+      }
+    }
+  return sortBuild(b);
+}
+
+function wishingWell() {
+  const b = [];
+  // Circular stone base
+  for (let x = -2; x <= 2; x++)
+    for (let z = -2; z <= 2; z++) {
+      const d = Math.abs(x) + Math.abs(z);
+      if (d <= 2) add(b, x, 0, z, 'stone');
+      if (d === 2) { add(b, x, 1, z, 'stone'); add(b, x, 2, z, 'stone'); }
+    }
+  // Water (ice) in center
+  add(b, 0, 0, 0, 'ice'); add(b, 1, 0, 0, 'ice'); add(b, 0, 0, 1, 'ice');
+  // Post + cross beam
+  addColumn(b, -2, -2, 1, 5, 'spruce_wood');
+  addColumn(b, 2, -2, 1, 5, 'spruce_wood');
+  add(b, -1, -2, 5, 'spruce_wood'); add(b, 0, -2, 5, 'spruce_wood');
+  add(b, 1, -2, 5, 'spruce_wood'); add(b, 2, -2, 5, 'spruce_wood');
+  // Gold bucket
+  add(b, 0, 0, 3, 'gold');
+  add(b, 0, 0, 4, 'glowstone');
+  return sortBuild(b);
+}
+
+function operaHouse() {
+  const b = [];
+  const W = 16, D = 11, H = 7;
+  addFloor(b, 0, 0, W-1, D-1, 0, 'stone');
+  for (let y = 1; y <= H; y++)
+    for (let x = 0; x < W; x++)
+      for (let z = 0; z < D; z++) {
+        if (x > 0 && x < W-1 && z > 0 && z < D-1) continue;
+        if (z === 0 && x >= 6 && x <= 9 && y <= 4) continue; // entrance
+        // Stained glass
+        if (y >= 2 && y <= 6) {
+          if ((x === 0 || x === W-1) && z >= 2 && z <= D-3 && z % 2 === 0) {
+            add(b, x, y, z, y <= 3 ? 'glass' : y <= 5 ? 'blue_wool' : 'red_wool'); continue;
+          }
+          if (z === D-1 && x >= 3 && x <= W-4 && x % 2 === 1) {
+            add(b, x, y, z, y <= 4 ? 'glass' : 'gold'); continue;
+          }
+        }
+        add(b, x, y, z, 'stone');
+      }
+  // Gold peaked roof
+  addPitchedRoof(b, 0, 0, W-1, D-1, H+1, 'gold');
+  // Interior lights
+  for (let x = 3; x < W-3; x += 4) add(b, x, 1, 5, 'glowstone');
+  add(b, 8, 1, D-3, 'glowstone');
+  return sortBuild(b);
+}
+
+function secretGarden() {
+  const b = [];
+  const W = 10, D = 10;
+  // Stone walls enclosure (no roof)
+  for (let y = 0; y <= 3; y++)
+    for (let x = 0; x < W; x++)
+      for (let z = 0; z < D; z++) {
+        if (x > 0 && x < W-1 && z > 0 && z < D-1) continue;
+        if (z === 0 && x >= 4 && x <= 5 && y <= 2) continue; // gate
+        add(b, x, y, z, 'stone');
+      }
+  // Leaves inside — scattered
+  for (let x = 1; x < W-1; x++)
+    for (let z = 1; z < D-1; z++) {
+      if (Math.random() < 0.35) add(b, x, 0, z, 'leaves');
+      if (Math.random() < 0.15) add(b, x, 1, z, 'leaves');
+    }
+  // Ice pond in center
+  for (let x = 3; x <= 6; x++)
+    for (let z = 3; z <= 6; z++) add(b, x, 0, z, 'ice');
+  // Glowstone path
+  add(b, 4, 0, 1, 'glowstone'); add(b, 5, 0, 1, 'glowstone');
+  add(b, 4, 0, 2, 'glowstone'); add(b, 5, 0, 2, 'glowstone');
+  add(b, 4, 0, 7, 'glowstone'); add(b, 5, 0, 8, 'glowstone');
+  return sortBuild(b);
+}
+
+function glassTower() {
+  const b = [];
+  const W = 6, D = 6;
+  addFloor(b, 0, 0, W-1, D-1, 0, 'stone');
+  for (let y = 1; y <= 14; y++) {
+    // Slight taper
+    const shrink = Math.floor(y / 8);
+    const x1 = shrink, x2 = W-1-shrink;
+    const z1 = shrink, z2 = D-1-shrink;
+    if (x1 >= x2) break;
+    for (let x = x1; x <= x2; x++)
+      for (let z = z1; z <= z2; z++) {
+        if (x > x1 && x < x2 && z > z1 && z < z2) continue;
+        // Alternate glass and stone for modern feel
+        const isStone = (x === x1 || x === x2) && (z === z1 || z === z2);
+        add(b, x, y, z, isStone ? 'stone' : 'glass');
+      }
+  }
+  // Cap
+  addFloor(b, 1, 1, W-2, D-2, 15, 'stone');
+  add(b, 3, 3, 16, 'glowstone');
+  add(b, 3, 3, 15, 'glowstone');
+  // Interior light
+  add(b, 3, 3, 1, 'glowstone');
+  return sortBuild(b);
+}
+
+// Map discovery names → structure entries
+export const DISCOVERY_STRUCTURES = {
+  'The Pop Progression':       { factory: popStage,       chimneyH: 8,   cascade: 12 },
+  'The Sensitive Progression': { factory: gazebo,          chimneyH: 9,   cascade: 10 },
+  'The 50s Progression':       { factory: recordShop,      chimneyH: 7,   cascade: 12 },
+  'The Axis Progression':      { factory: concertHall,     chimneyH: 10,  cascade: 10 },
+  '12-Bar Blues (short)':      { factory: bluesBar,        chimneyH: 5,   cascade: 12 },
+  'The Jazz Turnaround':       { factory: jazzClub,        chimneyH: 8,   cascade: 10 },
+  'Authentic Cadence':         { factory: triumphalArch,   chimneyH: 10,  cascade: 8 },
+  'Plagal Cadence':            { factory: bellTower,       chimneyH: 15,  cascade: 8 },
+  'Minor to Subdominant':      { factory: weepingWillow,   chimneyH: 9,   cascade: 10 },
+  'Plagal Motion':             { factory: wishingWell,     chimneyH: 5,   cascade: 10 },
+  'Neapolitan Resolution':     { factory: operaHouse,      chimneyH: 12,  cascade: 10 },
+  'Backdoor Resolution':       { factory: secretGarden,    chimneyH: 4,   cascade: 12 },
+  'Tritone Substitution':      { factory: glassTower,      chimneyH: 16,  cascade: 8 },
+};
+
 // Select structures by tag match
 export function selectByTags(tags, count = 1) {
   const scored = STRUCTURE_LIBRARY.map((s) => {

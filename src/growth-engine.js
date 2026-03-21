@@ -9,7 +9,7 @@ import {
   makePond,
 } from "./structures.js";
 import { Tonal } from "./music-analyzer.js";
-import { STRUCTURE_LIBRARY, selectRandom } from "./structure-library.js";
+import { STRUCTURE_LIBRARY, selectRandom, DISCOVERY_STRUCTURES } from "./structure-library.js";
 
 const MAX_OVERLAP_BLOCKS = 6; // max bounding-box overlap area allowed
 
@@ -66,22 +66,21 @@ export class GrowthEngine {
     return RINGS[idx];
   }
 
-  // Expand terrain to cover a new ring radius
+  // Expand terrain to cover a new ring radius — instant (all blocks in one frame)
   _expandTerrain(targetRadius) {
     if (targetRadius <= this.currentTerrainRadius) return;
-    this.cascade.add(
-      generateTerrainRing(this.currentTerrainRadius, targetRadius),
-      200,
-    );
+    const blocks = generateTerrainRing(this.currentTerrainRadius, targetRadius);
+    this.cascade.add(blocks, blocks.length); // instant — all in one frame
     this.currentTerrainRadius = targetRadius;
   }
 
-  onChord(chordName, noteCount, velocity) {
+  onChord(chordName, noteCount, velocity, discovery = null) {
     this.start();
 
     if (!this.terrainReady) {
       const initR = TERRAIN_RADIUS[0];
-      this.cascade.add(generateTerrainRing(0, initR), 200);
+      const initBlocks = generateTerrainRing(0, initR);
+      this.cascade.add(initBlocks, initBlocks.length); // instant terrain
       this.currentTerrainRadius = initR;
       this.terrainRing = 1;
       setTimeout(() => {
@@ -93,7 +92,7 @@ export class GrowthEngine {
         this.cascade.add(offsetBlocks(blocks, 0, gy, 0), 8);
         this._addPointLight(0, gy + 16, 0);
         this._registerFootprint(blocks, 0, gy, 0);
-      }, 600);
+      }, 100);
       this.terrainReady = true;
       this.ringIdx = 1;
       this.slotIdx = 0;
@@ -121,6 +120,20 @@ export class GrowthEngine {
     if (!pos) return; // extremely unlikely edge case
 
     const gy = terrainHeight(pos.x, pos.z) + 1;
+
+    // Discovery landmark placement — unique structure for first-time discoveries
+    if (discovery) {
+      const dStruct = DISCOVERY_STRUCTURES[discovery.name];
+      if (dStruct) {
+        this._placeStructure(dStruct, pos.x, gy, pos.z);
+        this._generatePath(pos.x, pos.z);
+        this.slotIdx++;
+        if (this.slotIdx >= ring.count) { this.ringIdx++; this.slotIdx = 0; }
+        this.placed++;
+        this._checkMilestones();
+        return;
+      }
+    }
 
     const chordTags = this._chordToTags(chordName, noteCount, this.ringIdx);
     const tags = [...chordTags, ...this.vibeBias];

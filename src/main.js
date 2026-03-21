@@ -21,6 +21,7 @@ import { SnowSystem, FireworkSystem } from "./effects.js";
 import { createSky } from "./sky.js";
 import { MusicAnalyzer } from "./music-analyzer.js";
 import { GrowthEngine } from "./growth-engine.js";
+import { TheoryEngine, PROGRESSIONS } from "./theory-engine.js";
 import {
   fetchVibe,
   applyPreset,
@@ -81,12 +82,39 @@ import {
     #vibe-go:hover { background: #2ea043; }
     #vibe-go:disabled { background: #21262d; color: #484f58; cursor: wait; }
     #vibe-status { font-size: 9px; color: #7d8590; min-height: 16px; }
+    #key-selector { position: fixed; top: 8px; right: 8px; z-index: 20; display: flex; gap: 4px; }
+    #key-selector select { font: 10px 'Press Start 2P', monospace; background: rgba(0,0,0,0.7); color: #c9d1d9; border: 1px solid rgba(255,255,255,0.15); padding: 6px 8px; cursor: pointer; outline: none; }
+    #reward-toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 30; pointer-events: none; text-align: center; opacity: 0; transition: opacity 0.5s; }
+    #reward-toast.show { opacity: 1; }
+    #reward-toast .title { font: 12px 'Press Start 2P', monospace; color: #ffd700; text-shadow: 2px 2px 0 #000; }
+    #reward-toast .desc { font: 9px 'Press Start 2P', monospace; color: #ffeeaa; text-shadow: 1px 1px 0 #000; margin-top: 4px; }
+    #theory-info { position: fixed; top: 52px; left: 50%; transform: translateX(-50%); z-index: 10; pointer-events: none; text-align: center; opacity: 0; transition: opacity 0.3s; }
+    #theory-info.show { opacity: 1; }
+    #theory-info .numeral { font: 14px 'Press Start 2P', monospace; color: #aaddff; text-shadow: 2px 2px 0 #000; }
+    #theory-info .prog { font: 9px 'Press Start 2P', monospace; color: #88ffaa; text-shadow: 1px 1px 0 #000; margin-top: 2px; }
   `;
   document.head.appendChild(style);
 
   document.body.innerHTML = `
     <canvas id="c"></canvas>
     <div id="chord"></div>
+    <div id="theory-info"><div class="numeral"></div><div class="prog"></div></div>
+    <div id="reward-toast"><div class="title"></div><div class="desc"></div></div>
+    <div id="key-selector">
+      <select id="key-tonic">
+        <option value="">Auto</option>
+        <option value="C">C</option><option value="C#">C#</option>
+        <option value="D">D</option><option value="Eb">Eb</option>
+        <option value="E">E</option><option value="F">F</option>
+        <option value="F#">F#</option><option value="G">G</option>
+        <option value="Ab">Ab</option><option value="A">A</option>
+        <option value="Bb">Bb</option><option value="B">B</option>
+      </select>
+      <select id="key-mode">
+        <option value="major">Major</option>
+        <option value="minor">Minor</option>
+      </select>
+    </div>
     <div id="hud"></div>
     <div id="splash">
       <h1>VOXEL MUSIC<br>CITY</h1>
@@ -103,8 +131,9 @@ let renderer, scene, camera, composer, bloomPass;
 let world, cascade, music, growth, snow, fireworks, skyMat;
 let sun, ambient, hemi;
 let cameraShake = null;
-let hudEl, chordEl;
+let hudEl, chordEl, theoryInfoEl, rewardToastEl;
 let showHud = false;
+let theory;
 
 async function init(presetName = "synthwave") {
   const canvas = document.getElementById("c");
@@ -168,6 +197,7 @@ async function init(presetName = "synthwave") {
   fireworks = new FireworkSystem(scene);
 
   growth = new GrowthEngine(world, cascade, snow, fireworks, scene);
+  theory = new TheoryEngine();
 
   // Apply vibe preset — colors, lighting, atmosphere, structural bias
   applyPreset(presetName, {
@@ -187,7 +217,27 @@ async function init(presetName = "synthwave") {
   music.initKeyboard();
 
   music.onChord = (chordName, noteCount, velocity) => {
-    growth.onChord(chordName, noteCount, velocity);
+    if (chordName && noteCount >= 2) theory.addChord(chordName);
+    const discovery = theory.lastDiscovery?.isNew ? theory.lastDiscovery : null;
+    growth.onChord(chordName, noteCount, velocity, discovery);
+
+    // Show theory info below chord name
+    if (theory.lastNumeral) {
+      theoryInfoEl.querySelector('.numeral').textContent = theory.lastNumeral;
+      theoryInfoEl.querySelector('.prog').textContent = theory.lastProgressionName || '';
+      theoryInfoEl.classList.add('show');
+      clearTimeout(theoryInfoEl._timer);
+      theoryInfoEl._timer = setTimeout(() => theoryInfoEl.classList.remove('show'), 2000);
+    }
+
+    // Show reward toast on new discovery
+    if (discovery) {
+      rewardToastEl.querySelector('.title').textContent = discovery.name;
+      rewardToastEl.querySelector('.desc').textContent = discovery.desc;
+      rewardToastEl.classList.add('show');
+      clearTimeout(rewardToastEl._timer);
+      rewardToastEl._timer = setTimeout(() => rewardToastEl.classList.remove('show'), 3000);
+    }
   };
 
   music.onNoteOn = (note, vel) => {
@@ -230,6 +280,19 @@ async function init(presetName = "synthwave") {
 
   hudEl = document.getElementById("hud");
   chordEl = document.getElementById("chord");
+  theoryInfoEl = document.getElementById("theory-info");
+  rewardToastEl = document.getElementById("reward-toast");
+
+  // Key selector
+  const keyTonicEl = document.getElementById("key-tonic");
+  const keyModeEl = document.getElementById("key-mode");
+  const onKeyChange = () => {
+    const tonic = keyTonicEl.value;
+    const mode = keyModeEl.value;
+    theory.setKey(tonic || null, mode);
+  };
+  keyTonicEl.addEventListener("change", onKeyChange);
+  keyModeEl.addEventListener("change", onKeyChange);
 
   window.addEventListener("resize", () => {
     camera.aspect = window.innerWidth / window.innerHeight;
@@ -341,6 +404,7 @@ async function init(presetName = "synthwave") {
     }
 
     if (showHud) {
+      const totalProgressions = PROGRESSIONS.length + 1; // +1 for tritone sub
       hudEl.textContent = [
         `FPS: ${Math.round(1 / dt)}`,
         `Notes: ${music.noteCount}`,
@@ -348,6 +412,8 @@ async function init(presetName = "synthwave") {
         `Vel: ${Math.round(music.velocity)}`,
         `Placed: ${growth.placed}`,
         `Ring: ${growth.ringIdx}/${RINGS.length}`,
+        `Key: ${theory.currentKey ? theory.currentKey.tonic + ' ' + theory.currentKey.mode : 'detecting...'}`,
+        `Discovered: ${theory.discoveries.size}/${totalProgressions}`,
         `T: ${growth.elapsed.toFixed(1)}s`,
         `Night: ${(np * 100).toFixed(0)}%`,
         `MIDI: ${music.midiConnected ? "YES" : "NO"}`,
