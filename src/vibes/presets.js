@@ -33,13 +33,18 @@ export const PRESETS = {
     hemi: { sky: 0x2a1a50, ground: 0x0a0a1a, intensity: 0.3 },
     bloom: { strength: 0.6, threshold: 0.4 },
     glowIntensity: 2.0,
-    weather: {
-      type: "rain",
-      color: 0x4488ff,
-      count: 800,
-      speed: 8,
-      size: 0.04,
-    },
+    weather: [
+      { type: "rain", color: 0x4488ff, count: 600, speed: 8, size: 0.04 },
+      { type: "lightning", interval: 10, intensity: 2.5, color: 0x6644ff },
+      {
+        type: "steam",
+        color: 0x222244,
+        count: 100,
+        speed: 0.5,
+        size: 0.15,
+        opacity: 0.4,
+      },
+    ],
     smokeColor: 0x4400aa,
   },
 
@@ -69,13 +74,10 @@ export const PRESETS = {
     hemi: { sky: 0xd4c5a0, ground: 0x6b5b3a, intensity: 0.3 },
     bloom: { strength: 0.1, threshold: 0.9 },
     glowIntensity: 1.0,
-    weather: {
-      type: "dust",
-      color: 0xc8a882,
-      count: 400,
-      speed: 0.5,
-      size: 0.08,
-    },
+    weather: [
+      { type: "dust", color: 0xc8a882, count: 300, speed: 0.5, size: 0.08 },
+      { type: "leaves", color: 0x8b7355, count: 80, speed: 0.3, size: 0.12 },
+    ],
     smokeColor: 0x8b7355,
   },
 
@@ -105,13 +107,11 @@ export const PRESETS = {
     hemi: { sky: 0x006688, ground: 0x002233, intensity: 0.35 },
     bloom: { strength: 0.5, threshold: 0.5 },
     glowIntensity: 2.5,
-    weather: {
-      type: "bubbles",
-      color: 0x44ccff,
-      count: 300,
-      speed: -0.8,
-      size: 0.1,
-    },
+    weather: [
+      { type: "bubbles", color: 0x44ccff, count: 250, speed: 0.8, size: 0.1 },
+      { type: "spores", color: 0x00ff88, count: 100, speed: 0.15, size: 0.06 },
+      { type: "fog_bank", density: 0.015, pulse: true },
+    ],
     smokeColor: 0x004466,
   },
 
@@ -141,13 +141,18 @@ export const PRESETS = {
     hemi: { sky: 0x8a8a80, ground: 0x3a3a30, intensity: 0.25 },
     bloom: { strength: 0.15, threshold: 0.8 },
     glowIntensity: 1.5,
-    weather: {
-      type: "ash",
-      color: 0x555555,
-      count: 500,
-      speed: 0.3,
-      size: 0.06,
-    },
+    weather: [
+      { type: "ash", color: 0x555555, count: 400, speed: 0.3, size: 0.06 },
+      {
+        type: "steam",
+        color: 0x888888,
+        count: 150,
+        speed: 1.0,
+        size: 0.12,
+        opacity: 0.5,
+      },
+      { type: "embers", color: 0xff6600, count: 50, speed: 0.4, size: 0.04 },
+    ],
     smokeColor: 0x555544,
   },
 
@@ -177,13 +182,17 @@ export const PRESETS = {
     hemi: { sky: 0x5a9a5a, ground: 0x3e2723, intensity: 0.35 },
     bloom: { strength: 0.3, threshold: 0.6 },
     glowIntensity: 1.8,
-    weather: {
-      type: "fireflies",
-      color: 0xffee44,
-      count: 200,
-      speed: 0.2,
-      size: 0.08,
-    },
+    weather: [
+      {
+        type: "fireflies",
+        color: 0xffee44,
+        count: 200,
+        speed: 0.2,
+        size: 0.08,
+      },
+      { type: "pollen", color: 0xffff88, count: 100, speed: 0.1, size: 0.04 },
+      { type: "leaves", color: 0x228b22, count: 60, speed: 0.4, size: 0.1 },
+    ],
     smokeColor: 0x556b2f,
   },
 
@@ -213,13 +222,11 @@ export const PRESETS = {
     hemi: { sky: 0x443860, ground: 0x1a151e, intensity: 0.25 },
     bloom: { strength: 0.35, threshold: 0.6 },
     glowIntensity: 1.5,
-    weather: {
-      type: "embers",
-      color: 0xcc6600,
-      count: 150,
-      speed: -0.3,
-      size: 0.05,
-    },
+    weather: [
+      { type: "embers", color: 0xcc6600, count: 120, speed: 0.3, size: 0.05 },
+      { type: "fog_bank", density: 0.012, pulse: true },
+      { type: "dust", color: 0x332244, count: 80, speed: 0.2, size: 0.06 },
+    ],
     smokeColor: 0x332244,
   },
 
@@ -249,13 +256,10 @@ export const PRESETS = {
     hemi: { sky: 0xf0e8d0, ground: 0xc8a882, intensity: 0.4 },
     bloom: { strength: 0.2, threshold: 0.85 },
     glowIntensity: 0.8,
-    weather: {
-      type: "dust",
-      color: 0xd4b896,
-      count: 300,
-      speed: 1.2,
-      size: 0.06,
-    },
+    weather: [
+      { type: "sand", color: 0xd4b896, count: 500, speed: 1.5, size: 0.05 },
+      { type: "dust", color: 0xe8d8b8, count: 150, speed: 0.8, size: 0.07 },
+    ],
     smokeColor: 0xc8a882,
   },
 
@@ -285,13 +289,17 @@ export const PRESETS = {
     hemi: { sky: 0x5522aa, ground: 0x1a0a2e, intensity: 0.3 },
     bloom: { strength: 0.7, threshold: 0.35 },
     glowIntensity: 2.5,
-    weather: {
-      type: "rain",
-      color: 0xcc44ff,
-      count: 600,
-      speed: 6,
-      size: 0.03,
-    },
+    weather: [
+      { type: "rain", color: 0xcc44ff, count: 500, speed: 6, size: 0.03 },
+      {
+        type: "sparkles",
+        color: 0xff44cc,
+        count: 100,
+        speed: 0.15,
+        size: 0.06,
+      },
+      { type: "lightning", interval: 12, intensity: 3.0, color: 0xff00ff },
+    ],
     smokeColor: 0x8800ff,
   },
 
@@ -321,13 +329,11 @@ export const PRESETS = {
     hemi: { sky: 0x8aaa8a, ground: 0x4a3a2a, intensity: 0.3 },
     bloom: { strength: 0.15, threshold: 0.8 },
     glowIntensity: 1.2,
-    weather: {
-      type: "spores",
-      color: 0x88cc44,
-      count: 250,
-      speed: 0.4,
-      size: 0.07,
-    },
+    weather: [
+      { type: "spores", color: 0x88cc44, count: 200, speed: 0.4, size: 0.07 },
+      { type: "leaves", color: 0x44aa22, count: 100, speed: 0.5, size: 0.1 },
+      { type: "pollen", color: 0xaacc44, count: 80, speed: 0.15, size: 0.04 },
+    ],
     smokeColor: 0x44aa22,
   },
 
@@ -357,13 +363,11 @@ export const PRESETS = {
     hemi: { sky: 0xd0e8ff, ground: 0xa0b8d0, intensity: 0.35 },
     bloom: { strength: 0.3, threshold: 0.7 },
     glowIntensity: 1.2,
-    weather: {
-      type: "snow",
-      color: 0xffffff,
-      count: 1200,
-      speed: 1.5,
-      size: 0.1,
-    },
+    weather: [
+      { type: "snow", color: 0xffffff, count: 800, speed: 1.5, size: 0.1 },
+      { type: "hail", color: 0xccddff, count: 100, speed: 3.0, size: 0.06 },
+      { type: "sparkles", color: 0xddeeff, count: 80, speed: 0.1, size: 0.05 },
+    ],
     smokeColor: 0xaaccee,
   },
 
@@ -393,13 +397,11 @@ export const PRESETS = {
     hemi: { sky: 0x4a4a4a, ground: 0x1a1a1a, intensity: 0.2 },
     bloom: { strength: 0.2, threshold: 0.8 },
     glowIntensity: 1.0,
-    weather: {
-      type: "rain",
-      color: 0x8888aa,
-      count: 1000,
-      speed: 10,
-      size: 0.03,
-    },
+    weather: [
+      { type: "rain", color: 0x8888aa, count: 800, speed: 10, size: 0.03 },
+      { type: "lightning", interval: 15, intensity: 1.5, color: 0xcccccc },
+      { type: "fog_bank", density: 0.015, pulse: false },
+    ],
     smokeColor: 0x444444,
   },
 
@@ -429,13 +431,17 @@ export const PRESETS = {
     hemi: { sky: 0x005544, ground: 0x0a1515, intensity: 0.3 },
     bloom: { strength: 0.7, threshold: 0.3 },
     glowIntensity: 3.0,
-    weather: {
-      type: "fireflies",
-      color: 0x00ffaa,
-      count: 350,
-      speed: 0.15,
-      size: 0.1,
-    },
+    weather: [
+      {
+        type: "fireflies",
+        color: 0x00ffaa,
+        count: 300,
+        speed: 0.15,
+        size: 0.1,
+      },
+      { type: "spores", color: 0x4488ff, count: 100, speed: 0.1, size: 0.06 },
+      { type: "bubbles", color: 0x00ffcc, count: 60, speed: 0.3, size: 0.08 },
+    ],
     smokeColor: 0x00aa66,
   },
 
@@ -465,13 +471,18 @@ export const PRESETS = {
     hemi: { sky: 0xaa9060, ground: 0x4a3020, intensity: 0.3 },
     bloom: { strength: 0.2, threshold: 0.7 },
     glowIntensity: 1.5,
-    weather: {
-      type: "ash",
-      color: 0x666650,
-      count: 400,
-      speed: 0.6,
-      size: 0.05,
-    },
+    weather: [
+      {
+        type: "steam",
+        color: 0xccccaa,
+        count: 250,
+        speed: 0.8,
+        size: 0.12,
+        opacity: 0.5,
+      },
+      { type: "ash", color: 0x666650, count: 200, speed: 0.6, size: 0.05 },
+      { type: "embers", color: 0xff8800, count: 40, speed: 0.3, size: 0.04 },
+    ],
     smokeColor: 0x887744,
   },
 
@@ -501,13 +512,10 @@ export const PRESETS = {
     hemi: { sky: 0xccbbff, ground: 0x8866cc, intensity: 0.4 },
     bloom: { strength: 0.5, threshold: 0.5 },
     glowIntensity: 2.0,
-    weather: {
-      type: "sparkles",
-      color: 0xeeddff,
-      count: 250,
-      speed: -0.1,
-      size: 0.08,
-    },
+    weather: [
+      { type: "sparkles", color: 0xeeddff, count: 300, speed: 0.1, size: 0.08 },
+      { type: "lanterns", color: 0xffddee, count: 40, speed: 0.15, size: 0.15 },
+    ],
     smokeColor: 0xccaaff,
   },
 };

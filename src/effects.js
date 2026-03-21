@@ -2,140 +2,310 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.m
 import { _m4, _v3, _q4, _s3 } from "./constants.js";
 
 // ═══════════════════════════════════════════════════════════════
-// WEATHER SYSTEM — adapts to vibe preset
-// rain, snow, dust, ash, bubbles, fireflies, embers, spores, sparkles
+// COMPOSITE WEATHER SYSTEM — multiple particle layers + effects
+//
+// Particle types: rain, snow, hail, dust, ash, sand, leaves,
+//   bubbles, fireflies, sparkles, embers, spores, pollen,
+//   steam, meteors, lanterns
+//
+// Effect types: lightning, fog_bank, aurora
+//
+// Composites: weather config is an array of layers, each rendered
+// as its own InstancedMesh (separate draw call, separate color).
 // ═══════════════════════════════════════════════════════════════
-export class WeatherSystem {
-  constructor(scene) {
-    this.active = false;
-    this.scene = scene;
-    this.config = {
-      type: "snow",
-      color: 0xffffff,
-      count: 1200,
-      speed: 1.5,
-      size: 0.1,
-    };
-    const N = 1500; // max particles
-    const geo = new THREE.BoxGeometry(1, 1, 1); // scaled per-instance
-    this.mat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    this.mesh = new THREE.InstancedMesh(geo, this.mat, N);
-    this.mesh.count = 0;
+
+const MAX_PARTICLES_PER_LAYER = 1200;
+const SPREAD = 70;
+
+class WeatherLayer {
+  constructor(scene, config) {
+    this.config = config;
+    this.time = 0;
+    const n = Math.min(config.count || 500, MAX_PARTICLES_PER_LAYER);
+    const geo = new THREE.BoxGeometry(1, 1, 1);
+    const mat = new THREE.MeshBasicMaterial({
+      color: config.color || 0xffffff,
+    });
+    if (config.opacity && config.opacity < 1) {
+      mat.transparent = true;
+      mat.opacity = config.opacity;
+    }
+    this.mesh = new THREE.InstancedMesh(geo, mat, n);
+    this.mesh.count = n;
     this.mesh.visible = false;
     scene.add(this.mesh);
-    this.ps = [];
-    this.time = 0;
-  }
 
-  // Apply weather config from vibe preset
-  applyConfig(weatherConfig) {
-    if (!weatherConfig) return;
-    this.config = { ...weatherConfig };
-    this.mat.color.setHex(this.config.color);
-
-    // Reinitialize particles for new config
     this.ps = [];
-    const n = Math.min(this.config.count, 1500);
-    for (let i = 0; i < n; i++) {
-      this.ps.push(this._newParticle(true));
-    }
+    for (let i = 0; i < n; i++) this.ps.push(this._spawn(true));
     this._sync();
   }
 
-  _newParticle(randomY = false) {
-    const spread = 70;
-    const p = {
-      x: (Math.random() - 0.5) * spread,
+  _spawn(randomY = false) {
+    return {
+      x: (Math.random() - 0.5) * SPREAD,
       y: randomY ? Math.random() * 35 : 28 + Math.random() * 10,
-      z: (Math.random() - 0.5) * spread,
+      z: (Math.random() - 0.5) * SPREAD,
       phase: Math.random() * Math.PI * 2,
+      life: 0,
     };
-    return p;
   }
 
   start() {
-    this.active = true;
     this.mesh.visible = true;
-    this.mesh.count = this.ps.length;
   }
 
   update(dt) {
-    if (!this.active || this.ps.length === 0) return;
     this.time += dt;
-    const { type, speed, size } = this.config;
-    const absSpeed = Math.abs(speed);
+    const { type, speed = 1, size = 0.1 } = this.config;
+    const sp = Math.abs(speed);
 
     for (const p of this.ps) {
+      p.life += dt;
       switch (type) {
         case "rain":
-          p.y -= absSpeed * dt;
+          p.y -= sp * dt;
           p.x += Math.sin(p.phase) * 0.01;
-          if (p.y < -2) Object.assign(p, this._newParticle());
+          if (p.y < -2) Object.assign(p, this._spawn());
           break;
+
         case "snow":
-          p.y -= absSpeed * dt;
+          p.y -= sp * dt;
           p.x += (0.2 + Math.sin(p.y * 0.3 + p.phase) * 0.1) * dt;
-          if (p.y < -2) Object.assign(p, this._newParticle());
+          if (p.y < -2) Object.assign(p, this._spawn());
           break;
+
+        case "hail":
+          p.y -= sp * 1.5 * dt;
+          p.x += (Math.random() - 0.5) * 0.3 * dt;
+          if (p.y < -2) Object.assign(p, this._spawn());
+          break;
+
         case "dust":
         case "ash":
         case "spores":
-          p.y -= absSpeed * 0.3 * dt;
-          p.x += Math.sin(this.time * 0.5 + p.phase) * absSpeed * dt;
-          p.z +=
-            Math.cos(this.time * 0.3 + p.phase * 1.7) * absSpeed * 0.5 * dt;
-          if (p.y < -2) Object.assign(p, this._newParticle());
+        case "pollen":
+          p.y -= sp * 0.3 * dt;
+          p.x += Math.sin(this.time * 0.5 + p.phase) * sp * dt;
+          p.z += Math.cos(this.time * 0.3 + p.phase * 1.7) * sp * 0.5 * dt;
+          if (p.y < -2) Object.assign(p, this._spawn());
           break;
+
+        case "sand":
+          p.x += sp * 2 * dt;
+          p.y -= sp * 0.1 * dt;
+          p.z += Math.sin(this.time + p.phase) * sp * 0.3 * dt;
+          if (p.x > SPREAD / 2 || p.y < -2)
+            Object.assign(p, { ...this._spawn(), x: -SPREAD / 2 });
+          break;
+
+        case "leaves":
+          p.y -= sp * 0.4 * dt;
+          p.x += Math.sin(this.time * 0.3 + p.phase) * sp * 1.2 * dt;
+          p.z += Math.cos(this.time * 0.2 + p.phase * 0.7) * sp * 0.8 * dt;
+          if (p.y < -2) Object.assign(p, this._spawn());
+          break;
+
         case "bubbles":
-          p.y += absSpeed * dt; // rise up
+          p.y += sp * dt;
           p.x += Math.sin(this.time + p.phase) * 0.3 * dt;
           p.z += Math.cos(this.time * 0.7 + p.phase) * 0.3 * dt;
-          if (p.y > 35) Object.assign(p, { ...this._newParticle(), y: -2 });
+          if (p.y > 35) Object.assign(p, { ...this._spawn(), y: -2 });
           break;
+
         case "fireflies":
         case "sparkles":
-          p.x += Math.sin(this.time * 0.8 + p.phase) * absSpeed * dt;
-          p.y +=
-            Math.sin(this.time * 0.5 + p.phase * 2.3) * absSpeed * 0.5 * dt;
-          p.z += Math.cos(this.time * 0.6 + p.phase * 1.5) * absSpeed * dt;
-          // Keep in bounds
+          p.x += Math.sin(this.time * 0.8 + p.phase) * sp * dt;
+          p.y += Math.sin(this.time * 0.5 + p.phase * 2.3) * sp * 0.5 * dt;
+          p.z += Math.cos(this.time * 0.6 + p.phase * 1.5) * sp * dt;
           if (Math.abs(p.x) > 35) p.x *= 0.9;
           if (p.y < 1) p.y = 1 + Math.random() * 3;
           if (p.y > 25) p.y = 20;
           if (Math.abs(p.z) > 35) p.z *= 0.9;
           break;
+
         case "embers":
-          p.y += absSpeed * dt;
+          p.y += sp * dt;
           p.x += Math.sin(this.time + p.phase) * 0.4 * dt;
-          if (p.y > 30) Object.assign(p, { ...this._newParticle(), y: 0 });
+          if (p.y > 30) Object.assign(p, { ...this._spawn(), y: 0 });
           break;
+
+        case "steam":
+          p.y += sp * 0.8 * dt;
+          p.x += Math.sin(this.time * 0.4 + p.phase) * 0.5 * dt;
+          p.z += Math.cos(this.time * 0.3 + p.phase) * 0.5 * dt;
+          // Fade out by shrinking (handled in sync via life)
+          if (p.y > 20 || p.life > 4)
+            Object.assign(p, { ...this._spawn(), y: 0 });
+          break;
+
+        case "meteors":
+          p.y -= sp * 3 * dt;
+          p.x += sp * 2 * dt;
+          if (p.y < -2)
+            Object.assign(p, { ...this._spawn(), y: 30 + Math.random() * 10 });
+          break;
+
+        case "lanterns":
+          p.y += sp * 0.3 * dt;
+          p.x += Math.sin(this.time * 0.2 + p.phase) * 0.2 * dt;
+          p.z += Math.cos(this.time * 0.15 + p.phase * 1.3) * 0.2 * dt;
+          if (p.y > 35)
+            Object.assign(p, { ...this._spawn(), y: 1 + Math.random() * 3 });
+          break;
+
         default:
-          p.y -= absSpeed * dt;
-          if (p.y < -2) Object.assign(p, this._newParticle());
+          p.y -= sp * dt;
+          if (p.y < -2) Object.assign(p, this._spawn());
       }
     }
     this._sync();
   }
 
   _sync() {
-    const s = this.config.size;
-    const _scale = new THREE.Vector3(s, s, s);
-    // For rain, make particles elongated
-    if (this.config.type === "rain") {
-      _scale.set(s * 0.3, s * 4, s * 0.3);
-    }
+    const { type, size = 0.1 } = this.config;
+    const sx =
+      type === "rain"
+        ? size * 0.3
+        : type === "meteors"
+          ? size * 0.4
+          : type === "leaves"
+            ? size * 2
+            : size;
+    const sy =
+      type === "rain" ? size * 4 : type === "meteors" ? size * 6 : size;
+    const sz = type === "leaves" ? size * 1.5 : sx;
+
     for (let i = 0; i < this.ps.length; i++) {
       const p = this.ps[i];
       _v3.set(p.x, p.y, p.z);
-      _m4.compose(_v3, _q4, _scale);
+      // Steam fades (shrinks) with age
+      let scale = 1;
+      if (type === "steam" && p.life > 2)
+        scale = Math.max(0.1, 1 - (p.life - 2) / 2);
+      if (type === "lanterns")
+        scale = 1 + Math.sin(this.time * 2 + p.phase) * 0.2; // pulse
+      _s3.set(sx * scale, sy * scale, sz * scale);
+      _m4.compose(_v3, _q4, _s3);
       this.mesh.setMatrixAt(i, _m4);
     }
     this.mesh.instanceMatrix.needsUpdate = true;
   }
+
+  dispose(scene) {
+    scene.remove(this.mesh);
+    this.mesh.geometry.dispose();
+    this.mesh.material.dispose();
+  }
 }
 
 // ═══════════════════════════════════════════════════════════════
-// FIREWORK SYSTEM (unchanged)
+// WEATHER SYSTEM — manages multiple layers + non-particle effects
+// ═══════════════════════════════════════════════════════════════
+export class WeatherSystem {
+  constructor(scene) {
+    this.active = false;
+    this.scene = scene;
+    this.layers = [];
+    this.time = 0;
+
+    // Lightning state
+    this.lightning = null; // { interval, intensity, nextFlash, flashRemaining }
+    this.lightningLight = null;
+
+    // Fog bank state
+    this.fogBank = null; // { density, baseDensity }
+  }
+
+  // Accept single config (backward compat) or array of layers
+  applyConfig(config) {
+    // Dispose old layers
+    for (const layer of this.layers) layer.dispose(this.scene);
+    this.layers = [];
+    this.lightning = null;
+    this.fogBank = null;
+
+    if (!config) return;
+
+    // Normalize to array
+    const configs = Array.isArray(config) ? config : [config];
+
+    for (const c of configs) {
+      if (c.type === "lightning") {
+        this.lightning = {
+          interval: c.interval || 8,
+          intensity: c.intensity || 2.0,
+          color: c.color || 0xffffff,
+          nextFlash: 2 + Math.random() * c.interval,
+          flashRemaining: 0,
+        };
+        if (!this.lightningLight) {
+          this.lightningLight = new THREE.PointLight(0xffffff, 0, 200);
+          this.lightningLight.position.set(0, 40, 0);
+          this.scene.add(this.lightningLight);
+        }
+        continue;
+      }
+
+      if (c.type === "fog_bank") {
+        this.fogBank = {
+          density: c.density || 0.02,
+          pulse: c.pulse || false,
+        };
+        continue;
+      }
+
+      // Particle layer
+      this.layers.push(new WeatherLayer(this.scene, c));
+    }
+  }
+
+  start() {
+    this.active = true;
+    for (const layer of this.layers) layer.start();
+  }
+
+  update(dt) {
+    if (!this.active) return;
+    this.time += dt;
+
+    // Update particle layers
+    for (const layer of this.layers) layer.update(dt);
+
+    // Lightning
+    if (this.lightning) {
+      this.lightning.nextFlash -= dt;
+      if (this.lightning.nextFlash <= 0) {
+        this.lightning.flashRemaining = 0.1 + Math.random() * 0.1;
+        this.lightning.nextFlash =
+          this.lightning.interval * (0.5 + Math.random());
+        // Double flash chance
+        if (Math.random() < 0.3) {
+          setTimeout(() => {
+            this.lightning.flashRemaining = 0.08;
+          }, 150);
+        }
+      }
+      if (this.lightning.flashRemaining > 0) {
+        this.lightning.flashRemaining -= dt;
+        const t = this.lightning.flashRemaining / 0.15;
+        this.lightningLight.intensity =
+          this.lightning.intensity * Math.max(0, t);
+        this.lightningLight.color.setHex(this.lightning.color);
+      } else if (this.lightningLight) {
+        this.lightningLight.intensity = 0;
+      }
+    }
+
+    // Fog bank pulsing
+    if (this.fogBank && this.fogBank.pulse && this.scene.fog) {
+      const base = this.fogBank.density;
+      this.scene.fog.density = base + Math.sin(this.time * 0.3) * base * 0.3;
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FIREWORK SYSTEM
 // ═══════════════════════════════════════════════════════════════
 export class FireworkSystem {
   constructor(scene) {
