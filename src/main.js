@@ -88,7 +88,9 @@ import { analyzeSong } from "./chord-analyzer.js";
       position: fixed; top: 8px; left: 8px; z-index: 25;
       font: 10px 'Press Start 2P', monospace; background: rgba(0,0,0,0.7); color: #c9d1d9;
       border: 1px solid rgba(255,255,255,0.15); padding: 6px 10px; cursor: pointer; outline: none;
+      display: none;
     }
+    #song-panel-toggle.visible { display: block; }
     #song-panel-toggle:hover { background: rgba(255,255,255,0.15); }
     #song-panel {
       position: fixed; top: 0; right: 0; width: 340px; height: 100%; z-index: 20;
@@ -469,6 +471,7 @@ async function startWithVibe() {
 
   await new Promise((r) => setTimeout(r, 800)); // brief reveal
   document.getElementById("splash").style.display = "none";
+  document.getElementById("song-panel-toggle").classList.add("visible");
   init(presetName);
 }
 
