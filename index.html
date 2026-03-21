@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Christmas City</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { overflow: hidden; background: #000; }
+canvas { display: block; }
+#chord-display {
+  position: fixed; top: 30px; left: 50%; transform: translateX(-50%);
+  font-family: 'Courier New', monospace; font-size: 48px; font-weight: bold;
+  color: #00E676; z-index: 10; pointer-events: none; opacity: 0;
+  transition: opacity 0.15s;
+  text-shadow: 0 0 10px #00E676, 0 0 20px #00E676, 0 0 40px #00E676, 0 0 80px #00E676;
+}
+#chord-display.visible { opacity: 1; }
+#start-overlay {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.85); z-index: 20; color: #40C4FF;
+  font-family: 'Courier New', monospace; text-align: center; cursor: pointer;
+  text-shadow: 0 0 10px #40C4FF;
+}
+#start-overlay.hidden { display: none; }
+#start-overlay h1 { font-size: 36px; letter-spacing: 8px; margin-bottom: 20px; }
+#start-overlay p { font-size: 14px; opacity: 0.7; margin: 6px 0; }
+</style>
+</head>
+<body>
+<div id="chord-display"></div>
+<div id="start-overlay">
+  <div>
+    <h1>NEON CHRISTMAS</h1>
+    <p>Connect a MIDI keyboard and play</p>
+    <p>or use keys A-K as a piano</p>
+    <p style="margin-top:20px; opacity:0.4; font-size:12px;">Play a note to begin</p>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+
+// ============================================================
+// CONSTANTS
+// ============================================================
+const NEON = {
+  RED: 0xFF1744, GREEN: 0x00E676, GOLD: 0xFFD600,
+  BLUE: 0x40C4FF, AMBER: 0xFFAB00, PINK: 0xFF4081, CYAN: 0x00E5FF,
+};
+const BUILDING_COLORS = [0x0D0D1A, 0x111122, 0x0A0A1E, 0x0F1628];
+const NEON_PALETTE = [NEON.RED, NEON.GREEN, NEON.GOLD, NEON.BLUE, NEON.PINK];
+const NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const CHORD_MAP = {
+  '0,4,7':'', '0,3,7':'m', '0,4,7,11':'maj7', '0,3,7,10':'m7',
+  '0,4,7,10':'7', '0,4,8':'aug', '0,3,6':'dim', '0,3,6,9':'dim7',
+  '0,5,7':'sus4', '0,2,7':'sus2', '0,4,7,9':'6', '0,3,7,9':'m6',
+};
+const KEY_TO_NOTE = {
+  a:60, w:61, s:62, e:63, d:64, f:65, t:66, g:67, y:68, h:69, u:70, j:71, k:72,
+};
+const CAMERA_DURATION = 120;
+
+// ============================================================
+// SEEDED PRNG
+// ============================================================
+function mulberry32(seed) {
+  return () => {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const rand = mulberry32(42);
+
+// ============================================================
+// STATE
+// ============================================================
+const state = {
+  started: false, startTime: 0, elapsed: 0,
+  midiNotes: new Map(),
+  chordName: '', noteCount: 0,
+  lastVelocity: 0, lastOctave: 4,
+  snowActive: false,
+  neonElements: [], pointLights: [],
+  timelineIndex: 0, timelineActiveAt: 0,
+  hudVisible: true,
+};
+const city = {
+  firstTower: null, earlyTowers: [], nearStreet: [], farStreet: [],
+  stringLights: [], shopFronts: null, wreaths: null,
+  buildingTreeOutline: null, snow: null, christmasTree: null,
+  ornaments: null, highway: null, distantBuildings: [],
+  holoSnowflakes: [], neonSign: null, allBuildings: [], antennaTops: [],
+};
+const animations = [];
+
+// ============================================================
+// SCENE SETUP
+// ============================================================
+const W = window.innerWidth, H = window.innerHeight;
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x0A0015, 0.008);
+const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 500);
+camera.position.set(0, 4, 65);
+camera.lookAt(5, 20, 50);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(W, H);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.NoToneMapping;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0x111122, 0.05));
+
+// ============================================================
+// BLOOM
+// ============================================================
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 1.5, 0.4, 0.3);
+composer.addPass(bloomPass);
+composer.addPass(new OutputPass());
+
+// ============================================================
+// GROUND (REFLECTOR)
+// ============================================================
+const groundGeo = new THREE.PlaneGeometry(300, 300);
+const ground = new Reflector(groundGeo, {
+  color: new THREE.Color(0x080810),
+  textureWidth: Math.floor(W * 0.5),
+  textureHeight: Math.floor(H * 0.5),
+});
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.01;
+scene.add(ground);
+
+// ============================================================
+// BUILDING GENERATOR
+// ============================================================
+function createNeonMat(color, intensity = 2.5) {
+  return new THREE.MeshStandardMaterial({
+    color: 0x000000, emissive: color, emissiveIntensity: intensity,
+  });
+}
+
+function createBuilding(x, z, bw, bd, bh, neonColor, addLight = false) {
+  const group = new THREE.Group();
+  group.position.set(x, 0, z);
+
+  // Main box
+  const color = BUILDING_COLORS[Math.floor(rand() * BUILDING_COLORS.length)];
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(bw, bh, bd),
+    new THREE.MeshStandardMaterial({ color, roughness: 0.15, metalness: 0.4 })
+  );
+  mesh.position.y = bh / 2;
+  group.add(mesh);
+
+  // Vertical neon edges (1-2)
+  const edges = [
+    [bw/2, bd/2], [-bw/2, bd/2], [bw/2, -bd/2], [-bw/2, -bd/2],
+  ];
+  const numStrips = 1 + Math.floor(rand() * 2);
+  const used = new Set();
+  for (let i = 0; i < numStrips; i++) {
+    let idx; do { idx = Math.floor(rand() * 4); } while (used.has(idx));
+    used.add(idx);
+    const [ex, ez] = edges[idx];
+    const stripH = bh * (0.5 + rand() * 0.5);
+    const strip = new THREE.Mesh(
+      new THREE.BoxGeometry(0.12, stripH, 0.12),
+      createNeonMat(neonColor)
+    );
+    strip.position.set(ex, bh * 0.5, ez);
+    group.add(strip);
+    state.neonElements.push(strip);
+  }
+
+  // Horizontal accent
+  if (rand() > 0.4) {
+    const hStrip = new THREE.Mesh(
+      new THREE.BoxGeometry(bw + 0.3, 0.08, 0.08),
+      createNeonMat(neonColor, 1.8)
+    );
+    hStrip.position.set(0, bh * (0.2 + rand() * 0.6), bd / 2 + 0.05);
+    group.add(hStrip);
+    state.neonElements.push(hStrip);
+  }
+
+  // AC unit
+  if (rand() > 0.5) {
+    const ac = new THREE.Mesh(
+      new THREE.BoxGeometry(1.2, 0.7, 0.8),
+      new THREE.MeshStandardMaterial({ color: 0x222233, roughness: 0.6, metalness: 0.3 })
+    );
+    const side = rand() > 0.5 ? 1 : -1;
+    ac.position.set(side * (bw / 2 + 0.4), bh * (0.3 + rand() * 0.4), (rand() - 0.5) * bd * 0.6);
+    group.add(ac);
+  }
+
+  // Antenna
+  if (rand() > 0.6) {
+    const antenna = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.04, 0.04, 4, 4),
+      new THREE.MeshStandardMaterial({ color: 0x333344 })
+    );
+    const ax = (rand() - 0.5) * bw * 0.4;
+    const az = (rand() - 0.5) * bd * 0.4;
+    antenna.position.set(ax, bh + 2, az);
+    group.add(antenna);
+    city.antennaTops.push(new THREE.Vector3(x + ax, bh + 4, z + az));
+  }
+
+  // Point light for key buildings
+  if (addLight && state.pointLights.length < 15) {
+    const light = new THREE.PointLight(neonColor, 0.8, 25);
+    light.position.set(0, bh * 0.6, bd / 2 + 1);
+    group.add(light);
+    state.pointLights.push(light);
+  }
+
+  group.userData = { height: bh, width: bw, depth: bd, neonColor };
+  group.visible = false;
+  return group;
+}
+
+// ============================================================
+// CITY LAYOUT
+// ============================================================
+function generateCity() {
+  // Zone 1: First tower
+  city.firstTower = createBuilding(10, 50, 8, 6, 55, NEON.RED, true);
+  scene.add(city.firstTower);
+  city.allBuildings.push(city.firstTower);
+
+  // Zone 2: Early towers
+  const early = [
+    { x: -12, z: 48, w: 7, d: 6, h: 40, c: NEON.GREEN },
+    { x: 22, z: 52, w: 6, d: 8, h: 45, c: NEON.GOLD },
+    { x: -22, z: 54, w: 8, d: 5, h: 35, c: NEON.RED },
+    { x: 14, z: 42, w: 5, d: 7, h: 38, c: NEON.GREEN },
+  ];
+  for (const p of early) {
+    const b = createBuilding(p.x, p.z, p.w, p.d, p.h, p.c, true);
+    scene.add(b);
+    city.earlyTowers.push(b);
+    city.allBuildings.push(b);
+  }
+
+  // Zone 3: Street buildings
+  for (let z = -40; z <= 60; z += 10) {
+    if (Math.abs(z) < 15) continue;
+    if (z >= 40 && z <= 55) continue;
+
+    for (const side of [-1, 1]) {
+      const x = side * (12 + rand() * 8);
+      const bw = 5 + rand() * 6, bd = 4 + rand() * 5, bh = 15 + rand() * 50;
+      const c = NEON_PALETTE[Math.floor(rand() * NEON_PALETTE.length)];
+      const b = createBuilding(x, z, bw, bd, bh, c, rand() > 0.7);
+      scene.add(b);
+      (z > 15 ? city.nearStreet : city.farStreet).push(b);
+      city.allBuildings.push(b);
+    }
+
+    // Deeper rows
+    if (rand() > 0.3) {
+      for (const side of [-1, 1]) {
+        if (Math.abs(z) < 15) continue;
+        const x = side * (25 + rand() * 20);
+        const bw = 6 + rand() * 8, bd = 5 + rand() * 7, bh = 20 + rand() * 60;
+        const c = NEON_PALETTE[Math.floor(rand() * NEON_PALETTE.length)];
+        const b = createBuilding(x, z, bw, bd, bh, c);
+        scene.add(b);
+        (z > 15 ? city.nearStreet : city.farStreet).push(b);
+        city.allBuildings.push(b);
+      }
+    }
+  }
+
+  // Zone 4: Distant
+  for (let i = 0; i < 30; i++) {
+    const angle = rand() * Math.PI * 2;
+    const dist = 60 + rand() * 40;
+    const x = Math.cos(angle) * dist, z = Math.sin(angle) * dist - 10;
+    const bw = 8 + rand() * 12, bd = 6 + rand() * 10, bh = 30 + rand() * 80;
+    const c = NEON_PALETTE[Math.floor(rand() * NEON_PALETTE.length)];
+    const b = createBuilding(x, z, bw, bd, bh, c);
+    scene.add(b);
+    city.distantBuildings.push(b);
+    city.allBuildings.push(b);
+  }
+}
+
+// ============================================================
+// STRING LIGHTS (parabolic)
+// ============================================================
+function createStringLights(startPos, endPos, numBulbs = 12, sag = 3) {
+  const group = new THREE.Group();
+  const points = [];
+  const segs = 40;
+
+  for (let i = 0; i <= segs; i++) {
+    const t = i / segs;
+    points.push(new THREE.Vector3(
+      startPos.x + (endPos.x - startPos.x) * t,
+      startPos.y + (endPos.y - startPos.y) * t - sag * 4 * t * (1 - t),
+      startPos.z + (endPos.z - startPos.z) * t,
+    ));
+  }
+
+  const curve = new THREE.CatmullRomCurve3(points);
+  const wire = new THREE.Mesh(
+    new THREE.TubeGeometry(curve, 40, 0.02, 4, false),
+    new THREE.MeshStandardMaterial({ color: 0x222222 })
+  );
+  group.add(wire);
+
+  const bulbGeo = new THREE.SphereGeometry(0.12, 6, 6);
+  const colors = [NEON.RED, NEON.GREEN, NEON.GOLD, NEON.RED, NEON.GREEN];
+
+  for (let i = 0; i < numBulbs; i++) {
+    const t = (i + 0.5) / numBulbs;
+    const bulb = new THREE.Mesh(bulbGeo, createNeonMat(colors[i % colors.length]));
+    bulb.position.copy(curve.getPointAt(t));
+    group.add(bulb);
+    state.neonElements.push(bulb);
+  }
+
+  group.visible = false;
+  return group;
+}
+
+function findStringLightPairs() {
+  const pairs = [];
+  const left = city.allBuildings.filter(b => b.position.x < -5 && b.visible === false);
+  const right = city.allBuildings.filter(b => b.position.x > 5 && b.visible === false);
+
+  for (const lb of left) {
+    if (pairs.length >= 6) break;
+    let best = null, bestDz = Infinity;
+    for (const rb of right) {
+      const dz = Math.abs(lb.position.z - rb.position.z);
+      if (dz < bestDz && dz < 10) { bestDz = dz; best = rb; }
+    }
+    if (best) {
+      pairs.push({
+        start: new THREE.Vector3(lb.position.x, lb.userData.height - 1, lb.position.z),
+        end: new THREE.Vector3(best.position.x, best.userData.height - 1, best.position.z),
+      });
+    }
+  }
+  return pairs.slice(0, 6);
+}
+
+// ============================================================
+// SHOP FRONTS
+// ============================================================
+function createShopFronts() {
+  const group = new THREE.Group();
+  group.visible = false;
+  const winGeo = new THREE.PlaneGeometry(2.5, 1.5);
+  const positions = [
+    [-10, 35], [10, 30], [-11, 20], [12, 18], [-10, -20], [11, -25],
+  ];
+
+  for (const [px, pz] of positions) {
+    const win = new THREE.Mesh(winGeo, createNeonMat(NEON.AMBER, 1.8));
+    win.material.side = THREE.DoubleSide;
+    win.position.set(px, 2.5, pz);
+    win.rotation.y = px > 0 ? Math.PI / 2 : -Math.PI / 2;
+    group.add(win);
+    state.neonElements.push(win);
+  }
+
+  scene.add(group);
+  return group;
+}
+
+// ============================================================
+// WREATHS
+// ============================================================
+function createWreaths() {
+  const group = new THREE.Group();
+  group.visible = false;
+  const geo = new THREE.TorusGeometry(0.6, 0.15, 8, 16);
+  const positions = [
+    [-10, 4, 35], [10, 3.5, 30], [-11, 4, 20], [12, 3.5, 18],
+  ];
+
+  for (const [x, y, z] of positions) {
+    const wreath = new THREE.Mesh(geo, createNeonMat(NEON.GREEN, 1.5));
+    wreath.position.set(x, y, z);
+    wreath.rotation.y = x > 0 ? Math.PI / 2 : -Math.PI / 2;
+    group.add(wreath);
+    state.neonElements.push(wreath);
+  }
+
+  scene.add(group);
+  return group;
+}
+
+// ============================================================
+// CHRISTMAS TREE (wireframe cone in plaza)
+// ============================================================
+function createChristmasTree(pos) {
+  const group = new THREE.Group();
+  group.position.copy(pos);
+  const H = 18, R = 6, layers = 8, segs = 12;
+  const lineMat = new THREE.LineBasicMaterial({ color: NEON.GREEN });
+
+  for (let l = 0; l < layers; l++) {
+    const t = l / (layers - 1);
+    const y = t * H, r = R * (1 - t * 0.95);
+
+    // Ring
+    const ringPts = [];
+    for (let s = 0; s <= segs; s++) {
+      const a = (s / segs) * Math.PI * 2;
+      ringPts.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r));
+    }
+    group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts), lineMat.clone()));
+
+    // Verticals to next layer
+    if (l < layers - 1) {
+      const nt = (l + 1) / (layers - 1);
+      const ny = nt * H, nr = R * (1 - nt * 0.95);
+      for (let s = 0; s < segs; s += 2) {
+        const a = (s / segs) * Math.PI * 2;
+        const pts = [
+          new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r),
+          new THREE.Vector3(Math.cos(a) * nr, ny, Math.sin(a) * nr),
+        ];
+        group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat.clone()));
+      }
+    }
+
+    // Ornaments at every other layer
+    if (l > 0 && l < layers - 1 && l % 2 === 0) {
+      const ornGeo = new THREE.SphereGeometry(0.35, 8, 8);
+      const ornColors = [NEON.RED, NEON.GOLD, NEON.BLUE];
+      for (let s = 0; s < segs; s += 3) {
+        const a = (s / segs) * Math.PI * 2;
+        const orn = new THREE.Mesh(ornGeo, createNeonMat(ornColors[s % ornColors.length]));
+        orn.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
+        group.add(orn);
+        state.neonElements.push(orn);
+      }
+    }
+  }
+
+  // Star
+  const star = new THREE.Mesh(new THREE.OctahedronGeometry(1), createNeonMat(NEON.GOLD, 3));
+  star.position.y = H + 0.5;
+  group.add(star);
+  group.userData.star = star;
+  state.neonElements.push(star);
+
+  // Lights
+  const gl = new THREE.PointLight(NEON.GREEN, 1.5, 30);
+  gl.position.y = H * 0.5;
+  group.add(gl);
+  state.pointLights.push(gl);
+  const sl = new THREE.PointLight(NEON.GOLD, 0.8, 25);
+  sl.position.y = H + 0.5;
+  group.add(sl);
+  state.pointLights.push(sl);
+
+  group.visible = false;
+  return group;
+}
+
+// ============================================================
+// BUILDING TREE OUTLINE (2D neon on building face)
+// ============================================================
+function createBuildingTreeOutline() {
+  const group = new THREE.Group();
+  group.visible = false;
+
+  const tallest = city.allBuildings.reduce((a, b) =>
+    (b.userData.height || 0) > (a.userData.height || 0) ? b : a, city.firstTower);
+  const bh = tallest.userData.height;
+  const th = bh * 0.35, tw = 6, baseY = bh * 0.35;
+
+  const lineMat = new THREE.LineBasicMaterial({ color: NEON.GREEN });
+  // Triangle
+  const triPts = [
+    new THREE.Vector3(-tw / 2, baseY, 0), new THREE.Vector3(0, baseY + th, 0),
+    new THREE.Vector3(tw / 2, baseY, 0), new THREE.Vector3(-tw / 2, baseY, 0),
+  ];
+  group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(triPts), lineMat));
+
+  // Trunk
+  const trPts = [
+    new THREE.Vector3(-0.5, baseY - 2, 0), new THREE.Vector3(-0.5, baseY, 0),
+    new THREE.Vector3(0.5, baseY, 0), new THREE.Vector3(0.5, baseY - 2, 0),
+  ];
+  group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(trPts), lineMat.clone()));
+
+  // Star
+  const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.5), createNeonMat(NEON.GOLD, 3));
+  star.position.set(0, baseY + th + 0.5, 0);
+  group.add(star);
+  state.neonElements.push(star);
+
+  group.position.set(tallest.position.x, 0, tallest.position.z + (tallest.userData.depth || 6) / 2 + 0.1);
+  scene.add(group);
+  return group;
+}
+
+// ============================================================
+// HANGING ORNAMENTS
+// ============================================================
+function createHangingOrnaments() {
+  const group = new THREE.Group();
+  group.visible = false;
+  const ornGeo = new THREE.SphereGeometry(1, 12, 12);
+  const colors = [NEON.RED, NEON.BLUE, NEON.GOLD, NEON.RED, NEON.BLUE];
+
+  for (let i = 0; i < Math.min(city.antennaTops.length, 8); i++) {
+    const pos = city.antennaTops[i];
+    const c = colors[i % colors.length];
+
+    // Wire
+    const wPts = [new THREE.Vector3(pos.x, pos.y, pos.z), new THREE.Vector3(pos.x, pos.y - 2, pos.z)];
+    group.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(wPts),
+      new THREE.LineBasicMaterial({ color: 0x333333 })
+    ));
+
+    // Ornament
+    const orn = new THREE.Mesh(ornGeo, createNeonMat(c, 2));
+    orn.position.set(pos.x, pos.y - 3, pos.z);
+    group.add(orn);
+    state.neonElements.push(orn);
+
+    if (state.pointLights.length < 18) {
+      const pl = new THREE.PointLight(c, 0.5, 15);
+      pl.position.copy(orn.position);
+      group.add(pl);
+      state.pointLights.push(pl);
+    }
+  }
+
+  scene.add(group);
+  return group;
+}
+
+// ============================================================
+// SNOW
+// ============================================================
+function createSnowSystem() {
+  const count = 3000;
+  const positions = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    positions[i * 3] = (rand() - 0.5) * 140;
+    positions[i * 3 + 1] = rand() * 80;
+    positions[i * 3 + 2] = (rand() - 0.5) * 140;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const mat = new THREE.PointsMaterial({
+    color: 0xCCCCDD, size: 0.25, transparent: true,
+    opacity: 0.7, sizeAttenuation: true, depthWrite: false,
+  });
+  const snow = new THREE.Points(geo, mat);
+  snow.visible = false;
+  scene.add(snow);
+  return snow;
+}
+
+function updateSnow(snow, dt, time) {
+  const pos = snow.geometry.attributes.position.array;
+  const count = pos.length / 3;
+  for (let i = 0; i < count; i++) {
+    const idx = i * 3;
+    pos[idx + 1] -= (2 + Math.sin(i * 0.1) * 0.5) * dt;
+    pos[idx] += Math.sin(time * 0.3 + pos[idx + 2] * 0.05) * 0.3 * dt;
+    pos[idx + 2] += Math.cos(time * 0.2 + pos[idx] * 0.05) * 0.2 * dt;
+    if (pos[idx + 1] < -1) {
+      pos[idx + 1] = 70 + rand() * 10;
+      pos[idx] = (rand() - 0.5) * 140;
+      pos[idx + 2] = (rand() - 0.5) * 140;
+    }
+  }
+  snow.geometry.attributes.position.needsUpdate = true;
+}
+
+// ============================================================
+// HIGHWAY
+// ============================================================
+function createHighway() {
+  const group = new THREE.Group();
+  group.visible = false;
+  const hwPts = [
+    new THREE.Vector3(-30, 8, 15), new THREE.Vector3(-15, 10, -5),
+    new THREE.Vector3(0, 12, -15), new THREE.Vector3(15, 10, -5),
+    new THREE.Vector3(30, 8, 15),
+  ];
+  const curve = new THREE.CatmullRomCurve3(hwPts, true, 'centripetal', 0.5);
+
+  group.add(new THREE.Mesh(
+    new THREE.TubeGeometry(curve, 64, 1.5, 8, false),
+    new THREE.MeshStandardMaterial({ color: 0x1A1A2E, roughness: 0.3, metalness: 0.5 })
+  ));
+
+  const cars = [];
+  const carGeo = new THREE.SphereGeometry(0.15, 4, 4);
+  for (let i = 0; i < 15; i++) {
+    const fwd = i % 2 === 0;
+    const c = fwd ? 0xFF3333 : 0xFFFFFF;
+    const car = new THREE.Mesh(carGeo, createNeonMat(c, 2));
+    const p = curve.getPointAt(i / 15);
+    car.position.copy(p); car.position.y += 1.6;
+    group.add(car);
+    state.neonElements.push(car);
+    cars.push({ mesh: car, t: i / 15, speed: 0.02 + rand() * 0.02, fwd });
+  }
+
+  group.userData = { cars, curve };
+  scene.add(group);
+  return group;
+}
+
+// ============================================================
+// HOLOGRAPHIC SNOWFLAKES
+// ============================================================
+function createHoloSnowflakes() {
+  const flakes = [];
+  const lineMat = new THREE.LineBasicMaterial({ color: NEON.CYAN, transparent: true, opacity: 0.4 });
+
+  for (let i = 0; i < 5; i++) {
+    const g = new THREE.Group();
+    const armLen = 2 + rand() * 2;
+
+    for (let arm = 0; arm < 6; arm++) {
+      const a = (arm / 6) * Math.PI * 2;
+      const ex = Math.cos(a) * armLen, ey = Math.sin(a) * armLen;
+
+      g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0, 0), new THREE.Vector3(ex, ey, 0),
+      ]), lineMat));
+
+      const mx = ex * 0.5, my = ey * 0.5;
+      const ba = a + Math.PI / 6, bl = armLen * 0.4;
+      g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(mx, my, 0),
+        new THREE.Vector3(mx + Math.cos(ba) * bl, my + Math.sin(ba) * bl, 0),
+      ]), lineMat));
+    }
+
+    g.position.set((rand() - 0.5) * 40, 15 + rand() * 30, (rand() - 0.5) * 60);
+    g.userData.rot = { x: (rand() - 0.5) * 0.2, y: (rand() - 0.5) * 0.3, z: (rand() - 0.5) * 0.1 };
+    g.visible = false;
+    scene.add(g);
+    flakes.push(g);
+  }
+  return flakes;
+}
+
+// ============================================================
+// NEON SIGN
+// ============================================================
+function createNeonSign() {
+  return new Promise(resolve => {
+    const loader = new FontLoader();
+    loader.load(
+      'https://cdn.jsdelivr.net/npm/three@0.162.0/examples/fonts/helvetiker_bold.typeface.json',
+      font => {
+        const geo = new TextGeometry('MERRY CHRISTMAS', {
+          font, size: 2, depth: 0.2, curveSegments: 8, bevelEnabled: false,
+        });
+        geo.computeBoundingBox();
+        geo.translate(-0.5 * (geo.boundingBox.max.x - geo.boundingBox.min.x), 0, 0);
+
+        const mesh = new THREE.Mesh(geo, createNeonMat(NEON.RED, 3));
+        const ft = city.firstTower;
+        mesh.position.set(ft.position.x, ft.userData.height + 3, ft.position.z + (ft.userData.depth || 6) / 2 + 0.5);
+        mesh.visible = false;
+        scene.add(mesh);
+        state.neonElements.push(mesh);
+
+        const light = new THREE.PointLight(NEON.RED, 1, 30);
+        light.position.copy(mesh.position);
+        light.visible = false;
+        scene.add(light);
+        state.pointLights.push(light);
+
+        city.neonSign = { mesh, light };
+        resolve();
+      },
+      undefined,
+      () => { console.warn('Font failed to load'); resolve(); }
+    );
+  });
+}
+
+// ============================================================
+// MIDI INPUT
+// ============================================================
+async function initMIDI() {
+  try {
+    const access = await navigator.requestMIDIAccess();
+    for (const input of access.inputs.values()) {
+      input.onmidimessage = handleMIDI;
+    }
+    access.onstatechange = e => {
+      if (e.port.type === 'input' && e.port.state === 'connected') {
+        e.port.onmidimessage = handleMIDI;
+      }
+    };
+  } catch { console.warn('Web MIDI not available'); }
+}
+
+function handleMIDI(msg) {
+  const [status, noteNum, velocity] = msg.data;
+  const cmd = status >> 4;
+  if (cmd === 9 && velocity > 0) {
+    state.midiNotes.set(noteNum, {
+      name: NOTE_NAMES[noteNum % 12],
+      velocity: velocity / 127,
+      octave: Math.floor(noteNum / 12) - 1,
+    });
+    state.lastVelocity = velocity / 127;
+    state.lastOctave = Math.floor(noteNum / 12) - 1;
+    updateMusicState();
+    onNoteOn(velocity / 127, state.lastOctave);
+  } else if (cmd === 8 || (cmd === 9 && velocity === 0)) {
+    state.midiNotes.delete(noteNum);
+    updateMusicState();
+  }
+}
+
+// ============================================================
+// CHORD DETECTION
+// ============================================================
+function detectChord(names) {
+  if (names.length < 2) return names[0] || '';
+  const pcs = [...new Set(names.map(n => NOTE_NAMES.indexOf(n)).filter(i => i >= 0))].sort((a, b) => a - b);
+  if (pcs.length < 2) return names[0] || '';
+
+  for (const root of pcs) {
+    const intervals = pcs.map(pc => (pc - root + 12) % 12).sort((a, b) => a - b);
+    const key = intervals.join(',');
+    if (key in CHORD_MAP) return NOTE_NAMES[root] + CHORD_MAP[key];
+  }
+  return pcs.map(pc => NOTE_NAMES[pc]).join('/');
+}
+
+function updateMusicState() {
+  const notes = [...state.midiNotes.values()];
+  state.noteCount = notes.length;
+  state.chordName = notes.length >= 2
+    ? detectChord([...new Set(notes.map(n => n.name))])
+    : notes.length === 1 ? notes[0].name : '';
+  updateChordDisplay(state.chordName);
+}
+
+function isMajorChord(name) {
+  if (!name) return false;
+  const q = name.replace(/^[A-G]#?/, '');
+  return q === '' || /^(maj|6|9|11|13|add|sus)/.test(q);
+}
+
+// ============================================================
+// CHOREOGRAPHY TIMELINE
+// ============================================================
+const timeline = [
+  { time: 0,   trigger: 'first_note',  action: () => revealBuilding(city.firstTower) },
+  { time: 8,   trigger: 'any_chord',   action: () => {
+    for (const b of city.earlyTowers) revealBuilding(b, rand() * 0.3);
+    for (const b of city.nearStreet.slice(0, 4)) revealBuilding(b, 0.3 + rand() * 0.3);
+  }},
+  { time: 15,  trigger: 'any_chord',   action: () => {
+    for (const sl of city.stringLights) animateStringLightsAppear(sl);
+  }},
+  { time: 22,  trigger: 'major_chord', action: () => {
+    city.shopFronts.visible = true;
+    city.wreaths.visible = true;
+    animateNeonFlicker(city.shopFronts);
+  }},
+  { time: 30,  trigger: 'any_note',    action: () => {
+    if (city.buildingTreeOutline) {
+      city.buildingTreeOutline.visible = true;
+      animateNeonFlicker(city.buildingTreeOutline);
+    }
+  }},
+  { time: 38,  trigger: 'any_chord',   action: () => {
+    if (city.snow) { city.snow.visible = true; state.snowActive = true; }
+  }},
+  { time: 45,  trigger: 'major_chord', action: () => {
+    if (city.christmasTree) { city.christmasTree.visible = true; animateTreeRise(city.christmasTree); }
+  }},
+  { time: 55,  trigger: 'big_chord',   action: () => {
+    if (city.ornaments) city.ornaments.visible = true;
+  }},
+  { time: 65,  trigger: 'any_chord',   action: () => {
+    for (let i = 0; i < city.farStreet.length; i++) revealBuilding(city.farStreet[i], i * 0.05);
+    for (const b of city.nearStreet.slice(4)) revealBuilding(b, rand() * 0.4);
+    if (city.highway) city.highway.visible = true;
+  }},
+  { time: 75,  trigger: 'any_chord',   action: () => {
+    for (const b of city.distantBuildings) revealBuilding(b, rand() * 0.5);
+    scene.fog.density = 0.012;
+  }},
+  { time: 85,  trigger: 'any_chord',   action: () => {
+    for (const sf of city.holoSnowflakes) sf.visible = true;
+  }},
+  { time: 95,  trigger: 'big_chord',   action: () => activateStar() },
+  { time: 105, trigger: 'any_chord',   action: () => {
+    if (city.neonSign) {
+      city.neonSign.mesh.visible = true;
+      city.neonSign.light.visible = true;
+      animateNeonFlicker(city.neonSign.mesh);
+    }
+  }},
+];
+
+function checkTimeline() {
+  if (state.timelineIndex >= timeline.length) return;
+  const ev = timeline[state.timelineIndex];
+  if (state.elapsed < ev.time) return;
+  if (state.timelineActiveAt === 0) state.timelineActiveAt = state.elapsed;
+  const timeout = (state.elapsed - state.timelineActiveAt) >= 5;
+  if (timeout || checkTrigger(ev.trigger)) {
+    ev.action();
+    state.timelineIndex++;
+    state.timelineActiveAt = 0;
+  }
+}
+
+function checkTrigger(trigger) {
+  switch (trigger) {
+    case 'first_note': case 'any_note': return state.noteCount >= 1;
+    case 'any_chord': return state.noteCount >= 2;
+    case 'major_chord': return isMajorChord(state.chordName);
+    case 'big_chord': return state.noteCount >= 3;
+    case 'major_seventh': return /maj7|M7/.test(state.chordName);
+    case 'final_chord': return state.noteCount >= 2;
+    default: return false;
+  }
+}
+
+// ============================================================
+// CAMERA PATH
+// ============================================================
+const cameraPath = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(0, 4, 65), new THREE.Vector3(2, 5, 50),
+  new THREE.Vector3(3, 7, 35), new THREE.Vector3(1, 10, 20),
+  new THREE.Vector3(-5, 12, 5), new THREE.Vector3(-12, 14, -2),
+  new THREE.Vector3(-8, 18, -8), new THREE.Vector3(5, 25, 5),
+  new THREE.Vector3(0, 35, 30), new THREE.Vector3(0, 45, 65),
+], false, 'centripetal', 0.5);
+
+const lookAtPath = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(5, 20, 50), new THREE.Vector3(0, 15, 35),
+  new THREE.Vector3(0, 12, 15), new THREE.Vector3(0, 10, 0),
+  new THREE.Vector3(0, 10, 0), new THREE.Vector3(0, 10, 0),
+  new THREE.Vector3(0, 12, 0), new THREE.Vector3(0, 15, 5),
+  new THREE.Vector3(0, 15, 10), new THREE.Vector3(0, 20, 10),
+], false, 'centripetal', 0.5);
+
+function updateCamera(elapsed) {
+  const t = Math.min(elapsed / CAMERA_DURATION, 1);
+  const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  camera.position.copy(cameraPath.getPointAt(eased));
+  camera.lookAt(lookAtPath.getPointAt(eased));
+}
+
+// ============================================================
+// SPAWN ANIMATIONS
+// ============================================================
+function revealBuilding(building, delay = 0) {
+  if (building.visible) return;
+
+  // Hide neons initially
+  const neons = [];
+  building.traverse(child => {
+    if (child.material?.emissiveIntensity > 0) {
+      neons.push(child);
+      child.visible = false;
+    }
+  });
+
+  building.position.y = -30;
+  building.visible = true;
+
+  animations.push({
+    start: state.elapsed + delay, dur: 0.8,
+    update(p) { building.position.y = -30 + 30 * (1 - Math.pow(1 - p, 3)); },
+    complete() {
+      building.position.y = 0;
+      flickerNeonOn(neons);
+    },
+  });
+}
+
+function flickerNeonOn(neons) {
+  if (neons.length === 0) return;
+  let count = 0;
+  const id = setInterval(() => {
+    const on = count % 2 === 0;
+    for (const n of neons) n.visible = on;
+    if (++count >= 7) { clearInterval(id); for (const n of neons) n.visible = true; }
+  }, 80);
+}
+
+function animateTreeRise(tree) {
+  const ty = tree.position.y;
+  tree.position.y -= 10;
+  animations.push({
+    start: state.elapsed, dur: 2,
+    update(p) { tree.position.y = (ty - 10) + 10 * (1 - Math.pow(1 - p, 3)); },
+    complete() { tree.position.y = ty; },
+  });
+}
+
+function animateStringLightsAppear(group) {
+  group.visible = true;
+  const bulbs = [];
+  group.traverse(child => {
+    if (child.isMesh && child.material?.emissiveIntensity > 0) {
+      bulbs.push(child);
+      child.material = child.material.clone();
+      child.material.transparent = true;
+      child.material.opacity = 0;
+      child.material.emissiveIntensity = 0;
+    }
+  });
+  animations.push({
+    start: state.elapsed, dur: 1.2,
+    update(p) {
+      for (let i = 0; i < bulbs.length; i++) {
+        const bp = Math.max(0, Math.min(1, (p * bulbs.length - i)));
+        bulbs[i].material.opacity = bp;
+        bulbs[i].material.emissiveIntensity = 2.5 * bp;
+      }
+    },
+    complete() {
+      for (const b of bulbs) { b.material.opacity = 1; b.material.emissiveIntensity = 2.5; }
+    },
+  });
+}
+
+function animateNeonFlicker(obj) {
+  const children = [];
+  if (obj.isMesh || obj.isLine) children.push(obj);
+  else obj.traverse(c => { if (c.isMesh || c.isLine) children.push(c); });
+  let count = 0;
+  const id = setInterval(() => {
+    const on = count % 2 === 0;
+    for (const c of children) c.visible = on;
+    if (++count >= 7) { clearInterval(id); for (const c of children) c.visible = true; }
+  }, 80);
+}
+
+// ============================================================
+// REACTIVE MICRO-ANIMATIONS
+// ============================================================
+function onNoteOn(velocity, octave) {
+  if (!state.started) {
+    state.started = true;
+    state.startTime = performance.now() / 1000;
+    document.getElementById('start-overlay').classList.add('hidden');
+  }
+  pulseRandomNeon();
+  if (velocity > 0.8) flashAllNeon();
+  if (octave <= 2) thickenFog();
+  if (state.noteCount >= 2) spawnSparkles();
+}
+
+function pulseRandomNeon() {
+  const vis = state.neonElements.filter(el => {
+    let p = el; while (p) { if (p.visible === false) return false; p = p.parent; } return true;
+  });
+  if (vis.length === 0) return;
+  const target = vis[Math.floor(rand() * vis.length)];
+  if (!target.material?.emissiveIntensity) return;
+  const orig = target.material.emissiveIntensity;
+  animations.push({
+    start: state.elapsed, dur: 0.2,
+    update(p) { target.material.emissiveIntensity = orig * (1 + 0.5 * (1 - p)); },
+    complete() { target.material.emissiveIntensity = orig; },
+  });
+}
+
+function flashAllNeon() {
+  const orig = bloomPass.strength;
+  animations.push({
+    start: state.elapsed, dur: 0.15,
+    update(p) { bloomPass.strength = orig + 1.0 * (1 - p); },
+    complete() { bloomPass.strength = orig; },
+  });
+}
+
+function thickenFog() {
+  const orig = scene.fog.density;
+  animations.push({
+    start: state.elapsed, dur: 0.5,
+    update(p) {
+      const e = p < 0.3 ? p / 0.3 : 1 - (p - 0.3) / 0.7;
+      scene.fog.density = orig + orig * 0.5 * e;
+    },
+    complete() { scene.fog.density = orig; },
+  });
+}
+
+function spawnSparkles() {
+  const vis = state.neonElements.filter(el => el.visible && el.parent?.visible !== false);
+  if (vis.length === 0) return;
+  const src = vis[Math.floor(rand() * vis.length)];
+  const wp = new THREE.Vector3();
+  src.getWorldPosition(wp);
+
+  const count = 20;
+  const positions = new Float32Array(count * 3);
+  const vels = [];
+  for (let i = 0; i < count; i++) {
+    positions[i * 3] = wp.x; positions[i * 3 + 1] = wp.y; positions[i * 3 + 2] = wp.z;
+    vels.push(new THREE.Vector3((rand() - 0.5) * 8, (rand() - 0.5) * 8, (rand() - 0.5) * 8));
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const color = src.material?.emissive || new THREE.Color(NEON.GOLD);
+  const sparkles = new THREE.Points(geo, new THREE.PointsMaterial({
+    color, size: 0.2, transparent: true, opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  scene.add(sparkles);
+
+  animations.push({
+    start: state.elapsed, dur: 0.6,
+    update(p) {
+      const arr = sparkles.geometry.attributes.position.array;
+      for (let i = 0; i < count; i++) {
+        arr[i * 3] += vels[i].x * 0.016; arr[i * 3 + 1] += vels[i].y * 0.016; arr[i * 3 + 2] += vels[i].z * 0.016;
+        vels[i].y -= 9.8 * 0.016;
+      }
+      sparkles.geometry.attributes.position.needsUpdate = true;
+      sparkles.material.opacity = 1 - p;
+    },
+    complete() { scene.remove(sparkles); geo.dispose(); sparkles.material.dispose(); },
+  });
+}
+
+function activateStar() {
+  const tree = city.christmasTree;
+  if (!tree?.userData.star) return;
+  const star = tree.userData.star;
+  const orig = star.material.emissiveIntensity;
+  animations.push({
+    start: state.elapsed, dur: 1.5,
+    update(p) { star.material.emissiveIntensity = orig + 5 * Math.sin(p * Math.PI); },
+    complete() { star.material.emissiveIntensity = orig + 1; },
+  });
+  for (const el of state.neonElements) {
+    if (el.material?.emissiveIntensity) el.material.emissiveIntensity *= 1.3;
+  }
+}
+
+// ============================================================
+// UI
+// ============================================================
+function updateChordDisplay(name) {
+  const el = document.getElementById('chord-display');
+  if (name) { el.textContent = name; el.classList.add('visible'); }
+  else el.classList.remove('visible');
+}
+
+// ============================================================
+// KEYBOARD
+// ============================================================
+const heldKeys = new Set();
+
+document.addEventListener('keydown', e => {
+  if (e.repeat) return;
+  const k = e.key.toLowerCase();
+  if (k === 'r') return resetScene();
+  if (k === 'f') return document.documentElement.requestFullscreen?.();
+  if (k === 'h') {
+    state.hudVisible = !state.hudVisible;
+    document.getElementById('chord-display').style.display = state.hudVisible ? '' : 'none';
+    return;
+  }
+  const note = KEY_TO_NOTE[k];
+  if (note !== undefined && !heldKeys.has(k)) {
+    heldKeys.add(k);
+    handleMIDI({ data: [0x90, note, 100] });
+  }
+});
+
+document.addEventListener('keyup', e => {
+  const k = e.key.toLowerCase();
+  const note = KEY_TO_NOTE[k];
+  if (note !== undefined) {
+    heldKeys.delete(k);
+    handleMIDI({ data: [0x80, note, 0] });
+  }
+});
+
+// ============================================================
+// RESET
+// ============================================================
+function resetScene() {
+  state.started = false; state.startTime = 0; state.elapsed = 0;
+  state.midiNotes.clear(); state.chordName = ''; state.noteCount = 0;
+  state.timelineIndex = 0; state.timelineActiveAt = 0; state.snowActive = false;
+  animations.length = 0;
+
+  for (const b of city.allBuildings) { b.visible = false; b.position.y = 0; }
+  for (const sl of city.stringLights) sl.visible = false;
+  if (city.shopFronts) city.shopFronts.visible = false;
+  if (city.wreaths) city.wreaths.visible = false;
+  if (city.buildingTreeOutline) city.buildingTreeOutline.visible = false;
+  if (city.snow) { city.snow.visible = false; }
+  if (city.christmasTree) city.christmasTree.visible = false;
+  if (city.ornaments) city.ornaments.visible = false;
+  if (city.highway) city.highway.visible = false;
+  for (const sf of city.holoSnowflakes) sf.visible = false;
+  if (city.neonSign) { city.neonSign.mesh.visible = false; city.neonSign.light.visible = false; }
+
+  scene.fog.density = 0.008;
+  bloomPass.strength = 1.5;
+  camera.position.set(0, 4, 65); camera.lookAt(5, 20, 50);
+  document.getElementById('start-overlay').classList.remove('hidden');
+  updateChordDisplay('');
+}
+
+// ============================================================
+// RENDER LOOP
+// ============================================================
+let lastTime = 0;
+
+function animate(timestamp) {
+  requestAnimationFrame(animate);
+  const time = timestamp / 1000;
+  if (lastTime === 0) lastTime = time;
+  const dt = Math.min(time - lastTime, 0.05);
+  lastTime = time;
+
+  if (state.started) {
+    state.elapsed = time - state.startTime;
+    checkTimeline();
+    updateCamera(state.elapsed);
+
+    if (state.snowActive && city.snow) updateSnow(city.snow, dt, time);
+
+    // Highway cars
+    if (city.highway?.visible) {
+      const { cars, curve } = city.highway.userData;
+      for (const car of cars) {
+        car.t = (car.t + car.speed * dt * (car.fwd ? 1 : -1) + 1) % 1;
+        const p = curve.getPointAt(car.t);
+        car.mesh.position.set(p.x, p.y + 1.6, p.z);
+      }
+    }
+
+    // Holo snowflakes
+    for (const sf of city.holoSnowflakes) {
+      if (!sf.visible) continue;
+      sf.rotation.x += sf.userData.rot.x * dt;
+      sf.rotation.y += sf.userData.rot.y * dt;
+      sf.rotation.z += sf.userData.rot.z * dt;
+      sf.position.y += Math.sin(time + sf.position.x) * 0.1 * dt;
+    }
+
+    // Process animations
+    for (let i = animations.length - 1; i >= 0; i--) {
+      const a = animations[i];
+      const p = (state.elapsed - a.start) / a.dur;
+      if (p >= 1) { a.complete?.(); animations.splice(i, 1); }
+      else if (p >= 0) a.update(Math.max(0, p));
+    }
+  }
+
+  composer.render();
+}
+
+// ============================================================
+// INIT
+// ============================================================
+async function init() {
+  generateCity();
+
+  const slPairs = findStringLightPairs();
+  for (const pair of slPairs) {
+    const sl = createStringLights(pair.start, pair.end);
+    scene.add(sl);
+    city.stringLights.push(sl);
+  }
+
+  city.shopFronts = createShopFronts();
+  city.wreaths = createWreaths();
+  city.buildingTreeOutline = createBuildingTreeOutline();
+  city.snow = createSnowSystem();
+  city.christmasTree = createChristmasTree(new THREE.Vector3(0, 0, 0));
+  scene.add(city.christmasTree);
+  city.ornaments = createHangingOrnaments();
+  city.highway = createHighway();
+  city.holoSnowflakes = createHoloSnowflakes();
+  await createNeonSign();
+  await initMIDI();
+
+  document.getElementById('start-overlay').addEventListener('click', () => {
+    document.getElementById('start-overlay').classList.add('hidden');
+  });
+
+  window.addEventListener('resize', () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+    composer.setSize(w, h);
+  });
+
+  requestAnimationFrame(animate);
+}
+
+init();
+</script>
+</body>
+</html>
