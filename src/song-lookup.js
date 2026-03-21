@@ -19,6 +19,10 @@ export async function lookupSong(query) {
     return {
       title: data.title || query,
       artist: data.artist || "",
+      year: data.year || null,
+      album: data.album || "",
+      genre: data.genre || "",
+      background: data.background || "",
       key: data.key,
       mode: data.mode || "major",
       sections: data.sections,

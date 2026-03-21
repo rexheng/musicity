@@ -114,6 +114,8 @@ import { analyzeSong } from "./chord-analyzer.js";
     #song-search-btn:disabled { background: #21262d; color: #484f58; cursor: wait; }
     #song-result { font-size: 9px; line-height: 2; white-space: pre-wrap; }
     #song-result .song-title { font-size: 11px; color: #ffd700; margin-bottom: 4px; }
+    #song-result .song-meta { color: #7d8590; margin-bottom: 6px; }
+    #song-result .song-bg { color: #b0b8c1; margin-bottom: 10px; line-height: 1.8; font-family: 'Courier New', monospace; font-size: 10px; border-left: 2px solid #30363d; padding-left: 8px; }
     #song-result .song-key { color: #58a6ff; margin-bottom: 8px; }
     #song-result .song-section { color: #88ffaa; margin-top: 6px; }
     #song-result .song-chords { color: #c9d1d9; }
@@ -511,6 +513,11 @@ async function searchSong() {
   const analysis = analyzeSong(song);
 
   let html = `<div class="song-title">${song.title}${song.artist ? " — " + song.artist : ""}</div>`;
+
+  const metaParts = [song.genre, song.album, song.year].filter(Boolean);
+  if (metaParts.length) html += `<div class="song-meta">${metaParts.join(" · ")}</div>`;
+  if (song.background) html += `<div class="song-bg">${song.background}</div>`;
+
   html += `<div class="song-key">Key: ${analysis.key}</div>`;
 
   for (const [section, data] of Object.entries(analysis.sections)) {
