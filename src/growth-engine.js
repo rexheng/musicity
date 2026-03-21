@@ -1,11 +1,15 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js';
-import { RINGS, TERRAIN_RADIUS } from './constants.js';
-import { terrainHeight, generateTerrainRing } from './noise.js';
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js";
+import { RINGS, TERRAIN_RADIUS } from "./constants.js";
+import { terrainHeight, generateTerrainRing } from "./noise.js";
 import {
-  offsetBlocks, sortBuild, christmasTree, smallCottage, largeCottage,
-  church, evergreen, streetLamp, makePond
-} from './structures.js';
-import { Tonal } from './music-analyzer.js';
+  offsetBlocks,
+  sortBuild,
+  evergreen,
+  streetLamp,
+  makePond,
+} from "./structures.js";
+import { Tonal } from "./music-analyzer.js";
+import { STRUCTURE_LIBRARY, selectRandom } from "./structure-library.js";
 
 export class GrowthEngine {
   constructor(world, cascade, snow, fireworks, scene) {
@@ -34,7 +38,7 @@ export class GrowthEngine {
   }
 
   get elapsed() {
-    return this.started ? (performance.now() / 1000 - this.startTime) : 0;
+    return this.started ? performance.now() / 1000 - this.startTime : 0;
   }
 
   start() {
@@ -51,8 +55,11 @@ export class GrowthEngine {
       this.terrainRing = 1;
       setTimeout(() => {
         const gy = terrainHeight(0, 0) + 1;
-        this.cascade.add(offsetBlocks(christmasTree(), 0, gy, 0), 8);
-        this._addPointLight(0, gy + 11, 0);
+        const tree = STRUCTURE_LIBRARY.find(
+          (s) => s.id === "grand_christmas_tree",
+        );
+        this.cascade.add(offsetBlocks(tree.factory(), 0, gy, 0), 8);
+        this._addPointLight(0, gy + 16, 0);
       }, 600);
       this.terrainReady = true;
       this.ringIdx = 1;
@@ -65,7 +72,7 @@ export class GrowthEngine {
     if (noteCount >= 5) {
       this.fireworks.launch(
         (Math.random() - 0.5) * 30,
-        (Math.random() - 0.5) * 30
+        (Math.random() - 0.5) * 30,
       );
       return;
     }
@@ -73,7 +80,7 @@ export class GrowthEngine {
     if (this.ringIdx >= RINGS.length) {
       this.fireworks.launch(
         (Math.random() - 0.5) * 30,
-        (Math.random() - 0.5) * 30
+        (Math.random() - 0.5) * 30,
       );
       return;
     }
@@ -81,9 +88,11 @@ export class GrowthEngine {
     const ring = RINGS[this.ringIdx];
     const pos = this._slotPos(this.ringIdx, this.slotIdx);
     const gy = terrainHeight(pos.x, pos.z) + 1;
-    const structType = this._chordToStructure(chordName, noteCount, this.ringIdx);
 
-    this._placeStructure(structType, pos.x, gy, pos.z);
+    // Select structure from library using chord-derived tags
+    const tags = this._chordToTags(chordName, noteCount, this.ringIdx);
+    const entry = selectRandom(tags);
+    this._placeStructure(entry, pos.x, gy, pos.z);
     this._generatePath(pos.x, pos.z);
 
     this.slotIdx++;
@@ -111,64 +120,72 @@ export class GrowthEngine {
     };
   }
 
-  _chordToStructure(chordName, noteCount, rIdx) {
+  // Map chord quality → tags for structure selection
+  _chordToTags(chordName, noteCount, rIdx) {
     if (!chordName || !Tonal) {
-      return noteCount >= 4 ? 'large_cottage' : noteCount >= 3 ? 'cottage' : 'trees';
+      if (noteCount >= 4) return ["grand", "large"];
+      if (noteCount >= 3) return ["residential", "medium"];
+      return ["natural", "small"];
     }
-    const q = chordName.replace(/^[A-G][#b]?/, '');
+    const q = chordName.replace(/^[A-G][#b]?/, "");
 
-    if (rIdx <= 1) {
-      if (/^m(?!aj)/.test(q)) return 'trees';
-      return 'cottage';
-    }
-    if (q.includes('dim')) return 'pond';
-    if (q.includes('aug')) return 'lamps_cluster';
-    if (q.includes('maj7') || q.includes('M7')) return 'large_cottage';
-    if (/^m7/.test(q)) return 'church';
-    if (q.includes('7')) return 'lamps_cluster';
-    if (/^m(?!aj)/.test(q)) return 'trees';
-    return noteCount >= 4 ? 'large_cottage' : 'cottage';
+    // Minor → cozy, warm, natural
+    if (/^m(?!aj)/.test(q) && !q.includes("7"))
+      return ["cozy", "warm", "natural"];
+    // Diminished → dramatic, military
+    if (q.includes("dim")) return ["dramatic", "stone", "military"];
+    // Augmented → festive, landmark
+    if (q.includes("aug")) return ["festive", "landmark"];
+    // Major 7th → grand, large
+    if (q.includes("maj7") || q.includes("M7")) return ["grand", "large"];
+    // Minor 7th → religious, peaceful
+    if (/^m7/.test(q)) return ["religious", "peaceful"];
+    // Dominant 7th → social, commercial
+    if (q.includes("7")) return ["commercial", "social"];
+    // Major → residential
+    if (noteCount >= 4) return ["grand", "residential"];
+    return ["residential", "cozy"];
   }
 
   _placeStructure(type, x, y, z) {
-    switch (type) {
-      case 'cottage':
-        this.cascade.add(offsetBlocks(smallCottage(), x, y, z), 15);
-        this.chimneys.push({ x, y: y + 7, z });
-        break;
-      case 'large_cottage':
-        this.cascade.add(offsetBlocks(largeCottage(), x, y, z), 15);
-        this.chimneys.push({ x, y: y + 9, z });
-        break;
-      case 'church':
-        this.cascade.add(offsetBlocks(church(), x, y, z), 12);
-        this.chimneys.push({ x, y: y + 12, z });
-        break;
-      case 'trees': {
-        this.cascade.add(offsetBlocks(evergreen(), x, y, z), 8);
-        this.cascade.add(offsetBlocks(evergreen(), x + 4, y, z + 2), 8);
-        if (Math.random() > 0.4)
-          this.cascade.add(offsetBlocks(evergreen(), x - 3, y, z + 3), 8);
-        break;
+    if (type === "trees") {
+      this.cascade.add(offsetBlocks(evergreen(), x, y, z), 8);
+      this.cascade.add(offsetBlocks(evergreen(), x + 4, y, z + 2), 8);
+      if (Math.random() > 0.4)
+        this.cascade.add(offsetBlocks(evergreen(), x - 3, y, z + 3), 8);
+      return;
+    }
+    if (type === "pond") {
+      this.cascade.add(offsetBlocks(makePond(), x, y - 1, z), 15);
+      return;
+    }
+    if (type === "lamps_cluster") {
+      const lamps = [];
+      for (let i = 0; i < 4; i++) {
+        const ang = (i * Math.PI) / 2;
+        const lx = x + Math.round(Math.cos(ang) * 2);
+        const lz = z + Math.round(Math.sin(ang) * 2);
+        const ly = terrainHeight(lx, lz) + 1;
+        lamps.push(
+          ...streetLamp().map((b) => ({
+            x: b.x + lx,
+            y: b.y + ly,
+            z: b.z + lz,
+            type: b.type,
+          })),
+        );
+        this._addPointLight(lx, ly + 4, lz);
       }
-      case 'pond':
-        this.cascade.add(offsetBlocks(makePond(), x, y - 1, z), 15);
-        break;
-      case 'lamps_cluster': {
-        const lamps = [];
-        for (let i = 0; i < 4; i++) {
-          const ang = i * Math.PI / 2;
-          const lx = x + Math.round(Math.cos(ang) * 2);
-          const lz = z + Math.round(Math.sin(ang) * 2);
-          const ly = terrainHeight(lx, lz) + 1;
-          lamps.push(...streetLamp().map(b => ({
-            x: b.x + lx, y: b.y + ly, z: b.z + lz, type: b.type
-          })));
-          this._addPointLight(lx, ly + 4, lz);
-        }
-        this.cascade.add(sortBuild(lamps), 6);
-        break;
-      }
+      this.cascade.add(sortBuild(lamps), 6);
+      return;
+    }
+
+    // Library-based structure placement
+    const entry = type;
+    if (entry && entry.factory) {
+      const blocks = entry.factory();
+      this.cascade.add(offsetBlocks(blocks, x, y, z), entry.cascade || 15);
+      this.chimneys.push({ x, y: y + (entry.chimneyH || 8), z });
     }
   }
 
@@ -183,12 +200,20 @@ export class GrowthEngine {
       const key = `${px},${pz}`;
       if (!this.pathSet.has(key)) {
         this.pathSet.add(key);
-        blocks.push({ x: px, y: terrainHeight(px, pz) + 0.01, z: pz, type: 'cobblestone' });
+        blocks.push({
+          x: px,
+          y: terrainHeight(px, pz) + 0.01,
+          z: pz,
+          type: "cobblestone",
+        });
         const k2 = `${px + 1},${pz}`;
         if (!this.pathSet.has(k2)) {
           this.pathSet.add(k2);
           blocks.push({
-            x: px + 1, y: terrainHeight(px + 1, pz) + 0.01, z: pz, type: 'cobblestone'
+            x: px + 1,
+            y: terrainHeight(px + 1, pz) + 0.01,
+            z: pz,
+            type: "cobblestone",
           });
         }
       }

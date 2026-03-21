@@ -1,36 +1,44 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js';
-import { EffectComposer } from 'https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/postprocessing/EffectComposer.js';
-import { RenderPass } from 'https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/postprocessing/OutputPass.js';
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js";
+import { EffectComposer } from "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/postprocessing/OutputPass.js";
 
 import {
-  TOTAL_SLOTS, RINGS,
-  DAY_SUN, NIGHT_SUN, DAY_SKY_T, NIGHT_SKY_T,
-  DAY_SKY_B, NIGHT_SKY_B, DAY_FOG, NIGHT_FOG,
-} from './constants.js';
-import { VoxelWorld } from './voxel-world.js';
-import { Cascade } from './cascade.js';
-import { SnowSystem, FireworkSystem } from './effects.js';
-import { createSky } from './sky.js';
-import { MusicAnalyzer } from './music-analyzer.js';
-import { GrowthEngine } from './growth-engine.js';
+  TOTAL_SLOTS,
+  RINGS,
+  DAY_SUN,
+  NIGHT_SUN,
+  DAY_SKY_T,
+  NIGHT_SKY_T,
+  DAY_SKY_B,
+  NIGHT_SKY_B,
+  DAY_FOG,
+  NIGHT_FOG,
+} from "./constants.js";
+import { VoxelWorld } from "./voxel-world.js";
+import { Cascade } from "./cascade.js";
+import { SnowSystem, FireworkSystem } from "./effects.js";
+import { createSky } from "./sky.js";
+import { MusicAnalyzer } from "./music-analyzer.js";
+import { GrowthEngine } from "./growth-engine.js";
 
 // DOM setup
 (function setupDOM() {
-  document.title = 'Voxel Christmas Village';
+  document.title = "Voxel Christmas Village";
 
-  const fontLink = document.createElement('link');
-  fontLink.href = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap';
-  fontLink.rel = 'stylesheet';
+  const fontLink = document.createElement("link");
+  fontLink.href =
+    "https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap";
+  fontLink.rel = "stylesheet";
   document.head.appendChild(fontLink);
 
-  const meta = document.createElement('meta');
-  meta.name = 'viewport';
-  meta.content = 'width=device-width, initial-scale=1.0';
+  const meta = document.createElement("meta");
+  meta.name = "viewport";
+  meta.content = "width=device-width, initial-scale=1.0";
   document.head.appendChild(meta);
 
-  const style = document.createElement('style');
+  const style = document.createElement("style");
   style.textContent = `
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { width: 100%; height: 100%; overflow: hidden; }
@@ -79,7 +87,7 @@ let hudEl, chordEl;
 let showHud = false;
 
 async function init() {
-  const canvas = document.getElementById('c');
+  const canvas = document.getElementById("c");
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -92,7 +100,10 @@ async function init() {
   scene.fog = new THREE.FogExp2(0x87ceeb, 0.006);
 
   camera = new THREE.PerspectiveCamera(
-    50, window.innerWidth / window.innerHeight, 0.1, 600
+    50,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    600,
   );
   camera.position.set(20, 15, 25);
   camera.lookAt(0, 0, 0);
@@ -100,26 +111,32 @@ async function init() {
   skyMat = createSky(scene);
 
   sun = new THREE.DirectionalLight(0xffeedd, 1.2);
-  sun.position.set(25, 45, 20);
+  sun.position.set(30, 50, 25);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.camera.left = -40;
-  sun.shadow.camera.right = 40;
-  sun.shadow.camera.top = 40;
-  sun.shadow.camera.bottom = -40;
+  sun.shadow.camera.left = -50;
+  sun.shadow.camera.right = 50;
+  sun.shadow.camera.top = 50;
+  sun.shadow.camera.bottom = -50;
   sun.shadow.camera.near = 1;
-  sun.shadow.camera.far = 120;
+  sun.shadow.camera.far = 150;
   scene.add(sun);
   scene.add(sun.target);
 
-  ambient = new THREE.AmbientLight(0x6080a0, 0.35);
+  ambient = new THREE.AmbientLight(0x6080a0, 0.4);
   scene.add(ambient);
+
+  // Hemisphere light — sky/ground fill for better base illumination
+  const hemi = new THREE.HemisphereLight(0x87ceeb, 0x5d4037, 0.3);
+  scene.add(hemi);
 
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloomPass = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth, window.innerHeight),
-    0.15, 0.4, 0.9
+    0.15,
+    0.4,
+    0.9,
   );
   composer.addPass(bloomPass);
   composer.addPass(new OutputPass());
@@ -144,18 +161,21 @@ async function init() {
 
     if (!growth.terrainReady && music.noteCount === 1) {
       setTimeout(() => {
-        if (!growth.terrainReady) growth.onChord('', 2, vel);
+        if (!growth.terrainReady) growth.onChord("", 2, vel);
       }, 200);
     }
 
     const glow = world.types.glowstone;
     if (glow.count > 0) {
       glow.mat.emissiveIntensity = 2.5;
-      setTimeout(() => { glow.mat.emissiveIntensity = 1.5; }, 250);
+      setTimeout(() => {
+        glow.mat.emissiveIntensity = 1.5;
+      }, 250);
     }
 
     if (music.noteCount >= 2 && growth.chimneys.length > 0) {
-      const ch = growth.chimneys[Math.floor(Math.random() * growth.chimneys.length)];
+      const ch =
+        growth.chimneys[Math.floor(Math.random() * growth.chimneys.length)];
       fireworks.burst(ch.x, ch.y, ch.z);
     }
 
@@ -166,38 +186,47 @@ async function init() {
     if (note < 48) {
       scene.fog.density = 0.012;
       setTimeout(() => {
-        scene.fog.density = growth.nightProgress > 0
-          ? THREE.MathUtils.lerp(0.006, 0.01, growth.nightProgress) : 0.006;
+        scene.fog.density =
+          growth.nightProgress > 0
+            ? THREE.MathUtils.lerp(0.006, 0.01, growth.nightProgress)
+            : 0.006;
       }, 400);
     }
   };
 
-  hudEl = document.getElementById('hud');
-  chordEl = document.getElementById('chord');
+  hudEl = document.getElementById("hud");
+  chordEl = document.getElementById("chord");
 
-  window.addEventListener('resize', () => {
+  window.addEventListener("resize", () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
     composer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  window.addEventListener('keydown', e => {
+  window.addEventListener("keydown", (e) => {
     switch (e.key.toLowerCase()) {
-      case 'r': location.reload(); break;
-      case 'n': {
+      case "r":
+        location.reload();
+        break;
+      case "n": {
         const roots = [60, 62, 64, 65, 67, 69, 71];
         const root = roots[Math.floor(Math.random() * roots.length)];
-        const types = [[0, 4, 7], [0, 3, 7], [0, 4, 7, 11], [0, 3, 7, 10]];
+        const types = [
+          [0, 4, 7],
+          [0, 3, 7],
+          [0, 4, 7, 11],
+          [0, 3, 7, 10],
+        ];
         const intervals = types[Math.floor(Math.random() * types.length)];
-        music.simChord(intervals.map(i => root + i));
+        music.simChord(intervals.map((i) => root + i));
         break;
       }
-      case 'h':
+      case "h":
         showHud = !showHud;
-        hudEl.style.display = showHud ? 'block' : 'none';
+        hudEl.style.display = showHud ? "block" : "none";
         break;
-      case 'f':
+      case "f":
         if (document.fullscreenElement) document.exitFullscreen();
         else document.documentElement.requestFullscreen();
         break;
@@ -220,14 +249,18 @@ async function init() {
     fireworks.update(dt);
 
     if (growth.chimneys.length > 0 && Math.random() < 0.12) {
-      const ch = growth.chimneys[Math.floor(Math.random() * growth.chimneys.length)];
+      const ch =
+        growth.chimneys[Math.floor(Math.random() * growth.chimneys.length)];
       fireworks.ps.push({
-        x: ch.x + (Math.random() - 0.5) * 0.3, y: ch.y,
+        x: ch.x + (Math.random() - 0.5) * 0.3,
+        y: ch.y,
         z: ch.z + (Math.random() - 0.5) * 0.3,
         vx: (Math.random() - 0.5) * 0.3 + 0.1,
         vy: 0.8 + Math.random() * 0.6,
         vz: (Math.random() - 0.5) * 0.3,
-        color: new THREE.Color(0x888888), life: 2 + Math.random() * 2, age: 0,
+        color: new THREE.Color(0x888888),
+        life: 2 + Math.random() * 2,
+        age: 0,
       });
     }
 
@@ -254,14 +287,16 @@ async function init() {
     camera.position.set(
       Math.sin(camAngle) * camRadius,
       camHeight,
-      Math.cos(camAngle) * camRadius
+      Math.cos(camAngle) * camRadius,
     );
     camera.lookAt(0, 2 + progress * 2, 0);
 
     if (cameraShake) {
       cameraShake.elapsed += dt;
       if (cameraShake.elapsed < cameraShake.duration) {
-        const s = cameraShake.intensity * (1 - cameraShake.elapsed / cameraShake.duration);
+        const s =
+          cameraShake.intensity *
+          (1 - cameraShake.elapsed / cameraShake.duration);
         camera.position.x += (Math.random() - 0.5) * s;
         camera.position.y += (Math.random() - 0.5) * s;
       } else cameraShake = null;
@@ -269,25 +304,25 @@ async function init() {
 
     if (music.chordName) {
       chordEl.textContent = music.chordName;
-      chordEl.classList.add('show');
+      chordEl.classList.add("show");
     } else {
-      chordEl.classList.remove('show');
+      chordEl.classList.remove("show");
     }
 
     if (showHud) {
       hudEl.textContent = [
         `FPS: ${Math.round(1 / dt)}`,
         `Notes: ${music.noteCount}`,
-        `Chord: ${music.chordName || '-'}`,
+        `Chord: ${music.chordName || "-"}`,
         `Vel: ${Math.round(music.velocity)}`,
         `Placed: ${growth.placed}/${TOTAL_SLOTS}`,
         `Ring: ${growth.ringIdx}/${RINGS.length}`,
         `T: ${growth.elapsed.toFixed(1)}s`,
         `Night: ${(np * 100).toFixed(0)}%`,
-        `MIDI: ${music.midiConnected ? 'YES' : 'NO'}`,
+        `MIDI: ${music.midiConnected ? "YES" : "NO"}`,
         `Cascades: ${cascade.queues.length}`,
         `Blocks: ${Object.values(world.types).reduce((s, d) => s + d.count, 0)}`,
-      ].join('\n');
+      ].join("\n");
     }
 
     composer.render();
@@ -296,7 +331,7 @@ async function init() {
   requestAnimationFrame(animate);
 }
 
-document.getElementById('splash').addEventListener('click', () => {
-  document.getElementById('splash').style.display = 'none';
+document.getElementById("splash").addEventListener("click", () => {
+  document.getElementById("splash").style.display = "none";
   init();
 });
