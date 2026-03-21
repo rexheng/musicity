@@ -456,89 +456,74 @@ async function init(presetName = "synthwave") {
   requestAnimationFrame(animate);
 }
 
-// Vibe input flow
-const goBtn = document.getElementById("vibe-go");
-const vibeInput = document.getElementById("vibe-input");
-const vibeStatus = document.getElementById("vibe-status");
-
-async function startWithVibe() {
-  const prompt = vibeInput.value.trim();
-  if (!prompt) {
-    vibeInput.focus();
-    return;
-  }
-
-  goBtn.disabled = true;
-  vibeStatus.textContent = "reading the vibe...";
-
-  const presetName = await fetchVibe(prompt);
-  vibeStatus.textContent = `vibe: ${presetName.replace(/_/g, " ")}`;
-
-  await new Promise((r) => setTimeout(r, 800)); // brief reveal
-  document.getElementById("splash").style.display = "none";
-  document.getElementById("song-panel-toggle").classList.add("visible");
-  init(presetName);
+// Called from index.html landing page after vibe is selected
+export async function initApp(presetName = "synthwave") {
+  await init(presetName);
+  initSongPanel();
+  const songToggleEl = document.getElementById("song-panel-toggle");
+  if (songToggleEl) songToggleEl.classList.add("visible");
 }
 
-goBtn.addEventListener("click", startWithVibe);
-vibeInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") startWithVibe();
-});
+// ── Song Lookup Panel (deferred — DOM created by setupDOM inside init) ──
+let songToggle, songPanel, songSearch, songSearchBtn, songResult;
+function initSongPanel() {
+  songToggle = document.getElementById("song-panel-toggle");
+  songPanel = document.getElementById("song-panel");
+  songSearch = document.getElementById("song-search");
+  songSearchBtn = document.getElementById("song-search-btn");
+  songResult = document.getElementById("song-result");
+  if (!songToggle || !songPanel) return;
 
-// ── Song Lookup Panel ──────────────────────────────────────
-const songToggle = document.getElementById("song-panel-toggle");
-const songPanel = document.getElementById("song-panel");
-const songSearch = document.getElementById("song-search");
-const songSearchBtn = document.getElementById("song-search-btn");
-const songResult = document.getElementById("song-result");
+  songToggle.addEventListener("click", () => {
+    songPanel.classList.toggle("open");
+  });
 
-songToggle.addEventListener("click", () => {
-  songPanel.classList.toggle("open");
-});
+  async function searchSong() {
+    const query = songSearch.value.trim();
+    if (!query) return;
 
-async function searchSong() {
-  const query = songSearch.value.trim();
-  if (!query) return;
+    songSearchBtn.disabled = true;
+    songResult.innerHTML = '<span id="song-spinner">searching...</span>';
 
-  songSearchBtn.disabled = true;
-  songResult.innerHTML = '<span id="song-spinner">searching...</span>';
+    const song = await lookupSong(query);
 
-  const song = await lookupSong(query);
+    if (!song) {
+      songResult.innerHTML =
+        '<span class="song-error">Song not found — try "Song Name - Artist"</span>';
+      songSearchBtn.disabled = false;
+      return;
+    }
 
-  if (!song) {
-    songResult.innerHTML =
-      '<span class="song-error">Song not found — try "Song Name - Artist"</span>';
+    const analysis = analyzeSong(song);
+
+    let html = `<div class="song-title">${song.title}${song.artist ? " — " + song.artist : ""}</div>`;
+
+    const metaParts = [song.genre, song.album, song.year].filter(Boolean);
+    if (metaParts.length)
+      html += `<div class="song-meta">${metaParts.join(" · ")}</div>`;
+    if (song.background)
+      html += `<div class="song-bg">${song.background}</div>`;
+
+    html += `<div class="song-key">Key: ${analysis.key}</div>`;
+
+    for (const [section, data] of Object.entries(analysis.sections)) {
+      const chordStr = data.chords.join(" → ");
+      const numeralStr = data.numerals.join(" → ");
+      html += `<div class="song-section">${section.charAt(0).toUpperCase() + section.slice(1)}</div>`;
+      html += `<div class="song-chords">${chordStr}</div>`;
+      html += `<div class="song-numerals">${numeralStr}</div>`;
+    }
+
+    if (analysis.progressions.length > 0) {
+      html += `<div class="song-progs">Progressions: ${analysis.progressions.join(", ")}</div>`;
+    }
+
+    songResult.innerHTML = html;
     songSearchBtn.disabled = false;
-    return;
   }
 
-  const analysis = analyzeSong(song);
-
-  let html = `<div class="song-title">${song.title}${song.artist ? " — " + song.artist : ""}</div>`;
-
-  const metaParts = [song.genre, song.album, song.year].filter(Boolean);
-  if (metaParts.length) html += `<div class="song-meta">${metaParts.join(" · ")}</div>`;
-  if (song.background) html += `<div class="song-bg">${song.background}</div>`;
-
-  html += `<div class="song-key">Key: ${analysis.key}</div>`;
-
-  for (const [section, data] of Object.entries(analysis.sections)) {
-    const chordStr = data.chords.join(" → ");
-    const numeralStr = data.numerals.join(" → ");
-    html += `<div class="song-section">${section.charAt(0).toUpperCase() + section.slice(1)}</div>`;
-    html += `<div class="song-chords">${chordStr}</div>`;
-    html += `<div class="song-numerals">${numeralStr}</div>`;
-  }
-
-  if (analysis.progressions.length > 0) {
-    html += `<div class="song-progs">Progressions: ${analysis.progressions.join(", ")}</div>`;
-  }
-
-  songResult.innerHTML = html;
-  songSearchBtn.disabled = false;
-}
-
-songSearchBtn.addEventListener("click", searchSong);
-songSearch.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") searchSong();
-});
+  songSearchBtn.addEventListener("click", searchSong);
+  songSearch.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") searchSong();
+  });
+} // end initSongPanel

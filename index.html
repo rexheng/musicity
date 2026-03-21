@@ -3,15 +3,322 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Voxel Christmas Village</title>
+<title>Musicity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-color: #EBEBEB;
+  --text-color: #000000;
+  --block-bg: #FFFFFF;
+  --accent: #D82D2D;
+  --font-sans: 'Space Grotesk', sans-serif;
+  --font-pixel: 'DotGothic16', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; cursor: crosshair; }
+body {
+  background: var(--bg-color); color: var(--text-color);
+  font-family: var(--font-sans); overflow: hidden;
+  height: 100vh; width: 100vw; position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+#canvas-container {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 1; pointer-events: auto;
+}
+.ui-layer {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 10; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 2rem;
+}
+.hero-center {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -40%);
+  display: flex; flex-direction: column; align-items: center;
+  gap: 1rem; width: 100%; pointer-events: none;
+}
+.row { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.pixel-block {
+  font-family: var(--font-pixel); font-size: 5rem; line-height: 1;
+  background: var(--block-bg); padding: 1rem 2rem;
+  display: inline-block; text-transform: uppercase; border-radius: 32px;
+}
+.pill {
+  font-family: var(--font-sans); font-size: 2rem; font-weight: 500;
+  padding: 0.8rem 2.5rem; border-radius: 50px; line-height: 1;
+  letter-spacing: -0.02em; display: inline-block; border: none;
+  pointer-events: auto; cursor: pointer; transition: all 0.3s;
+}
+.pill.accent { background: var(--accent); color: #fff; }
+.pill.accent:hover { opacity: 0.85; transform: scale(1.02); }
+.pill.accent:disabled { opacity: 0.5; cursor: wait; transform: none; }
+.pill.white { background: var(--block-bg); color: var(--text-color); }
+
+/* Vibe input */
+#vibe-input {
+  font-family: var(--font-sans); font-size: 1.2rem; font-weight: 500;
+  background: var(--block-bg); color: var(--text-color);
+  border: 2px solid transparent; padding: 0.8rem 2rem;
+  border-radius: 50px; width: 420px; max-width: 85vw;
+  text-align: center; outline: none; pointer-events: auto;
+  transition: border-color 0.3s;
+}
+#vibe-input:focus { border-color: var(--accent); }
+#vibe-input::placeholder { color: #999; font-size: 0.85rem; }
+
+#vibe-status {
+  font-family: var(--font-pixel); font-size: 0.75rem;
+  color: var(--accent); min-height: 1.2em;
+  pointer-events: none;
+}
+
+/* Hint text */
+.hint {
+  font-family: var(--font-pixel); font-size: 0.7rem;
+  color: #888; pointer-events: none; text-align: center;
+  line-height: 1.8;
+}
+
+.edge-nav {
+  pointer-events: auto; display: flex;
+  justify-content: space-between; align-items: flex-start; width: 100%;
+}
+.edge-nav.bottom { align-items: flex-end; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .pixel-block { font-size: 3.5rem; padding: 0.75rem 1.5rem; border-radius: 24px; }
+  .pill { font-size: 1.6rem; padding: 0.6rem 1.8rem; }
+  #vibe-input { font-size: 1rem; width: 340px; }
+}
+@media (max-width: 600px) {
+  .pixel-block { font-size: 2rem; padding: 0.6rem 1.2rem; border-radius: 16px; }
+  .pill { font-size: 1.2rem; padding: 0.5rem 1.2rem; border-radius: 30px; }
+  .row { gap: 0.5rem; }
+  .hero-center { gap: 0.5rem; }
+  .ui-layer { padding: 1rem; }
+  #vibe-input { font-size: 0.85rem; width: 280px; padding: 0.6rem 1.2rem; }
+}
+</style>
 </head>
 <body>
+
+<div id="canvas-container"></div>
+
+<div class="ui-layer">
+  <div class="edge-nav top"></div>
+
+  <div class="hero-center">
+    <div class="row">
+      <span class="pixel-block">musicity</span>
+    </div>
+    <div class="row">
+      <input id="vibe-input" type="text" placeholder="describe the vibe..." autocomplete="off">
+    </div>
+    <div class="row">
+      <div id="vibe-status"></div>
+    </div>
+    <div class="row">
+      <button id="vibe-btn" class="pill accent" disabled>enter the vibe</button>
+    </div>
+    <div class="row">
+      <div class="hint">keyboard = piano (Z-M, Q-P) · MIDI supported<br>ESC = reset · ` = hud · F11 = fullscreen</div>
+    </div>
+  </div>
+
+  <div class="edge-nav bottom"></div>
+</div>
+
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"
 }}
 </script>
-<script type="module" src="src/main.js"></script>
+
+<script type="module">
+import * as THREE from 'three';
+
+// ── Cohesive random palette ──────────────────────────────────
+function genPalette() {
+  const hue = Math.floor(Math.random() * 360);
+  const sat = 60 + Math.floor(Math.random() * 30);
+  const lit = 50 + Math.floor(Math.random() * 20);
+  const accHue = (hue + 180) % 360;
+  const hsl = (h, s, l) => `hsl(${h}, ${s}%, ${l}%)`;
+  const toHex = (str) => {
+    const m = str.match(/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/);
+    if (!m) return 0xffffff;
+    const [, h, s2, l2] = m;
+    const s = +s2 / 100, l = +l2 / 100;
+    const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((+h / 60) % 2 - 1)), mn = l - c / 2;
+    let r, g, b;
+    if (+h < 60) [r,g,b] = [c,x,0]; else if (+h < 120) [r,g,b] = [x,c,0];
+    else if (+h < 180) [r,g,b] = [0,c,x]; else if (+h < 240) [r,g,b] = [0,x,c];
+    else if (+h < 300) [r,g,b] = [x,0,c]; else [r,g,b] = [c,0,x];
+    return (Math.round((r+mn)*255)<<16)|(Math.round((g+mn)*255)<<8)|Math.round((b+mn)*255);
+  };
+  const bg = hsl(hue, sat * 0.3, 88 + Math.floor(Math.random() * 8));
+  const block = hsl(hue, sat * 0.2, 98);
+  const text = hsl(hue, sat * 0.5, 10 + Math.floor(Math.random() * 10));
+  const accent = hsl(accHue, sat, lit);
+  return { bg, block, text, accent, bgHex: toHex(bg), blockHex: toHex(block), textHex: toHex(text), accentHex: toHex(accent) };
+}
+
+const pal = genPalette();
+document.documentElement.style.setProperty('--bg-color', pal.bg);
+document.documentElement.style.setProperty('--block-bg', pal.block);
+document.documentElement.style.setProperty('--text-color', pal.text);
+document.documentElement.style.setProperty('--accent', pal.accent);
+
+// ── Background voxel scene ───────────────────────────────────
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(pal.bgHex);
+scene.fog = new THREE.FogExp2(pal.bgHex, 0.015);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 1000);
+camera.position.z = 25;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+const dir = new THREE.DirectionalLight(0xffffff, 0.9);
+dir.position.set(10, 20, 10); dir.castShadow = true;
+scene.add(dir);
+scene.add(new THREE.DirectionalLight(0xffffff, 0.5).translateX(-10).translateZ(-10));
+
+const group = new THREE.Group();
+scene.add(group);
+
+const geo = new THREE.BoxGeometry(1, 1, 1);
+const mats = [pal.blockHex, pal.textHex, pal.bgHex, pal.accentHex].map(c =>
+  new THREE.MeshStandardMaterial({ color: c, roughness: 0.15, metalness: 0.1 })
+);
+
+for (let i = 0; i < 60; i++) {
+  const cube = new THREE.Mesh(geo, mats[Math.floor(Math.random() * mats.length)]);
+  const r = 6 * Math.cbrt(Math.random());
+  const th = Math.random() * Math.PI * 2;
+  const ph = Math.acos(2 * Math.random() - 1);
+  cube.position.set(r*Math.sin(ph)*Math.cos(th), r*Math.sin(ph)*Math.sin(th), r*Math.cos(ph));
+  cube.rotation.set(...[0,0,0].map(() => Math.floor(Math.random()*4)*Math.PI/2));
+  const s = 0.5 + Math.random() * 1.5;
+  cube.scale.setScalar(s);
+  cube.castShadow = cube.receiveShadow = true;
+  group.add(cube);
+}
+
+let mx = 0, my = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX - innerWidth/2; my = e.clientY - innerHeight/2; });
+
+const clock = new THREE.Clock();
+function animateLanding() {
+  if (!landingActive) return;
+  requestAnimationFrame(animateLanding);
+  const t = clock.getElapsedTime();
+  group.rotation.y += 0.05 * (mx * 0.001 - group.rotation.y);
+  group.rotation.x += 0.05 * (my * 0.001 - group.rotation.x);
+  group.rotation.y += 0.002;
+  group.position.y = Math.sin(t * 0.5) * 0.5;
+  group.children.forEach((c, i) => {
+    const base = c.userData.sb || (c.userData.sb = c.scale.x);
+    c.scale.setScalar(base + Math.sin(t * 2 + i) * 0.05);
+  });
+  renderer.render(scene, camera);
+}
+let landingActive = true;
+animateLanding();
+window.addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+// ── Vibe flow ────────────────────────────────────────────────
+const input = document.getElementById('vibe-input');
+const btn = document.getElementById('vibe-btn');
+const status = document.getElementById('vibe-status');
+let selectedPreset = null;
+
+input.addEventListener('input', () => {
+  const hasText = input.value.trim().length > 0;
+  btn.disabled = !hasText;
+  if (hasText && !selectedPreset) {
+    btn.textContent = 'enter the vibe';
+  }
+});
+
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && input.value.trim()) {
+    if (selectedPreset) startApp();
+    else fetchVibe();
+  }
+});
+
+btn.addEventListener('click', () => {
+  if (selectedPreset) startApp();
+  else fetchVibe();
+});
+
+async function fetchVibe() {
+  const prompt = input.value.trim();
+  if (!prompt) return;
+  btn.disabled = true;
+  btn.textContent = '...';
+  status.textContent = '';
+  input.disabled = true;
+
+  try {
+    const res = await fetch('/api/vibe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt }),
+    });
+    const data = await res.json();
+    selectedPreset = data.preset || 'synthwave';
+  } catch {
+    selectedPreset = 'synthwave';
+  }
+
+  const label = selectedPreset.replace(/_/g, ' ').toUpperCase();
+  status.textContent = label;
+  btn.textContent = `enter ${label}`;
+  btn.disabled = false;
+  input.style.display = 'none';
+}
+
+async function startApp() {
+  // Fade out landing
+  document.querySelector('.ui-layer').style.transition = 'opacity 0.5s';
+  document.querySelector('.ui-layer').style.opacity = '0';
+  container.style.transition = 'opacity 0.5s';
+  container.style.opacity = '0';
+
+  await new Promise(r => setTimeout(r, 500));
+
+  // Kill landing scene
+  landingActive = false;
+  renderer.dispose();
+  container.innerHTML = '';
+  document.querySelector('.ui-layer').remove();
+
+  // Load main app with selected preset
+  const { initApp } = await import('./src/main.js');
+  if (typeof initApp === 'function') {
+    initApp(selectedPreset);
+  }
+}
+
+// Focus input on load
+input.focus();
+</script>
 </body>
 </html>
