@@ -1,0 +1,4649 @@
+[
+  {
+    "title": "Let It Be",
+    "artist": "The Beatles",
+    "year": 1970,
+    "album": "Let It Be",
+    "genre": "Rock",
+    "background": "Written by Paul McCartney, inspired by a dream about his mother Mary. It became one of the Beatles' most iconic songs and a timeless anthem of comfort and acceptance.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "G",
+        "Am",
+        "F"
+      ],
+      "chorus": [
+        "Am",
+        "G",
+        "F",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Hey Jude",
+    "artist": "The Beatles",
+    "year": 1968,
+    "album": "Single",
+    "genre": "Rock",
+    "background": "Written by Paul McCartney to comfort John Lennon's son Julian during his parents' divorce. At over seven minutes, it was the longest single to top the UK charts at the time.",
+    "key": "F",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "F",
+        "C",
+        "C7",
+        "F"
+      ],
+      "chorus": [
+        "F",
+        "Eb",
+        "Bb",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "Yesterday",
+    "artist": "The Beatles",
+    "year": 1965,
+    "album": "Help!",
+    "genre": "Pop",
+    "background": "The most covered song in history with over 2,200 versions. McCartney famously dreamt the melody and initially used placeholder lyrics 'Scrambled Eggs.'",
+    "key": "F",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "F",
+        "Em7",
+        "A7",
+        "Dm"
+      ],
+      "bridge": [
+        "Bb",
+        "C",
+        "F",
+        "Dm"
+      ]
+    }
+  },
+  {
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "year": 1975,
+    "album": "A Night at the Opera",
+    "genre": "Rock",
+    "background": "Freddie Mercury's six-minute opus blends ballad, opera, and hard rock. It returned to #1 in 2018 after the biopic film, 43 years after its original release.",
+    "key": "Bb",
+    "mode": "major",
+    "sections": {
+      "intro": [
+        "Bb",
+        "Gm",
+        "Cm",
+        "F"
+      ],
+      "ballad": [
+        "Bb",
+        "Gm",
+        "Cm7",
+        "F7"
+      ],
+      "chorus": [
+        "Eb",
+        "Bb",
+        "Cm",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "Don't Stop Believin'",
+    "artist": "Journey",
+    "year": 1981,
+    "album": "Escape",
+    "genre": "Rock",
+    "background": "The most downloaded pre-digital-era song on iTunes. Its use in the Sopranos finale and Glee revived it for new generations. Features a famously delayed chorus.",
+    "key": "E",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "E",
+        "B",
+        "C#m",
+        "A"
+      ],
+      "chorus": [
+        "E",
+        "B",
+        "G#m",
+        "A"
+      ]
+    }
+  },
+  {
+    "title": "Someone Like You",
+    "artist": "Adele",
+    "year": 2011,
+    "album": "21",
+    "genre": "Pop",
+    "background": "Adele's breakthrough global hit about lost love. Her raw performance at the 2011 BRIT Awards left the audience in tears and propelled the song to #1 in 30 countries.",
+    "key": "A",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "A",
+        "E",
+        "F#m",
+        "D"
+      ],
+      "chorus": [
+        "A",
+        "E",
+        "F#m",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "Rolling in the Deep",
+    "artist": "Adele",
+    "year": 2010,
+    "album": "21",
+    "genre": "Pop",
+    "background": "Won three Grammy Awards including Record and Song of the Year. Its driving beat and powerful vocals made it Adele's first #1 hit in the US.",
+    "key": "C",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Cm",
+        "Bb",
+        "Ab",
+        "Bb"
+      ],
+      "chorus": [
+        "Bb",
+        "Cm",
+        "Ab",
+        "Bb"
+      ]
+    }
+  },
+  {
+    "title": "Shape of You",
+    "artist": "Ed Sheeran",
+    "year": 2017,
+    "album": "÷",
+    "genre": "Pop",
+    "background": "Spent 12 weeks at #1 on the Billboard Hot 100 and became one of the best-selling digital singles ever. Originally written for Rihanna before Sheeran kept it.",
+    "key": "C#",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "C#m",
+        "F#m",
+        "A",
+        "B"
+      ],
+      "chorus": [
+        "C#m",
+        "F#m",
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "title": "Thinking Out Loud",
+    "artist": "Ed Sheeran",
+    "year": 2014,
+    "album": "x",
+    "genre": "Pop",
+    "background": "Won Song of the Year and Best Pop Solo Performance at the 2016 Grammys. Became one of the most popular wedding first-dance songs worldwide.",
+    "key": "D",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "D",
+        "D/F#",
+        "G",
+        "A"
+      ],
+      "chorus": [
+        "Em",
+        "A",
+        "D",
+        "Bm"
+      ]
+    }
+  },
+  {
+    "title": "Blinding Lights",
+    "artist": "The Weeknd",
+    "year": 2019,
+    "album": "After Hours",
+    "genre": "Synth-pop",
+    "background": "Became the #1 Billboard Hot 100 song of all time in 2021. Its 80s synthwave production style sparked a retro pop revival across the industry.",
+    "key": "F",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Fm",
+        "Cm",
+        "Eb",
+        "Bb"
+      ],
+      "chorus": [
+        "Fm",
+        "Cm",
+        "Eb",
+        "Bb"
+      ]
+    }
+  },
+  {
+    "title": "Uptown Funk",
+    "artist": "Bruno Mars",
+    "year": 2014,
+    "album": "Single",
+    "genre": "Funk",
+    "background": "Spent 14 weeks at #1 on the Hot 100. Mark Ronson and Bruno Mars channeled classic funk and Minneapolis sound, creating the decade's defining party anthem.",
+    "key": "D",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Dm",
+        "G7",
+        "Dm",
+        "G7"
+      ],
+      "chorus": [
+        "Dm",
+        "G7",
+        "Dm",
+        "G7"
+      ]
+    }
+  },
+  {
+    "title": "Just the Way You Are",
+    "artist": "Bruno Mars",
+    "year": 2010,
+    "album": "Doo-Wops & Hooligans",
+    "genre": "Pop",
+    "background": "Bruno Mars' debut single reached #1 in multiple countries and established him as a major pop star. Its sincere lyrics became a modern love song standard.",
+    "key": "F",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "F",
+        "Dm",
+        "Bb",
+        "F"
+      ],
+      "chorus": [
+        "F",
+        "Dm",
+        "Bb",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "Bad Guy",
+    "artist": "Billie Eilish",
+    "year": 2019,
+    "album": "When We All Fall Asleep, Where Do We Go?",
+    "genre": "Pop",
+    "background": "Won Record and Song of the Year at the 2020 Grammys. Recorded in Billie's brother Finneas' bedroom, it knocked Old Town Road from #1.",
+    "key": "G",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Gm",
+        "Cm"
+      ],
+      "chorus": [
+        "Gm",
+        "Cm"
+      ]
+    }
+  },
+  {
+    "title": "Shake It Off",
+    "artist": "Taylor Swift",
+    "year": 2014,
+    "album": "1989",
+    "genre": "Pop",
+    "background": "Marked Taylor Swift's full transition from country to pop. Debuted at #1 on the Hot 100 and became an inescapable anthem about ignoring critics.",
+    "key": "G",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "G",
+        "Am",
+        "C",
+        "G"
+      ],
+      "chorus": [
+        "G",
+        "Am",
+        "C",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Love Story",
+    "artist": "Taylor Swift",
+    "year": 2008,
+    "album": "Fearless",
+    "genre": "Country Pop",
+    "background": "A Romeo and Juliet-inspired love song that became Swift's first international hit. The re-recorded Taylor's Version in 2021 debuted at #1.",
+    "key": "D",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "D",
+        "A",
+        "Bm",
+        "G"
+      ],
+      "chorus": [
+        "D",
+        "A",
+        "Bm",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "You Belong With Me",
+    "artist": "Taylor Swift",
+    "year": 2008,
+    "album": "Fearless",
+    "genre": "Country Pop",
+    "background": "One of Swift's signature songs about unrequited love. The music video's VMA moment with Kanye West became one of pop culture's most infamous incidents.",
+    "key": "G",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "G",
+        "D",
+        "Am",
+        "C"
+      ],
+      "chorus": [
+        "G",
+        "D",
+        "Am",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Blank Space",
+    "artist": "Taylor Swift",
+    "year": 2014,
+    "album": "1989",
+    "genre": "Pop",
+    "background": "A satirical take on Swift's media-portrayed dating life. Its music video became the fastest to reach 1 billion views on YouTube at the time.",
+    "key": "F",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "F",
+        "Dm",
+        "Bb",
+        "C"
+      ],
+      "chorus": [
+        "F",
+        "Dm",
+        "Bb",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Happy",
+    "artist": "Pharrell Williams",
+    "year": 2013,
+    "album": "Despicable Me 2 Soundtrack",
+    "genre": "Pop",
+    "background": "Oscar-nominated and #1 in 30+ countries. The 24-hour music video was a groundbreaking interactive experience and the song defined feel-good pop.",
+    "key": "F",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "F7",
+        "F7",
+        "F7",
+        "F7"
+      ],
+      "chorus": [
+        "Dm7",
+        "Cm7",
+        "F7",
+        "Bb"
+      ]
+    }
+  },
+  {
+    "title": "Get Lucky",
+    "artist": "Daft Punk",
+    "year": 2013,
+    "album": "Random Access Memories",
+    "genre": "Disco",
+    "background": "Won Record of the Year at the 2014 Grammys. Daft Punk's collaboration with Pharrell and Nile Rodgers revived disco for a new generation.",
+    "key": "B",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Bm",
+        "D",
+        "F#m",
+        "E"
+      ],
+      "chorus": [
+        "Bm",
+        "D",
+        "F#m",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Billie Jean",
+    "artist": "Michael Jackson",
+    "year": 1982,
+    "album": "Thriller",
+    "genre": "Pop",
+    "background": "The song that introduced the moonwalk during the Motown 25 TV special. Its iconic bassline is one of the most recognizable in pop history.",
+    "key": "F#",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "F#m",
+        "G#m",
+        "F#m",
+        "G#m"
+      ],
+      "chorus": [
+        "F#m",
+        "Bm",
+        "F#m",
+        "C#7"
+      ]
+    }
+  },
+  {
+    "title": "Thriller",
+    "artist": "Michael Jackson",
+    "year": 1982,
+    "album": "Thriller",
+    "genre": "Pop",
+    "background": "From the best-selling album of all time (70M+ copies). The 14-minute music video, directed by John Landis, revolutionized the medium forever.",
+    "key": "C#",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "C#m",
+        "F#7",
+        "C#m",
+        "F#7"
+      ],
+      "chorus": [
+        "C#m",
+        "A",
+        "B",
+        "C#m"
+      ]
+    }
+  },
+  {
+    "title": "Poker Face",
+    "artist": "Lady Gaga",
+    "year": 2008,
+    "album": "The Fame",
+    "genre": "Dance-pop",
+    "background": "Reached #1 in 20+ countries and established Lady Gaga as the defining pop star of the late 2000s. Its catchy hook became instantly iconic.",
+    "key": "G#",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "G#m",
+        "E",
+        "B",
+        "F#"
+      ],
+      "chorus": [
+        "G#m",
+        "E",
+        "B",
+        "F#"
+      ]
+    }
+  },
+  {
+    "title": "Bad Romance",
+    "artist": "Lady Gaga",
+    "year": 2009,
+    "album": "The Fame Monster",
+    "genre": "Dance-pop",
+    "background": "Its avant-garde music video became a cultural landmark with over 1.6 billion YouTube views. Gaga wrote it during a paranoid episode on tour.",
+    "key": "A",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "C",
+        "F",
+        "E"
+      ],
+      "chorus": [
+        "F",
+        "G",
+        "Am",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Shallow",
+    "artist": "Lady Gaga & Bradley Cooper",
+    "year": 2018,
+    "album": "A Star Is Born Soundtrack",
+    "genre": "Pop Rock",
+    "background": "Won the Oscar for Best Original Song. The live performance at the 2019 Oscars became one of the ceremony's most talked-about moments in history.",
+    "key": "G",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Em",
+        "D",
+        "G",
+        "C"
+      ],
+      "chorus": [
+        "Am",
+        "D",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Despacito",
+    "artist": "Luis Fonsi ft. Daddy Yankee",
+    "year": 2017,
+    "album": "Vida",
+    "genre": "Reggaeton",
+    "background": "Became the first Spanish-language song to hit #1 on the Hot 100 in over 20 years. Its remix with Justin Bieber made it a global phenomenon with 8B+ YouTube views.",
+    "key": "B",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Bm",
+        "G",
+        "D",
+        "A"
+      ],
+      "chorus": [
+        "Bm",
+        "G",
+        "D",
+        "A"
+      ]
+    }
+  },
+  {
+    "title": "Somebody That I Used to Know",
+    "artist": "Gotye",
+    "year": 2011,
+    "album": "Making Mirrors",
+    "genre": "Indie Pop",
+    "background": "An Australian indie hit that conquered the world, reaching #1 in 30+ countries. Features New Zealand singer Kimbra and samples Luiz Bonfá's 'Seville.'",
+    "key": "D",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Dm",
+        "C",
+        "Dm",
+        "C"
+      ],
+      "chorus": [
+        "Bb",
+        "C",
+        "Dm",
+        "Am"
+      ]
+    }
+  },
+  {
+    "title": "Call Me Maybe",
+    "artist": "Carly Rae Jepsen",
+    "year": 2012,
+    "album": "Kiss",
+    "genre": "Pop",
+    "background": "Went viral after Justin Bieber tweeted about it. Topped charts in 18 countries and became one of the defining songs of 2012's pop landscape.",
+    "key": "G",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "G",
+        "C",
+        "Em",
+        "D"
+      ],
+      "chorus": [
+        "G",
+        "C",
+        "Em",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "Royals",
+    "artist": "Lorde",
+    "year": 2013,
+    "album": "Pure Heroine",
+    "genre": "Art Pop",
+    "background": "Written when Lorde was just 16. Won Song of the Year at the 2014 Grammys, making her the youngest winner since 1998. A minimalist anti-luxury anthem.",
+    "key": "D",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "chorus": [
+        "G",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "Old Town Road",
+    "artist": "Lil Nas X",
+    "year": 2019,
+    "album": "7 EP",
+    "genre": "Country Rap",
+    "background": "Spent a record-breaking 19 weeks at #1 on the Hot 100. Its genre-blending sparked a Billboard chart controversy that only fueled its viral success.",
+    "key": "D",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Dm",
+        "F",
+        "C",
+        "Dm"
+      ],
+      "chorus": [
+        "Dm",
+        "F",
+        "C",
+        "Dm"
+      ]
+    }
+  },
+  {
+    "title": "Levitating",
+    "artist": "Dua Lipa",
+    "year": 2020,
+    "album": "Future Nostalgia",
+    "genre": "Disco-pop",
+    "background": "Became the longest-charting song on the Hot 100 by a female artist. Its retro disco production perfectly captured the 2020s nostalgia trend.",
+    "key": "B",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Bm",
+        "G",
+        "D",
+        "A"
+      ],
+      "chorus": [
+        "Bm",
+        "G",
+        "D",
+        "A"
+      ]
+    }
+  },
+  {
+    "title": "drivers license",
+    "artist": "Olivia Rodrigo",
+    "year": 2021,
+    "album": "SOUR",
+    "genre": "Pop",
+    "background": "Debuted at #1 with the biggest opening week for a non-holiday song. The teenage heartbreak ballad broke Spotify's single-day streaming record.",
+    "key": "Bb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Bb",
+        "Dm",
+        "Eb",
+        "Bb"
+      ],
+      "chorus": [
+        "Gm",
+        "F",
+        "Eb",
+        "Bb"
+      ]
+    }
+  },
+  {
+    "title": "Stay With Me",
+    "artist": "Sam Smith",
+    "year": 2014,
+    "album": "In the Lonely Hour",
+    "genre": "Soul Pop",
+    "background": "Won three Grammys including Song of the Year. A gospel-tinged ballad about a one-night stand, it established Sam Smith as a defining voice of the 2010s.",
+    "key": "A",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "F",
+        "C",
+        "C"
+      ],
+      "chorus": [
+        "Am",
+        "F",
+        "C",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "All of Me",
+    "artist": "John Legend",
+    "year": 2013,
+    "album": "Love in the Future",
+    "genre": "R&B",
+    "background": "Written for his wife Chrissy Teigen, it became Legend's first #1 hit. One of the most popular wedding songs of the decade with over 2 billion streams.",
+    "key": "Ab",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Ab",
+        "Fm",
+        "Db",
+        "Eb"
+      ],
+      "chorus": [
+        "Ab",
+        "Fm",
+        "Db",
+        "Eb"
+      ]
+    }
+  },
+  {
+    "title": "Counting Stars",
+    "artist": "OneRepublic",
+    "year": 2013,
+    "album": "Native",
+    "genre": "Pop Rock",
+    "background": "OneRepublic's biggest hit, spending 68 weeks on the Hot 100. Ryan Tedder wrote it about wanting meaning over money, inspired by his own career crossroads.",
+    "key": "A",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "C",
+        "G",
+        "F"
+      ],
+      "chorus": [
+        "Am",
+        "C",
+        "G",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "Viva La Vida",
+    "artist": "Coldplay",
+    "year": 2008,
+    "album": "Viva la Vida or Death and All His Friends",
+    "genre": "Alternative Rock",
+    "background": "Coldplay's only #1 single in the US. Produced by Brian Eno, its orchestral arrangement and lyrics about a fallen king won the Grammy for Song of the Year.",
+    "key": "Ab",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Db",
+        "Ab",
+        "Eb",
+        "Fm"
+      ],
+      "chorus": [
+        "Db",
+        "Ab",
+        "Eb",
+        "Fm"
+      ]
+    }
+  },
+  {
+    "title": "Fix You",
+    "artist": "Coldplay",
+    "year": 2005,
+    "album": "X&Y",
+    "genre": "Alternative Rock",
+    "background": "Chris Martin wrote it for then-wife Gwyneth Paltrow after her father's death. Its climactic guitar explosion has made it one of the most emotional stadium anthems ever.",
+    "key": "Eb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Eb",
+        "Gm",
+        "Cm7",
+        "Bb"
+      ],
+      "chorus": [
+        "Bb",
+        "Ab",
+        "Eb",
+        "Bb"
+      ]
+    }
+  },
+  {
+    "title": "Clocks",
+    "artist": "Coldplay",
+    "year": 2002,
+    "album": "A Rush of Blood to the Head",
+    "genre": "Alternative Rock",
+    "background": "Won Record of the Year at the 2004 Grammys. Its driving piano riff was nearly cut from the album before the band realized its potential.",
+    "key": "Eb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Eb",
+        "Bbm",
+        "Fm"
+      ],
+      "chorus": [
+        "Eb",
+        "Bbm",
+        "Fm"
+      ]
+    }
+  },
+  {
+    "title": "Hello",
+    "artist": "Adele",
+    "year": 2015,
+    "album": "25",
+    "genre": "Pop",
+    "background": "Sold over a million copies in its first week, the fastest-selling single in US history. The comeback single after a three-year hiatus broke streaming records globally.",
+    "key": "F",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Fm",
+        "Ab",
+        "Eb",
+        "Db"
+      ],
+      "chorus": [
+        "Fm",
+        "Db",
+        "Ab",
+        "Eb"
+      ]
+    }
+  },
+  {
+    "title": "Can't Help Falling in Love",
+    "artist": "Elvis Presley",
+    "year": 1961,
+    "album": "Blue Hawaii",
+    "genre": "Pop",
+    "background": "Inspired by the 18th-century French song 'Plaisir d'amour.' It remains one of the most popular wedding songs ever and has been covered by UB40, Haley Reinhart, and many more.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "Em",
+        "Am",
+        "F",
+        "C",
+        "G"
+      ],
+      "chorus": [
+        "Am",
+        "F",
+        "C",
+        "G",
+        "Am",
+        "F",
+        "G",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Unchained Melody",
+    "artist": "The Righteous Brothers",
+    "year": 1965,
+    "album": "Just Once in My Life",
+    "genre": "Pop",
+    "background": "Revived by the film Ghost in 1990, sending it back to the top 20. Written by Alex North and Hy Zaret, it's been recorded by over 500 artists.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "Am",
+        "F",
+        "G"
+      ],
+      "chorus": [
+        "C",
+        "Am",
+        "F",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Stairway to Heaven",
+    "artist": "Led Zeppelin",
+    "year": 1971,
+    "album": "Led Zeppelin IV",
+    "genre": "Rock",
+    "background": "Often cited as the greatest rock song ever. Never released as a single yet became the most requested song on FM radio in the 1970s. Its guitar solo is legendary.",
+    "key": "A",
+    "mode": "minor",
+    "sections": {
+      "intro": [
+        "Am",
+        "G#",
+        "C",
+        "D"
+      ],
+      "verse": [
+        "Am",
+        "G",
+        "F",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Hotel California",
+    "artist": "Eagles",
+    "year": 1977,
+    "album": "Hotel California",
+    "genre": "Rock",
+    "background": "Won Record of the Year at the 1978 Grammys. Its dual guitar harmony outro is one of rock's most iconic moments. A metaphor for the dark side of the American dream.",
+    "key": "B",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Bm",
+        "F#",
+        "A",
+        "E",
+        "G",
+        "D",
+        "Em",
+        "F#"
+      ],
+      "chorus": [
+        "G",
+        "D",
+        "F#",
+        "Bm"
+      ]
+    }
+  },
+  {
+    "title": "Wonderwall",
+    "artist": "Oasis",
+    "year": 1995,
+    "album": "(What's the Story) Morning Glory?",
+    "genre": "Britpop",
+    "background": "The quintessential campfire guitar song and Oasis's signature track. Noel Gallagher wrote it about an imaginary friend who saves you from yourself.",
+    "key": "F#",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Em7",
+        "G",
+        "Dsus4",
+        "A7sus4"
+      ],
+      "chorus": [
+        "C",
+        "D",
+        "Em",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Sweet Child O' Mine",
+    "artist": "Guns N' Roses",
+    "year": 1987,
+    "album": "Appetite for Destruction",
+    "genre": "Hard Rock",
+    "background": "Slash's iconic opening riff started as a string-skipping warm-up exercise. It became GN'R's only #1 hit and one of the most recognized guitar riffs in history.",
+    "key": "D",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "D",
+        "C",
+        "G",
+        "D"
+      ],
+      "chorus": [
+        "A",
+        "C",
+        "D",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "Smells Like Teen Spirit",
+    "artist": "Nirvana",
+    "year": 1991,
+    "album": "Nevermind",
+    "genre": "Grunge",
+    "background": "The song that launched grunge into the mainstream and ended the hair metal era. Kurt Cobain admitted he was 'trying to write the ultimate pop song.'",
+    "key": "F",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Fm",
+        "Bb",
+        "Ab",
+        "Db"
+      ],
+      "chorus": [
+        "Fm",
+        "Bb",
+        "Ab",
+        "Db"
+      ]
+    }
+  },
+  {
+    "title": "Under the Bridge",
+    "artist": "Red Hot Chili Peppers",
+    "year": 1991,
+    "album": "Blood Sugar Sex Magik",
+    "genre": "Alternative Rock",
+    "background": "Anthony Kiedis wrote it about loneliness and his relationship with Los Angeles during a dark period. It became the Chili Peppers' biggest hit at #2.",
+    "key": "E",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "E",
+        "B",
+        "C#m",
+        "G#m",
+        "A"
+      ],
+      "chorus": [
+        "Am",
+        "G",
+        "F",
+        "Am"
+      ]
+    }
+  },
+  {
+    "title": "Creep",
+    "artist": "Radiohead",
+    "year": 1992,
+    "album": "Pablo Honey",
+    "genre": "Alternative Rock",
+    "background": "Initially a flop in the UK, it became a worldwide hit from New Zealand. The band grew to resent the song but it remains their most universally known track.",
+    "key": "G",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "G",
+        "B",
+        "C",
+        "Cm"
+      ],
+      "chorus": [
+        "G",
+        "B",
+        "C",
+        "Cm"
+      ]
+    }
+  },
+  {
+    "title": "Wish You Were Here",
+    "artist": "Pink Floyd",
+    "year": 1975,
+    "album": "Wish You Were Here",
+    "genre": "Progressive Rock",
+    "background": "Written about former bandmate Syd Barrett, who left due to mental health struggles. Its opening acoustic riff through a transistor radio is an iconic production touch.",
+    "key": "G",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Em",
+        "G",
+        "Em",
+        "G"
+      ],
+      "chorus": [
+        "C",
+        "D",
+        "Am",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Comfortably Numb",
+    "artist": "Pink Floyd",
+    "year": 1979,
+    "album": "The Wall",
+    "genre": "Progressive Rock",
+    "background": "Features one of the most celebrated guitar solos in rock history, performed by David Gilmour. The song depicts a disconnected, drug-induced state and was inspired by Roger Waters' childhood experience of being treated by a doctor before a concert.",
+    "key": "Bm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Bm",
+        "A",
+        "G",
+        "Em",
+        "Bm"
+      ],
+      "chorus": [
+        "D",
+        "A",
+        "D",
+        "A"
+      ]
+    }
+  },
+  {
+    "title": "Nothing Else Matters",
+    "artist": "Metallica",
+    "year": 1991,
+    "album": "Metallica (The Black Album)",
+    "genre": "Heavy Metal",
+    "background": "James Hetfield wrote this ballad while on the phone with his girlfriend, plucking open strings with one hand. Initially a private song, it became Metallica's most commercially successful track and a rare display of vulnerability from the thrash metal giants.",
+    "key": "Em",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Em",
+        "Am",
+        "C",
+        "D"
+      ],
+      "chorus": [
+        "Em",
+        "C",
+        "A",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "Back in Black",
+    "artist": "AC/DC",
+    "year": 1980,
+    "album": "Back in Black",
+    "genre": "Hard Rock",
+    "background": "A tribute to former vocalist Bon Scott, who died earlier that year. The album became the second best-selling album of all time, and the song's opening riff is one of the most iconic in rock history.",
+    "key": "E",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "E",
+        "D",
+        "A",
+        "E"
+      ],
+      "chorus": [
+        "A",
+        "E",
+        "B",
+        "A"
+      ]
+    }
+  },
+  {
+    "title": "Smoke on the Water",
+    "artist": "Deep Purple",
+    "year": 1972,
+    "album": "Machine Head",
+    "genre": "Hard Rock",
+    "background": "Inspired by the fire at the Montreux Casino during a Frank Zappa concert in 1971. Its four-note guitar riff is often the first thing aspiring guitarists learn and remains one of the most recognized riffs in music.",
+    "key": "Gm",
+    "mode": "minor",
+    "sections": {
+      "riff": [
+        "Gm",
+        "Bb",
+        "C",
+        "Gm"
+      ],
+      "verse": [
+        "Gm",
+        "F",
+        "Gm"
+      ]
+    }
+  },
+  {
+    "title": "Seven Nation Army",
+    "artist": "The White Stripes",
+    "year": 2003,
+    "album": "Elephant",
+    "genre": "Alternative Rock",
+    "background": "Jack White's iconic riff, played on a semi-acoustic guitar through a pitch shifter, became a universal stadium chant adopted by football fans worldwide. The song won the Grammy for Best Rock Song in 2004.",
+    "key": "E",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "E",
+        "G",
+        "E",
+        "D",
+        "C",
+        "B"
+      ],
+      "riff": [
+        "E",
+        "E",
+        "G",
+        "E",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "Mr. Brightside",
+    "artist": "The Killers",
+    "year": 2003,
+    "album": "Hot Fuss",
+    "genre": "Alternative Rock",
+    "background": "Written by Brandon Flowers about a real jealousy experience at a Las Vegas club. It spent an unprecedented 260+ weeks on the UK charts and never left the Top 100, making it one of the most enduring rock singles ever.",
+    "key": "Bb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Bb",
+        "Dm",
+        "Gm",
+        "F"
+      ],
+      "chorus": [
+        "Bb",
+        "Dm",
+        "Gm",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "Losing My Religion",
+    "artist": "R.E.M.",
+    "year": 1991,
+    "album": "Out of Time",
+    "genre": "Alternative Rock",
+    "background": "Built around Peter Buck's distinctive mandolin riff, the title is a Southern expression meaning losing one's temper or patience. It became R.E.M.'s biggest hit, reaching #4 on the Hot 100 and winning two MTV Video Music Awards.",
+    "key": "Am",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "Em",
+        "Am",
+        "Em"
+      ],
+      "chorus": [
+        "F",
+        "Dm",
+        "G",
+        "Am"
+      ]
+    }
+  },
+  {
+    "title": "With or Without You",
+    "artist": "U2",
+    "year": 1987,
+    "album": "The Joshua Tree",
+    "genre": "Rock",
+    "background": "U2's first American #1 single, featuring The Edge's shimmering infinite guitar technique using an E-Bow. Bono wrote the lyrics about the tension between his devotion to the band and his marriage.",
+    "key": "D",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "D",
+        "A",
+        "Bm",
+        "G"
+      ],
+      "chorus": [
+        "D",
+        "A",
+        "Bm",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Every Breath You Take",
+    "artist": "The Police",
+    "year": 1983,
+    "album": "Synchronicity",
+    "genre": "Rock",
+    "background": "Often mistaken for a love song, Sting wrote it as a dark meditation on surveillance and obsession after his divorce. It spent eight weeks at #1 and won Song of the Year and Best Pop Performance at the 1984 Grammys.",
+    "key": "Ab",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Ab",
+        "Fm",
+        "Db",
+        "Eb"
+      ],
+      "chorus": [
+        "Ab",
+        "Fm",
+        "Db",
+        "Eb"
+      ]
+    }
+  },
+  {
+    "title": "Purple Rain",
+    "artist": "Prince",
+    "year": 1984,
+    "album": "Purple Rain",
+    "genre": "Pop Rock",
+    "background": "The title track of Prince's landmark album and film, featuring an extended guitar solo that showcased his virtuosity. It became his signature song and was performed as the closing number at nearly every concert for the rest of his career.",
+    "key": "Bb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Bb",
+        "Gm",
+        "F",
+        "Eb"
+      ],
+      "chorus": [
+        "Bb",
+        "Gm",
+        "F",
+        "Eb"
+      ]
+    }
+  },
+  {
+    "title": "Livin' on a Prayer",
+    "artist": "Bon Jovi",
+    "year": 1986,
+    "album": "Slippery When Wet",
+    "genre": "Hard Rock",
+    "background": "Tells the story of working-class couple Tommy and Gina struggling to survive. Its talk box intro and anthemic chorus made it Bon Jovi's signature song and a defining track of 1980s arena rock.",
+    "key": "Em",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Em",
+        "C",
+        "D",
+        "Em"
+      ],
+      "chorus": [
+        "C",
+        "D",
+        "Em",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Dream On",
+    "artist": "Aerosmith",
+    "year": 1973,
+    "album": "Aerosmith",
+    "genre": "Hard Rock",
+    "background": "Steven Tyler began writing this song when he was only 17, making it one of rock's great coming-of-age anthems. Its soaring vocals and dramatic build became Aerosmith's signature and inspired countless power ballads that followed.",
+    "key": "Fm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Fm",
+        "Cm",
+        "Db",
+        "Ab"
+      ],
+      "chorus": [
+        "C",
+        "Fm",
+        "Db",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Free Fallin'",
+    "artist": "Tom Petty",
+    "year": 1989,
+    "album": "Full Moon Fever",
+    "genre": "Rock",
+    "background": "Co-written with Jeff Lynne, this ode to the San Fernando Valley was composed in just two days. Its simple three-chord structure and vivid storytelling made it Tom Petty's most beloved solo track.",
+    "key": "E",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "E",
+        "Esus4",
+        "A",
+        "E"
+      ],
+      "chorus": [
+        "E",
+        "Esus4",
+        "A",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Come As You Are",
+    "artist": "Nirvana",
+    "year": 1992,
+    "album": "Nevermind",
+    "genre": "Grunge",
+    "background": "Kurt Cobain's lyrics explore contradictions and identity, inviting listeners to embrace authenticity. The chorus-drenched guitar riff drew comparisons to Killing Joke's 'Eighties,' and the song became one of Nirvana's most accessible tracks.",
+    "key": "F#m",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "F#m",
+        "E",
+        "F#m",
+        "E"
+      ],
+      "chorus": [
+        "A",
+        "C",
+        "A",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Black",
+    "artist": "Pearl Jam",
+    "year": 1991,
+    "album": "Ten",
+    "genre": "Grunge",
+    "background": "Eddie Vedder's raw vocal performance on this ballad about lost love is considered one of grunge's most emotional moments. Despite fan demand, the band refused to release it as a single to preserve its integrity.",
+    "key": "E",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "E",
+        "A",
+        "E",
+        "A"
+      ],
+      "chorus": [
+        "C",
+        "Em",
+        "A",
+        "Am"
+      ]
+    }
+  },
+  {
+    "title": "Iris",
+    "artist": "Goo Goo Dolls",
+    "year": 1998,
+    "album": "City of Angels Soundtrack",
+    "genre": "Alternative Rock",
+    "background": "Written for the film City of Angels, it spent 18 weeks at #1 on the Hot 100 Airplay chart despite never being released as a commercial single. Its alternate tuning gives the guitar a distinctive, shimmering quality.",
+    "key": "D",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Bm",
+        "Bm",
+        "G",
+        "G"
+      ],
+      "chorus": [
+        "D",
+        "Em",
+        "G",
+        "Bm"
+      ]
+    }
+  },
+  {
+    "title": "November Rain",
+    "artist": "Guns N' Roses",
+    "year": 1992,
+    "album": "Use Your Illusion I",
+    "genre": "Hard Rock",
+    "background": "An epic nine-minute power ballad featuring a full orchestra, it was one of the first long-form rock songs to receive heavy MTV rotation. The lavish music video, filmed partly at a Las Vegas chapel, cost over $1.5 million to produce.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Am",
+        "C",
+        "G",
+        "Am"
+      ],
+      "chorus": [
+        "F",
+        "G",
+        "C",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Paranoid",
+    "artist": "Black Sabbath",
+    "year": 1970,
+    "album": "Paranoid",
+    "genre": "Heavy Metal",
+    "background": "Written in just 25 minutes as a filler track, it became Black Sabbath's biggest commercial hit and a defining song of heavy metal. Its relentless riff and frantic pace set the template for countless metal songs to follow.",
+    "key": "Em",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Em",
+        "D",
+        "G",
+        "D",
+        "Em"
+      ],
+      "chorus": [
+        "Em",
+        "C",
+        "D",
+        "Em"
+      ]
+    }
+  },
+  {
+    "title": "Born to Run",
+    "artist": "Bruce Springsteen",
+    "year": 1975,
+    "album": "Born to Run",
+    "genre": "Rock",
+    "background": "Springsteen spent six months perfecting this anthem of youthful escape, drawing on Phil Spector's wall-of-sound production. It landed him simultaneously on the covers of Time and Newsweek and became the unofficial anthem of New Jersey.",
+    "key": "E",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "E",
+        "A",
+        "B",
+        "E"
+      ],
+      "chorus": [
+        "E",
+        "A",
+        "B",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Hallelujah",
+    "artist": "Leonard Cohen",
+    "year": 1984,
+    "album": "Various Positions",
+    "genre": "Folk",
+    "background": "Cohen reportedly wrote 80 draft verses over five years before settling on the final lyrics. Initially ignored, it gained fame through covers by John Cale and Jeff Buckley, and is now considered one of the greatest songs ever written.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "Am",
+        "C",
+        "Am",
+        "F",
+        "G",
+        "C",
+        "G"
+      ],
+      "chorus": [
+        "F",
+        "Am",
+        "F",
+        "C",
+        "G",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Knockin' on Heaven's Door",
+    "artist": "Bob Dylan",
+    "year": 1973,
+    "album": "Pat Garrett & Billy the Kid",
+    "genre": "Folk Rock",
+    "background": "Written for Sam Peckinpah's western film, it depicts a dying sheriff's final moments. Its simple chord structure has made it one of the most covered songs in rock history, with notable versions by Guns N' Roses and Eric Clapton.",
+    "key": "G",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "G",
+        "D",
+        "Am"
+      ],
+      "chorus": [
+        "G",
+        "D",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Paint It Black",
+    "artist": "The Rolling Stones",
+    "year": 1966,
+    "album": "Aftermath",
+    "genre": "Rock",
+    "background": "Features Brian Jones playing a sitar, reflecting the mid-1960s fascination with Indian music. Its dark lyrics about grief and the driving rhythm made it one of the Stones' most intense and enduring singles, reaching #1 in both the US and UK.",
+    "key": "Em",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Em",
+        "B7",
+        "Em",
+        "B7"
+      ],
+      "chorus": [
+        "Em",
+        "D",
+        "G",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "(I Can't Get No) Satisfaction",
+    "artist": "The Rolling Stones",
+    "year": 1965,
+    "album": "Out of Our Heads",
+    "genre": "Rock",
+    "background": "Keith Richards recorded the iconic fuzz-guitar riff on a cassette recorder in his sleep at a Florida motel. It became the Stones' first US #1 and is widely regarded as one of the greatest rock songs of all time.",
+    "key": "E",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "E",
+        "A",
+        "E",
+        "A"
+      ],
+      "chorus": [
+        "D",
+        "A",
+        "E",
+        "B"
+      ]
+    }
+  },
+  {
+    "title": "Hey Joe",
+    "artist": "Jimi Hendrix",
+    "year": 1966,
+    "album": "Are You Experienced",
+    "genre": "Blues Rock",
+    "background": "A folk-blues standard popularized by Hendrix as his debut UK single, it tells the story of a man on the run after shooting his unfaithful lover. Hendrix's raw guitar work and vocal delivery transformed the song into a landmark of psychedelic rock.",
+    "key": "E",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "G",
+        "D",
+        "A",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "All Along the Watchtower",
+    "artist": "Jimi Hendrix",
+    "year": 1968,
+    "album": "Electric Ladyland",
+    "genre": "Blues Rock",
+    "background": "Originally written by Bob Dylan, Hendrix's electrifying version is so definitive that Dylan himself adopted Hendrix's arrangement for his own live performances. Its three-chord structure supports some of Hendrix's most explosive guitar work.",
+    "key": "C#m",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "C#m",
+        "B",
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "title": "Isn't She Lovely",
+    "artist": "Stevie Wonder",
+    "year": 1976,
+    "album": "Songs in the Key of Life",
+    "genre": "R&B",
+    "background": "Written to celebrate the birth of his daughter Aisha, the song features her baby sounds in the recording. Despite never being released as a single, it became one of Wonder's most recognized songs and a jazz standard.",
+    "key": "E",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "E",
+        "C#m",
+        "F#m",
+        "B7"
+      ]
+    }
+  },
+  {
+    "title": "Superstition",
+    "artist": "Stevie Wonder",
+    "year": 1972,
+    "album": "Talking Book",
+    "genre": "Funk",
+    "background": "Originally written for Jeff Beck, Motown insisted Wonder keep it for himself, and it became his first #1 hit in over a decade. Its clavinet riff is one of the most sampled and imitated grooves in funk and pop music.",
+    "key": "Ebm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Ebm",
+        "Ebm",
+        "Ebm",
+        "Ebm"
+      ],
+      "chorus": [
+        "Bb7",
+        "Ab7",
+        "Bb7",
+        "Ebm"
+      ]
+    }
+  },
+  {
+    "title": "Let's Stay Together",
+    "artist": "Al Green",
+    "year": 1971,
+    "album": "Let's Stay Together",
+    "genre": "Soul",
+    "background": "Produced by Willie Mitchell at Royal Studios in Memphis, it topped both the pop and R&B charts. Its silky arrangement and Green's falsetto made it the quintessential soul love song, later famously covered by Tina Turner.",
+    "key": "Gm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Gm",
+        "C7",
+        "F7",
+        "Bbmaj7"
+      ],
+      "chorus": [
+        "Am7",
+        "Gm7",
+        "Am7",
+        "Gm7"
+      ]
+    }
+  },
+  {
+    "title": "Respect",
+    "artist": "Aretha Franklin",
+    "year": 1967,
+    "album": "I Never Loved a Man the Way I Love You",
+    "genre": "Soul",
+    "background": "Originally written and recorded by Otis Redding, Franklin's version transformed it into a feminist and civil rights anthem. Her addition of the iconic 'R-E-S-P-E-C-T' spelling became one of the most recognizable moments in popular music.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "F",
+        "C",
+        "G"
+      ],
+      "chorus": [
+        "C",
+        "F",
+        "C",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "A Change Is Gonna Come",
+    "artist": "Sam Cooke",
+    "year": 1964,
+    "album": "Ain't That Good News",
+    "genre": "Soul",
+    "background": "Inspired by Bob Dylan's 'Blowin' in the Wind' and Cooke's own experiences with racial discrimination, it became a defining anthem of the civil rights movement. Tragically, Cooke was killed just weeks after its release.",
+    "key": "Bb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Bb",
+        "Gm",
+        "Eb",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "What's Going On",
+    "artist": "Marvin Gaye",
+    "year": 1971,
+    "album": "What's Going On",
+    "genre": "Soul",
+    "background": "Inspired by police brutality witnessed by Renaldo Benson of the Four Tops at an anti-war rally. Motown's Berry Gordy initially refused to release it, but it became one of the most important and influential albums in music history.",
+    "key": "E",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Emaj7",
+        "C#m7",
+        "Emaj7",
+        "C#m7"
+      ],
+      "chorus": [
+        "F#m7",
+        "B7",
+        "Emaj7",
+        "Amaj7"
+      ]
+    }
+  },
+  {
+    "title": "I Will Always Love You",
+    "artist": "Whitney Houston",
+    "year": 1992,
+    "album": "The Bodyguard Soundtrack",
+    "genre": "Pop",
+    "background": "Originally written and recorded by Dolly Parton in 1973, Houston's powerhouse rendition for The Bodyguard became one of the best-selling singles of all time. Its a cappella opening and key change are among the most dramatic moments in pop music.",
+    "key": "A",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "A",
+        "F#m",
+        "D",
+        "E"
+      ],
+      "chorus": [
+        "A",
+        "F#m",
+        "D",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Crazy in Love",
+    "artist": "Beyoncé",
+    "year": 2003,
+    "album": "Dangerously in Love",
+    "genre": "R&B",
+    "background": "Beyoncé's debut solo single, featuring a horn sample from the Chi-Lites' 'Are You My Woman,' announced her as a solo superstar. It won two Grammys and is consistently ranked among the greatest songs of the 21st century.",
+    "key": "Dm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Dm",
+        "Bb",
+        "Am",
+        "Dm"
+      ],
+      "chorus": [
+        "Dm",
+        "Bb",
+        "Am",
+        "Gm"
+      ]
+    }
+  },
+  {
+    "title": "If I Ain't Got You",
+    "artist": "Alicia Keys",
+    "year": 2004,
+    "album": "The Diary of Alicia Keys",
+    "genre": "R&B",
+    "background": "Written in response to the materialism Keys observed after the September 11 attacks, it became one of her signature songs. The piano-driven ballad showcases her classical training and earned her a Grammy nomination for Song of the Year.",
+    "key": "G",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Gmaj7",
+        "Cmaj7",
+        "Am7",
+        "D7"
+      ]
+    }
+  },
+  {
+    "title": "No Woman, No Cry",
+    "artist": "Bob Marley & The Wailers",
+    "year": 1974,
+    "album": "Natty Dread",
+    "genre": "Reggae",
+    "background": "The live version from the 1975 London Lyceum concert became definitive, capturing the audience's emotional connection. Its lyrics recall life in the Trenchtown ghetto of Kingston, Jamaica, offering comfort and hope amidst hardship.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "G",
+        "Am",
+        "F"
+      ],
+      "chorus": [
+        "C",
+        "G",
+        "Am",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "Redemption Song",
+    "artist": "Bob Marley",
+    "year": 1980,
+    "album": "Uprising",
+    "genre": "Reggae",
+    "background": "Marley's final single before his death, stripped down to just acoustic guitar and voice, draws on a speech by Marcus Garvey. It stands as his most personal and politically profound statement, a farewell anthem for freedom.",
+    "key": "G",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "G",
+        "Em",
+        "C",
+        "G",
+        "Am"
+      ],
+      "chorus": [
+        "G",
+        "C",
+        "D",
+        "Em"
+      ]
+    }
+  },
+  {
+    "title": "Lean on Me",
+    "artist": "Bill Withers",
+    "year": 1972,
+    "album": "Still Bill",
+    "genre": "Soul",
+    "background": "Inspired by the close-knit community of Withers' hometown of Slab Fork, West Virginia. Its gospel-influenced simplicity made it a timeless anthem of solidarity, later performed at both of Barack Obama's inaugurations.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "E",
+        "F",
+        "C"
+      ],
+      "chorus": [
+        "C",
+        "E",
+        "F",
+        "G",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Ain't No Sunshine",
+    "artist": "Bill Withers",
+    "year": 1971,
+    "album": "Just as I Am",
+    "genre": "Soul",
+    "background": "Withers' debut single features the famous repetition of 'I know' 26 times, originally a placeholder for unwritten lyrics that the producer insisted on keeping. It won the Grammy for Best R&B Song and launched his career.",
+    "key": "Am",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "Em",
+        "G",
+        "Am"
+      ]
+    }
+  },
+  {
+    "title": "Stand By Me",
+    "artist": "Ben E. King",
+    "year": 1961,
+    "album": "Don't Play That Song!",
+    "genre": "R&B",
+    "background": "Co-written with Leiber and Stoller and based on a gospel hymn, it became one of the most performed songs of the 20th century. The 1986 Rob Reiner film of the same name sent it back to the Top 10, 25 years after its original release.",
+    "key": "A",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "A",
+        "F#m",
+        "D",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "My Girl",
+    "artist": "The Temptations",
+    "year": 1964,
+    "album": "The Temptations Sing Smokey",
+    "genre": "Soul",
+    "background": "Written by Smokey Robinson and Ronald White of the Miracles, it became the Temptations' first #1 hit and signature song. Its iconic bass line and sweet vocal harmonies made it one of the defining recordings of the Motown era.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "F",
+        "C",
+        "F"
+      ],
+      "chorus": [
+        "Dm",
+        "G",
+        "Em",
+        "A"
+      ]
+    }
+  },
+  {
+    "title": "Take Me Home, Country Roads",
+    "artist": "John Denver",
+    "year": 1971,
+    "album": "Poems, Prayers and Promises",
+    "genre": "Country",
+    "background": "Co-written with Bill Danoff and Taffy Nivert, it became Denver's signature song and was adopted as one of West Virginia's official state songs. Its nostalgic imagery of the Appalachian landscape resonates with listeners worldwide.",
+    "key": "A",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "A",
+        "F#m",
+        "E",
+        "D"
+      ],
+      "chorus": [
+        "A",
+        "E",
+        "F#m",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "Jolene",
+    "artist": "Dolly Parton",
+    "year": 1973,
+    "album": "Jolene",
+    "genre": "Country",
+    "background": "Inspired by a red-haired bank teller who flirted with Parton's husband and a young fan named Jolene who asked for an autograph. Its desperate plea set to a driving tempo has made it one of the most covered country songs ever, with notable versions by the White Stripes and Miley Cyrus.",
+    "key": "Am",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "C",
+        "G",
+        "Am"
+      ]
+    }
+  },
+  {
+    "title": "Ring of Fire",
+    "artist": "Johnny Cash",
+    "year": 1963,
+    "album": "Ring of Fire: The Best of Johnny Cash",
+    "genre": "Country",
+    "background": "Written by June Carter and Merle Kilgore about June's conflicted feelings falling in love with Cash. The distinctive mariachi-style trumpet arrangement was inspired by a dream Cash had, and the song spent seven weeks at #1 on the country charts.",
+    "key": "G",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "G",
+        "C",
+        "G",
+        "G"
+      ],
+      "chorus": [
+        "D",
+        "C",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Wagon Wheel",
+    "artist": "Old Crow Medicine Show",
+    "year": 2004,
+    "album": "O.C.M.S.",
+    "genre": "Folk",
+    "background": "Based on a rough sketch Bob Dylan recorded in 1973, it was completed by Ketch Secor of Old Crow Medicine Show. Darius Rucker's 2013 country cover brought it to #1 on the country charts, but the original remains a beloved campfire staple.",
+    "key": "G",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "G",
+        "D",
+        "Em",
+        "C"
+      ],
+      "chorus": [
+        "G",
+        "D",
+        "C",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Fast Car",
+    "artist": "Tracy Chapman",
+    "year": 1988,
+    "album": "Tracy Chapman",
+    "genre": "Folk Rock",
+    "background": "Chapman's debut single tells a vivid story of poverty and the longing for escape, built around a fingerpicked guitar pattern. It reached #6 on the Hot 100 and experienced a remarkable chart resurgence in 2023 thanks to Luke Combs' country cover.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "G",
+        "Em",
+        "D"
+      ],
+      "chorus": [
+        "C",
+        "G",
+        "Em",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "Blowin' in the Wind",
+    "artist": "Bob Dylan",
+    "year": 1963,
+    "album": "The Freewheelin' Bob Dylan",
+    "genre": "Folk",
+    "background": "Written in just 10 minutes at a Greenwich Village cafe, it became an anthem of the civil rights and anti-war movements. Peter, Paul and Mary's cover introduced it to a wider audience, and it remains one of the most important protest songs ever written.",
+    "key": "D",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "D",
+        "G",
+        "A",
+        "D"
+      ],
+      "chorus": [
+        "G",
+        "A",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "The Sound of Silence",
+    "artist": "Simon & Garfunkel",
+    "year": 1964,
+    "album": "Wednesday Morning, 3 A.M.",
+    "genre": "Folk Rock",
+    "background": "Originally an acoustic track that flopped, producer Tom Wilson overdubbed electric instruments without the duo's knowledge, and the new version reached #1 in 1966. The song's themes of alienation and communication breakdown gained new relevance with Disturbed's 2015 cover.",
+    "key": "Am",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "G",
+        "F",
+        "C"
+      ],
+      "chorus": [
+        "F",
+        "C",
+        "Am"
+      ]
+    }
+  },
+  {
+    "title": "Landslide",
+    "artist": "Fleetwood Mac",
+    "year": 1975,
+    "album": "Fleetwood Mac",
+    "genre": "Folk Rock",
+    "background": "Stevie Nicks wrote this introspective ballad while staying in Aspen, Colorado, reflecting on her relationship with Lindsey Buckingham and her uncertain music career. Its fingerpicked guitar and vulnerable lyrics have made it a timeless meditation on change and growing older.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "G/B",
+        "Am",
+        "G/B"
+      ],
+      "chorus": [
+        "C",
+        "G/B",
+        "Am",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "Dreams",
+    "artist": "Fleetwood Mac",
+    "year": 1977,
+    "album": "Rumours",
+    "genre": "Rock",
+    "background": "Written by Stevie Nicks during the tumultuous Rumours sessions while the band members' relationships were falling apart. It became Fleetwood Mac's only #1 single and went viral again in 2020 when a TikTok video of a man skateboarding while drinking cranberry juice revived it for a new generation.",
+    "key": "F",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "F",
+        "G",
+        "F",
+        "G"
+      ],
+      "chorus": [
+        "F",
+        "G",
+        "F",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Tears in Heaven",
+    "artist": "Eric Clapton",
+    "year": 1992,
+    "album": "Rush Soundtrack",
+    "genre": "Pop",
+    "background": "Written about the tragic death of Clapton's four-year-old son Conor, who fell from a 53rd-floor window in New York City. It won three Grammys including Song of the Year and remains one of the most emotionally powerful songs ever recorded.",
+    "key": "A",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "A",
+        "E/G#",
+        "F#m",
+        "A/E",
+        "D",
+        "E7",
+        "A"
+      ]
+    }
+  },
+  {
+    "title": "Go Your Own Way",
+    "artist": "Fleetwood Mac",
+    "year": 1977,
+    "album": "Rumours",
+    "genre": "Rock",
+    "background": "Written by Lindsey Buckingham about his breakup with Stevie Nicks during the Rumours sessions. Its driving rhythm and bitter lyrics made it one of the great rock breakup anthems and a staple of classic rock radio.",
+    "key": "F",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "F",
+        "C",
+        "Bb"
+      ],
+      "chorus": [
+        "Dm",
+        "Bb",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Fly Me to the Moon",
+    "artist": "Frank Sinatra",
+    "year": 1964,
+    "album": "It Might as Well Be Swing",
+    "genre": "Jazz",
+    "background": "Jazz standard originally written by Bart Howard in 1954, covered by countless artists. Sinatra's version with Count Basie became definitive, and it was famously associated with the Apollo missions after Buzz Aldrin played it on the moon.",
+    "key": "Am",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "Dm",
+        "G7",
+        "Cmaj7"
+      ],
+      "bridge": [
+        "F",
+        "Bm7b5",
+        "E7",
+        "Am"
+      ]
+    }
+  },
+  {
+    "title": "All of Me",
+    "artist": "Frank Sinatra",
+    "year": 1931,
+    "album": "Single",
+    "genre": "Jazz",
+    "background": "Written by Gerald Marks and Seymour Simons in 1931, it became one of the most recorded jazz standards of all time. Not to be confused with John Legend's 2013 song of the same name, this classic has been covered by everyone from Billie Holiday to Willie Nelson.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "E7",
+        "A7",
+        "Dm"
+      ],
+      "bridge": [
+        "E7",
+        "Am",
+        "D7",
+        "G7"
+      ]
+    }
+  },
+  {
+    "title": "Autumn Leaves",
+    "artist": "Jazz Standard",
+    "year": 1945,
+    "album": "Various",
+    "genre": "Jazz",
+    "background": "Originally a French chanson called 'Les Feuilles mortes' by Joseph Kosma, it was turned into a jazz standard with English lyrics by Johnny Mercer. It is considered essential repertoire for any jazz musician and has been recorded by virtually every major jazz artist.",
+    "key": "Am",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "D7",
+        "Gmaj7",
+        "Cmaj7"
+      ],
+      "bridge": [
+        "F#m7b5",
+        "B7",
+        "Em",
+        "Em"
+      ]
+    }
+  },
+  {
+    "title": "Take Five",
+    "artist": "Dave Brubeck",
+    "year": 1959,
+    "album": "Time Out",
+    "genre": "Jazz",
+    "background": "Written by saxophonist Paul Desmond, it became the first jazz single to sell over a million copies. Famously composed in 5/4 time, it was part of the groundbreaking Time Out album that explored unusual time signatures.",
+    "key": "Ebm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Ebm",
+        "Bbm7"
+      ],
+      "bridge": [
+        "Cbmaj7",
+        "Abm7",
+        "Bbm7",
+        "Ebm"
+      ]
+    }
+  },
+  {
+    "title": "Summertime",
+    "artist": "George Gershwin",
+    "year": 1935,
+    "album": "Porgy and Bess",
+    "genre": "Jazz",
+    "background": "From the opera Porgy and Bess, this lullaby has become one of the most covered songs in history with thousands of recorded versions. Its haunting melody and simple lyrics evoke the languid heat of the American South.",
+    "key": "Am",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "E7",
+        "Am",
+        "E7"
+      ],
+      "bridge": [
+        "Dm",
+        "F",
+        "E7",
+        "Am"
+      ]
+    }
+  },
+  {
+    "title": "What a Wonderful World",
+    "artist": "Louis Armstrong",
+    "year": 1967,
+    "album": "Single",
+    "genre": "Jazz",
+    "background": "Initially a commercial flop in the United States, it became a massive hit in the UK. The song gained iconic status after its use in the 1987 film Good Morning, Vietnam and is now one of the most beloved songs ever recorded.",
+    "key": "F",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "F",
+        "Am",
+        "Bb",
+        "Am"
+      ],
+      "chorus": [
+        "Gm",
+        "F",
+        "A7",
+        "Dm"
+      ]
+    }
+  },
+  {
+    "title": "My Funny Valentine",
+    "artist": "Jazz Standard",
+    "year": 1937,
+    "album": "Babes in Arms",
+    "genre": "Jazz",
+    "background": "Written by Rodgers and Hart for the musical Babes in Arms, it has become one of the most recorded jazz ballads of all time. Its descending chromatic bass line and bittersweet lyrics make it a favorite of jazz vocalists and instrumentalists alike.",
+    "key": "Cm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Cm",
+        "Cm/B",
+        "Cm/Bb",
+        "Ab"
+      ],
+      "bridge": [
+        "Fm",
+        "Dm7b5",
+        "G7",
+        "Cm"
+      ]
+    }
+  },
+  {
+    "title": "Georgia on My Mind",
+    "artist": "Ray Charles",
+    "year": 1960,
+    "album": "The Genius Hits the Road",
+    "genre": "Jazz",
+    "background": "Ray Charles' soulful rendition of this Hoagy Carmichael standard became his signature song and won two Grammy Awards. In 1979 it was adopted as the official state song of Georgia, performed by Charles before the state legislature.",
+    "key": "F",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "F",
+        "A7",
+        "Dm",
+        "Gm"
+      ],
+      "bridge": [
+        "Gm",
+        "C7",
+        "F",
+        "D7"
+      ]
+    }
+  },
+  {
+    "title": "Moon River",
+    "artist": "Henry Mancini",
+    "year": 1961,
+    "album": "Breakfast at Tiffany's Soundtrack",
+    "genre": "Jazz",
+    "background": "Written by Henry Mancini and Johnny Mercer for the film Breakfast at Tiffany's, where Audrey Hepburn performed it on a fire escape. It won the Academy Award for Best Original Song and became one of the most enduring film songs ever.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "Am",
+        "F",
+        "C"
+      ],
+      "bridge": [
+        "F",
+        "C",
+        "F",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "The Girl from Ipanema",
+    "artist": "Antonio Carlos Jobim",
+    "year": 1962,
+    "album": "Getz/Gilberto",
+    "genre": "Bossa Nova",
+    "background": "Written by Jobim and Vinicius de Moraes, inspired by a young woman who passed by their favorite bar in Ipanema, Rio de Janeiro. It is the second most recorded song in history after Yesterday and defined the bossa nova genre for global audiences.",
+    "key": "F",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Fmaj7",
+        "G7",
+        "Gm7",
+        "Gb7"
+      ],
+      "bridge": [
+        "Gbmaj7",
+        "B7",
+        "F#m7",
+        "D7"
+      ]
+    }
+  },
+  {
+    "title": "Body and Soul",
+    "artist": "Jazz Standard",
+    "year": 1930,
+    "album": "Various",
+    "genre": "Jazz",
+    "background": "Written by Johnny Green with lyrics by Edward Heyman, Robert Sour, and Frank Eyton, it became the quintessential jazz ballad. Coleman Hawkins' 1939 recording is considered one of the most important saxophone solos in jazz history.",
+    "key": "Db",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Dbmaj7",
+        "Edim7",
+        "Ebm7",
+        "Ab7"
+      ],
+      "bridge": [
+        "Dm7",
+        "G7",
+        "Cmaj7"
+      ]
+    }
+  },
+  {
+    "title": "Blue in Green",
+    "artist": "Miles Davis",
+    "year": 1959,
+    "album": "Kind of Blue",
+    "genre": "Jazz",
+    "background": "From the landmark album Kind of Blue, this haunting ballad may have actually been composed by pianist Bill Evans, though it was credited to Davis. Its circular 10-bar form and ethereal mood make it one of the most beautiful pieces in the jazz canon.",
+    "key": "Bb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Bbmaj7",
+        "A7",
+        "Dm7",
+        "Db7"
+      ],
+      "bridge": [
+        "Cmaj7",
+        "F7",
+        "Bbmaj7",
+        "A7"
+      ]
+    }
+  },
+  {
+    "title": "Misty",
+    "artist": "Erroll Garner",
+    "year": 1954,
+    "album": "Contrasts",
+    "genre": "Jazz",
+    "background": "Composed by pianist Erroll Garner, reportedly inspired by the view from an airplane window. Johnny Mathis's vocal version became a major pop hit, and the song has since become a staple of the jazz repertoire performed by countless artists.",
+    "key": "Eb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Ebmaj7",
+        "Bbm7",
+        "Eb7",
+        "Abmaj7"
+      ],
+      "bridge": [
+        "Am7",
+        "D7",
+        "Ebmaj7",
+        "Cm7"
+      ]
+    }
+  },
+  {
+    "title": "Cheek to Cheek",
+    "artist": "Irving Berlin",
+    "year": 1935,
+    "album": "Top Hat Soundtrack",
+    "genre": "Jazz",
+    "background": "Written by Irving Berlin for the film Top Hat, it was performed memorably by Fred Astaire and Ginger Rogers. The song's soaring melody and romantic lyrics epitomize the glamour of 1930s Hollywood musicals.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "Am",
+        "Dm",
+        "G7"
+      ],
+      "chorus": [
+        "Am",
+        "D7",
+        "G7",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Lose Yourself",
+    "artist": "Eminem",
+    "year": 2002,
+    "album": "8 Mile Soundtrack",
+    "genre": "Hip Hop",
+    "background": "Written for the semi-autobiographical film 8 Mile, it became the first rap song to win the Academy Award for Best Original Song. Eminem famously did not attend the ceremony and was asleep when it won.",
+    "key": "Dm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Dm",
+        "C",
+        "Bb",
+        "Am"
+      ],
+      "chorus": [
+        "Dm",
+        "Am",
+        "Bb",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Juicy",
+    "artist": "The Notorious B.I.G.",
+    "year": 1994,
+    "album": "Ready to Die",
+    "genre": "Hip Hop",
+    "background": "A rags-to-riches anthem sampling Mtume's 'Juicy Fruit,' it served as the debut single from Ready to Die. The song chronicles Biggie's journey from poverty in Brooklyn to hip-hop stardom and remains one of the greatest rap debut singles ever.",
+    "key": "Db",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Db",
+        "Ab",
+        "Bbm",
+        "Gb"
+      ]
+    }
+  },
+  {
+    "title": "Still D.R.E.",
+    "artist": "Dr. Dre",
+    "year": 1999,
+    "album": "2001",
+    "genre": "Hip Hop",
+    "background": "Featuring an iconic two-note piano riff composed by Scott Storch, the song announced Dr. Dre's return to music after a long hiatus. Its hypnotic minimalism and Jay-Z's ghostwritten verses made it one of West Coast hip-hop's defining tracks.",
+    "key": "Cm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Cm",
+        "Fm",
+        "Ab",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Empire State of Mind",
+    "artist": "Jay-Z ft. Alicia Keys",
+    "year": 2009,
+    "album": "The Blueprint 3",
+    "genre": "Hip Hop",
+    "background": "A love letter to New York City featuring Alicia Keys' soaring chorus, it became Jay-Z's first solo #1 hit on the Hot 100. The song became an unofficial anthem for NYC and is played at virtually every major New York sporting event.",
+    "key": "F#m",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "F#m",
+        "E",
+        "D",
+        "E"
+      ],
+      "chorus": [
+        "F#m",
+        "E",
+        "D",
+        "C#m"
+      ]
+    }
+  },
+  {
+    "title": "God's Plan",
+    "artist": "Drake",
+    "year": 2018,
+    "album": "Scorpion",
+    "genre": "Hip Hop",
+    "background": "Debuted at #1 on the Billboard Hot 100 and stayed there for 11 weeks. Drake donated the entire music video budget to various charities and individuals in Miami, making the video a heartwarming display of generosity.",
+    "key": "Db",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Db",
+        "Ab",
+        "Bbm",
+        "Gb"
+      ]
+    }
+  },
+  {
+    "title": "Alright",
+    "artist": "Kendrick Lamar",
+    "year": 2015,
+    "album": "To Pimp a Butterfly",
+    "genre": "Hip Hop",
+    "background": "Produced by Pharrell Williams and Sounwave, the song's refrain 'We gon' be alright' was adopted as a rallying cry by the Black Lives Matter movement. It became one of the most important protest songs of the 2010s and cemented Lamar's status as a generational voice.",
+    "key": "Fm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Fm",
+        "Eb",
+        "Db",
+        "Eb"
+      ],
+      "chorus": [
+        "Fm",
+        "Eb",
+        "Db",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Ms. Jackson",
+    "artist": "OutKast",
+    "year": 2001,
+    "album": "Stankonia",
+    "genre": "Hip Hop",
+    "background": "Andre 3000's heartfelt apology to the mother of his ex-girlfriend Erykah Badu became OutKast's first and only #1 pop single. Its blend of introspection, humor, and infectious hooks exemplifies OutKast's genre-defying artistry.",
+    "key": "Am",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "G",
+        "F",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "California Love",
+    "artist": "2Pac",
+    "year": 1996,
+    "album": "All Eyez on Me",
+    "genre": "Hip Hop",
+    "background": "Featuring Dr. Dre and Roger Troutman's talk box, this West Coast anthem was released shortly after Tupac's release from prison. It became his biggest hit and an enduring celebration of California culture, released just months before his tragic murder.",
+    "key": "Ab",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Ab",
+        "Db",
+        "Eb",
+        "Ab"
+      ]
+    }
+  },
+  {
+    "title": "In Da Club",
+    "artist": "50 Cent",
+    "year": 2003,
+    "album": "Get Rich or Die Tryin'",
+    "genre": "Hip Hop",
+    "background": "Produced by Dr. Dre and Mike Elizondo, it debuted at #1 and became the most listened-to song on American radio at its peak. The birthday anthem launched 50 Cent into superstardom and remains one of the best-selling rap singles of all time.",
+    "key": "Cm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Cm",
+        "Bb",
+        "Ab",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Sicko Mode",
+    "artist": "Travis Scott",
+    "year": 2018,
+    "album": "Astroworld",
+    "genre": "Hip Hop",
+    "background": "Features a unique multi-part structure with beat switches and a Drake feature that broke with conventional song formats. It reached #1 on the Hot 100 and became a cultural phenomenon, inspiring countless memes and references.",
+    "key": "Dm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Dm",
+        "Bb",
+        "Am",
+        "Dm"
+      ]
+    }
+  },
+  {
+    "title": "Around the World",
+    "artist": "Daft Punk",
+    "year": 1997,
+    "album": "Homework",
+    "genre": "Electronic",
+    "background": "The phrase 'around the world' is repeated exactly 144 times throughout the song, yet its hypnotic groove and funky bassline prevent it from ever feeling monotonous. The Michel Gondry-directed music video became an iconic piece of dance choreography.",
+    "key": "Em",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Em",
+        "D",
+        "Am",
+        "Em"
+      ]
+    }
+  },
+  {
+    "title": "Levels",
+    "artist": "Avicii",
+    "year": 2011,
+    "album": "Single",
+    "genre": "Electronic",
+    "background": "Built around a sample of Etta James' 'Something's Got a Hold on Me,' it helped bring EDM into the mainstream pop consciousness. The track became synonymous with the festival EDM era and remains a tribute to Avicii's genius after his untimely passing.",
+    "key": "Cm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Cm",
+        "Eb",
+        "Bb",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "Wake Me Up",
+    "artist": "Avicii",
+    "year": 2013,
+    "album": "True",
+    "genre": "Electronic",
+    "background": "A groundbreaking blend of folk acoustic guitar and EDM production featuring Aloe Blacc on vocals, it reached #1 in 22 countries. The song proved that electronic music could cross genre boundaries and reach the widest possible audience.",
+    "key": "Bm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Bm",
+        "G",
+        "D",
+        "A"
+      ]
+    }
+  },
+  {
+    "title": "Titanium",
+    "artist": "David Guetta ft. Sia",
+    "year": 2011,
+    "album": "Nothing but the Beat",
+    "genre": "Electronic",
+    "background": "Sia originally recorded the vocals as a demo for another artist, but her performance was so powerful that Guetta kept her version. The empowering anthem became one of the biggest dance-pop hits of the decade.",
+    "key": "Eb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Eb",
+        "Bb",
+        "Cm",
+        "Ab"
+      ]
+    }
+  },
+  {
+    "title": "Lean On",
+    "artist": "Major Lazer & DJ Snake ft. MO",
+    "year": 2015,
+    "album": "Peace Is the Mission",
+    "genre": "Electronic",
+    "background": "Briefly held the record as YouTube's most-streamed song of all time, blending dancehall, EDM, and pop sensibilities. Its infectious melody and minimal production made it a global phenomenon heard in clubs and festivals worldwide.",
+    "key": "Gm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Gm",
+        "Eb",
+        "Bb",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "Don't You Worry Child",
+    "artist": "Swedish House Mafia ft. John Martin",
+    "year": 2012,
+    "album": "Until Now",
+    "genre": "Electronic",
+    "background": "Released as the trio's farewell single before their initial breakup, its emotional lyrics and euphoric drop made it one of EDM's most beloved anthems. It reached #1 in multiple countries and became a defining moment of the EDM era.",
+    "key": "Eb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Eb",
+        "Bb",
+        "Cm",
+        "Ab"
+      ]
+    }
+  },
+  {
+    "title": "Sandstorm",
+    "artist": "Darude",
+    "year": 1999,
+    "album": "Before the Storm",
+    "genre": "Electronic",
+    "background": "The Finnish DJ's breakthrough track became one of the most recognizable electronic songs ever made. It later achieved meme immortality as the go-to answer whenever anyone asks 'What song is this?' on the internet, especially on Twitch.",
+    "key": "Bm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Bm",
+        "A",
+        "G",
+        "F#m"
+      ],
+      "chorus": [
+        "Bm",
+        "A",
+        "G",
+        "A"
+      ]
+    }
+  },
+  {
+    "title": "Blue (Da Ba Dee)",
+    "artist": "Eiffel 65",
+    "year": 1998,
+    "album": "Europop",
+    "genre": "Electronic",
+    "background": "This Italian eurodance hit reached #1 in multiple countries with its catchy synthesizer melody and absurdist lyrics about a blue world. Despite mixed critical reception, it became one of the best-selling singles of the late 1990s.",
+    "key": "Am",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "F",
+        "C",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "La Bamba",
+    "artist": "Ritchie Valens",
+    "year": 1958,
+    "album": "Ritchie Valens",
+    "genre": "Latin Rock",
+    "background": "Adapted from a traditional Mexican folk song, Valens' rock and roll version made it one of the first Spanish-language songs to chart in the US. Tragically, Valens died at just 17 in the same plane crash that killed Buddy Holly and The Big Bopper.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "F",
+        "G",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Bailando",
+    "artist": "Enrique Iglesias",
+    "year": 2014,
+    "album": "Sex and Love",
+    "genre": "Latin Pop",
+    "background": "The biggest Spanish-language hit before Despacito, it accumulated over 3 billion YouTube views and topped charts worldwide. Its infectious blend of flamenco guitar and modern pop production made it a global dance floor staple.",
+    "key": "Am",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "F",
+        "C",
+        "G"
+      ],
+      "chorus": [
+        "Am",
+        "F",
+        "C",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Vivir Mi Vida",
+    "artist": "Marc Anthony",
+    "year": 2013,
+    "album": "3.0",
+    "genre": "Salsa",
+    "background": "Adapted from Khaled's French-Arabic hit 'C'est la vie,' Marc Anthony transformed it into a salsa anthem that won the Latin Grammy for Record of the Year. Its uplifting message of living life to the fullest resonated across Latin America and beyond.",
+    "key": "Am",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "Dm",
+        "G",
+        "C"
+      ],
+      "chorus": [
+        "Am",
+        "Dm",
+        "E",
+        "Am"
+      ]
+    }
+  },
+  {
+    "title": "Livin' La Vida Loca",
+    "artist": "Ricky Martin",
+    "year": 1999,
+    "album": "Ricky Martin",
+    "genre": "Latin Pop",
+    "background": "This explosive hit kicked off the late-1990s Latin pop explosion in the United States, reaching #1 on the Hot 100. Martin's electrifying performance at the 1999 Grammys is credited with opening the door for Latin artists in the American mainstream.",
+    "key": "C#m",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "C#m",
+        "B",
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "title": "Gasolina",
+    "artist": "Daddy Yankee",
+    "year": 2004,
+    "album": "Barrio Fino",
+    "genre": "Reggaeton",
+    "background": "Widely credited with bringing reggaeton to the global mainstream, its pounding dembow beat and infectious energy made it a worldwide club anthem. The song helped establish reggaeton as a dominant force in popular music.",
+    "key": "Gm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Gm",
+        "Eb",
+        "Bb",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "Suavemente",
+    "artist": "Elvis Crespo",
+    "year": 1998,
+    "album": "Suavemente",
+    "genre": "Merengue",
+    "background": "This Grammy-winning merengue classic became one of the genre's biggest crossover hits, reaching audiences far beyond the Latin music market. Its irresistible rhythm and romantic lyrics made it a staple at parties and celebrations worldwide.",
+    "key": "Am",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "G",
+        "F",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Bamboleo",
+    "artist": "Gipsy Kings",
+    "year": 1987,
+    "album": "Gipsy Kings",
+    "genre": "Flamenco Pop",
+    "background": "This flamenco-pop crossover hit sold millions worldwide and introduced the Gipsy Kings' Romani-influenced sound to international audiences. Its infectious guitar rhythms and passionate vocals made it one of the most recognizable world music tracks ever.",
+    "key": "Am",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "G",
+        "F",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Imagine",
+    "artist": "John Lennon",
+    "year": 1971,
+    "album": "Imagine",
+    "genre": "Rock",
+    "background": "Lennon's anthem for peace envisions a world without borders, religion, or possessions. It has been voted the best song of the 20th century by multiple polls and remains one of the most powerful statements of idealism in popular music.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "Cmaj7",
+        "F"
+      ],
+      "chorus": [
+        "Am",
+        "Dm",
+        "F",
+        "G",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Here Comes the Sun",
+    "artist": "The Beatles",
+    "year": 1969,
+    "album": "Abbey Road",
+    "genre": "Rock",
+    "background": "George Harrison wrote this optimistic classic while taking a break in Eric Clapton's garden, escaping the tense business meetings at Apple Corps. Its warmth and gentle melody have made it one of the most streamed Beatles songs in the modern era.",
+    "key": "A",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "A",
+        "D",
+        "E",
+        "A"
+      ],
+      "chorus": [
+        "A",
+        "D",
+        "B7",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Come Together",
+    "artist": "The Beatles",
+    "year": 1969,
+    "album": "Abbey Road",
+    "genre": "Rock",
+    "background": "Originally conceived by John Lennon as a campaign song for Timothy Leary, it evolved into one of Abbey Road's most iconic tracks. Its swampy bass line and surreal lyrics create one of the Beatles' most mysterious and compelling recordings.",
+    "key": "Dm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Dm",
+        "Dm",
+        "A7",
+        "A7"
+      ],
+      "chorus": [
+        "Bm",
+        "G",
+        "A",
+        "Dm"
+      ]
+    }
+  },
+  {
+    "title": "Layla",
+    "artist": "Derek and the Dominos",
+    "year": 1970,
+    "album": "Layla and Other Assorted Love Songs",
+    "genre": "Blues Rock",
+    "background": "Eric Clapton's desperate love song for Pattie Boyd, the wife of his best friend George Harrison, is one of rock's most passionate recordings. The song's famous piano coda, composed by drummer Jim Gordon, provides a bittersweet resolution to Clapton's anguished vocals and searing guitar.",
+    "key": "Dm",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Dm",
+        "Bb",
+        "C",
+        "Dm"
+      ]
+    }
+  },
+  {
+    "title": "Tiny Dancer",
+    "artist": "Elton John",
+    "year": 1971,
+    "album": "Madman Across the Water",
+    "genre": "Pop Rock",
+    "background": "Written by Elton John and Bernie Taupin as a love letter to the early 1970s Los Angeles scene, it gained iconic status after its memorable singalong scene in the 2000 film Almost Famous. The song is a tribute to Taupin's then-girlfriend Maxine Feibelman.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "F",
+        "C",
+        "F"
+      ],
+      "chorus": [
+        "Ab",
+        "Bb",
+        "Gm",
+        "Cm"
+      ]
+    }
+  },
+  {
+    "title": "Rocket Man",
+    "artist": "Elton John",
+    "year": 1972,
+    "album": "Honky Chateau",
+    "genre": "Pop Rock",
+    "background": "Inspired by a Ray Bradbury short story called 'The Rocket Man,' Bernie Taupin's lyrics explore the loneliness of an astronaut who misses his family on Earth. The song became one of Elton John's signature tracks and inspired the title of his 2019 biopic.",
+    "key": "Eb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Eb",
+        "Bb/D",
+        "Cm",
+        "Cm/Bb"
+      ],
+      "chorus": [
+        "Ab",
+        "Bb",
+        "Eb",
+        "Cm"
+      ]
+    }
+  },
+  {
+    "title": "Space Oddity",
+    "artist": "David Bowie",
+    "year": 1969,
+    "album": "David Bowie (Space Oddity)",
+    "genre": "Art Rock",
+    "background": "Released to coincide with the Apollo 11 moon landing, the song introduced the character of Major Tom, a fictional astronaut who drifts into space. The BBC used it in their moon landing coverage, launching Bowie's career with one of rock's most cinematic narratives.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "Em",
+        "C",
+        "Em",
+        "Am",
+        "D"
+      ],
+      "chorus": [
+        "C",
+        "F",
+        "Fm",
+        "C",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "Heroes",
+    "artist": "David Bowie",
+    "year": 1977,
+    "album": "Heroes",
+    "genre": "Art Rock",
+    "background": "Recorded in Berlin near the Wall, inspired by the sight of Bowie's producer Tony Visconti kissing his girlfriend by the barrier. The song became an anthem of hope and defiance, and was performed by Bowie at a concert near the Berlin Wall in 1987, moving East Berliners to tears.",
+    "key": "D",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "D",
+        "G",
+        "D",
+        "G"
+      ],
+      "chorus": [
+        "C",
+        "D",
+        "Am",
+        "Em"
+      ]
+    }
+  },
+  {
+    "title": "Dancing Queen",
+    "artist": "ABBA",
+    "year": 1976,
+    "album": "Arrival",
+    "genre": "Pop",
+    "background": "ABBA's only US #1 single was performed the night before the wedding of Swedish King Carl XVI Gustaf and Queen Silvia. Its euphoric melody and disco-tinged production have made it one of the most universally beloved pop songs of all time.",
+    "key": "A",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "A",
+        "D/A",
+        "A",
+        "D/A"
+      ],
+      "chorus": [
+        "D",
+        "B/D#",
+        "A/E",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "House of the Rising Sun",
+    "artist": "The Animals",
+    "year": 1964,
+    "album": "The Animals",
+    "genre": "Folk Rock",
+    "background": "A traditional American folk song of uncertain origin, The Animals' electrified arrangement with Alan Price's organ made it the first folk-rock song to reach #1. Recorded in a single take, it revolutionized what could be done with a folk song in a rock context.",
+    "key": "Am",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "C",
+        "D",
+        "F",
+        "Am",
+        "C",
+        "E",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "American Pie",
+    "artist": "Don McLean",
+    "year": 1971,
+    "album": "American Pie",
+    "genre": "folk rock",
+    "background": "An 8-minute epic chronicling the history of rock and roll, centered on 'the day the music died' — the 1959 plane crash that killed Buddy Holly, Ritchie Valens, and The Big Bopper. One of the longest singles ever to reach #1, it became a cultural touchstone and one of the most debated songs in pop music history.",
+    "key": "G",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "G",
+        "C",
+        "G",
+        "D"
+      ],
+      "chorus": [
+        "G",
+        "C",
+        "G",
+        "D",
+        "Em",
+        "Am",
+        "C",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "Piano Man",
+    "artist": "Billy Joel",
+    "year": 1973,
+    "album": "Piano Man",
+    "genre": "soft rock",
+    "background": "Billy Joel's signature song, semi-autobiographical in nature, about the colorful characters he observed while playing piano at a Los Angeles bar called The Executive Room. The harmonica intro and waltz-time feel made it an instant sing-along classic, and it remains one of the most requested bar songs of all time.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "G/B",
+        "F/A",
+        "C/G"
+      ],
+      "chorus": [
+        "Am",
+        "D7",
+        "G",
+        "F",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Africa",
+    "artist": "Toto",
+    "year": 1982,
+    "album": "Toto IV",
+    "genre": "pop rock",
+    "background": "A #1 hit written by keyboardist David Paich about a man's longing for Africa, inspired by images he saw on television. The song experienced a massive viral renaissance in 2018, becoming a beloved internet meme and introducing Toto to an entirely new generation of fans.",
+    "key": "F#",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "F#m",
+        "D",
+        "A",
+        "E"
+      ],
+      "chorus": [
+        "F#m",
+        "D",
+        "A",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Take On Me",
+    "artist": "a-ha",
+    "year": 1985,
+    "album": "Hunting High and Low",
+    "genre": "synth-pop",
+    "background": "A Norwegian synth-pop classic featuring one of the most iconic music videos ever made, blending pencil-sketch animation with live action using rotoscoping. The video won six MTV Video Music Awards, and the song's soaring synth riff and vocal range became defining sounds of the 1980s.",
+    "key": "A",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "A",
+        "E",
+        "F#m",
+        "D"
+      ],
+      "chorus": [
+        "A",
+        "E",
+        "F#m",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "Sweet Home Alabama",
+    "artist": "Lynyrd Skynyrd",
+    "year": 1974,
+    "album": "Second Helping",
+    "genre": "southern rock",
+    "background": "Written as a direct response to Neil Young's critical songs 'Southern Man' and 'Alabama,' this track became the definitive Southern rock anthem. Despite the perceived feud, Ronnie Van Zant and Neil Young were mutual fans, and Van Zant was even buried wearing a Neil Young t-shirt.",
+    "key": "D",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "D",
+        "C",
+        "G"
+      ],
+      "chorus": [
+        "D",
+        "C",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Eye of the Tiger",
+    "artist": "Survivor",
+    "year": 1982,
+    "album": "Eye of the Tiger",
+    "genre": "hard rock",
+    "background": "Written at Sylvester Stallone's personal request for the Rocky III training montage after Queen declined to license 'Another One Bites the Dust.' The song spent six weeks at #1 and became the ultimate workout and motivational anthem, forever linked to the Rocky franchise.",
+    "key": "C",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Cm",
+        "Bb",
+        "Ab",
+        "Bb"
+      ],
+      "chorus": [
+        "Cm",
+        "Ab",
+        "Bb",
+        "Cm"
+      ]
+    }
+  },
+  {
+    "title": "We Will Rock You",
+    "artist": "Queen",
+    "year": 1977,
+    "album": "News of the World",
+    "genre": "arena rock",
+    "background": "Brian May wrote the song envisioning audiences participating, and its stomp-stomp-clap pattern became the most universally recognized audience participation rhythm in rock history. Deliberately stripped of instruments for most of its runtime, it was designed to blur the line between performer and crowd.",
+    "key": "A",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "chorus": [
+        "A",
+        "D",
+        "A",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "We Are the Champions",
+    "artist": "Queen",
+    "year": 1977,
+    "album": "News of the World",
+    "genre": "arena rock",
+    "background": "Freddie Mercury wrote the ultimate victory anthem, and it has been played at virtually every major sports championship celebration since its release. Often paired with 'We Will Rock You' as a double A-side, the song's dramatic arc from melancholy verse to triumphant chorus is perfectly crafted for communal singing.",
+    "key": "C",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Cm",
+        "Bb",
+        "Ab",
+        "G"
+      ],
+      "chorus": [
+        "Ab",
+        "Bb",
+        "Cm",
+        "Ab",
+        "Eb"
+      ]
+    }
+  },
+  {
+    "title": "Another One Bites the Dust",
+    "artist": "Queen",
+    "year": 1980,
+    "album": "The Game",
+    "genre": "funk rock",
+    "background": "Queen's best-selling single worldwide, driven by John Deacon's iconic bass riff inspired by Chic's 'Good Times.' Michael Jackson personally convinced the band to release it as a single, recognizing its crossover potential — it went on to top both the pop and R&B charts.",
+    "key": "E",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Em",
+        "Am",
+        "B",
+        "Em"
+      ],
+      "chorus": [
+        "C",
+        "G",
+        "Am",
+        "B",
+        "Em"
+      ]
+    }
+  },
+  {
+    "title": "Under Pressure",
+    "artist": "Queen & David Bowie",
+    "year": 1981,
+    "album": "Hot Space",
+    "genre": "art rock",
+    "background": "Born from an impromptu jam session when Bowie visited Queen's studio in Montreux, Switzerland, the song features one of the most recognizable bass riffs in rock history. Its bassline was later controversially sampled by Vanilla Ice for 'Ice Ice Baby,' leading to a famous legal dispute.",
+    "key": "D",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "D",
+        "A",
+        "G",
+        "A"
+      ],
+      "chorus": [
+        "D",
+        "G",
+        "A",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "I Want to Hold Your Hand",
+    "artist": "The Beatles",
+    "year": 1963,
+    "album": "Meet the Beatles!",
+    "genre": "pop rock",
+    "background": "The song that launched Beatlemania in America, becoming The Beatles' first US #1 hit and selling 12 million copies worldwide. Written by Lennon and McCartney face-to-face on a piano, it was deliberately crafted to break the American market after their earlier singles failed to chart there.",
+    "key": "G",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "G",
+        "D",
+        "Em",
+        "Bm"
+      ],
+      "chorus": [
+        "C",
+        "D",
+        "G",
+        "Em"
+      ]
+    }
+  },
+  {
+    "title": "Zombie",
+    "artist": "The Cranberries",
+    "year": 1994,
+    "album": "No Need to Argue",
+    "genre": "alternative rock",
+    "background": "A protest song written by Dolores O'Riordan in response to the 1993 IRA bombing in Warrington, England, which killed two children. O'Riordan's powerful, aggressive vocal delivery and the distorted guitars marked a dramatic departure from the band's dreamy debut, and the song became their biggest worldwide hit.",
+    "key": "E",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Em",
+        "C",
+        "G",
+        "D"
+      ],
+      "chorus": [
+        "Em",
+        "C",
+        "G",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "Closer",
+    "artist": "The Chainsmokers",
+    "year": 2016,
+    "album": "Collage",
+    "genre": "electropop",
+    "background": "Featuring Halsey, this song spent 12 consecutive weeks at #1 on the Billboard Hot 100 and defined the mid-2010s indie-EDM pop crossover sound. Its nostalgic lyrics about reconnecting with an ex resonated with millennials, and the stripped-back production proved that less could be more in electronic pop.",
+    "key": "Bb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Bb",
+        "Dm",
+        "F",
+        "C"
+      ],
+      "chorus": [
+        "Bb",
+        "Dm",
+        "F",
+        "C"
+      ]
+    }
+  },
+  {
+    "title": "Sunflower",
+    "artist": "Post Malone & Swae Lee",
+    "year": 2018,
+    "album": "Spider-Man: Into the Spider-Verse Soundtrack",
+    "genre": "pop rap",
+    "background": "Created for the animated film Spider-Man: Into the Spider-Verse, this became Post Malone's longest-charting hit, spending 33 weeks in the top ten. The breezy, genre-blending track perfectly captured the film's youthful energy and became one of the best-selling singles of all time.",
+    "key": "D",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "D",
+        "Em",
+        "Bm",
+        "A"
+      ],
+      "chorus": [
+        "D",
+        "Em",
+        "Bm",
+        "A"
+      ]
+    }
+  },
+  {
+    "title": "Watermelon Sugar",
+    "artist": "Harry Styles",
+    "year": 2019,
+    "album": "Fine Line",
+    "genre": "pop rock",
+    "background": "A breezy summer anthem with deliberately ambiguous lyrics that Styles has playfully refused to fully explain, winning the Grammy for Best Pop Solo Performance. The song's retro funk-pop production and carefree feel made it one of the defining tracks of 2020's summer.",
+    "key": "D",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Dm",
+        "Am",
+        "C",
+        "G"
+      ],
+      "chorus": [
+        "Dm",
+        "Am",
+        "C",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "As It Was",
+    "artist": "Harry Styles",
+    "year": 2022,
+    "album": "Harry's House",
+    "genre": "synth-pop",
+    "background": "Spent 15 weeks at #1 on the Billboard Global 200, making it one of the biggest global hits of 2022. The song explores the tension between fame and personal relationships, with its propulsive synth-pop production belying the melancholy of wanting to return to simpler times.",
+    "key": "F#",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "F#m",
+        "C#m",
+        "E",
+        "B"
+      ],
+      "chorus": [
+        "F#m",
+        "C#m",
+        "E",
+        "B"
+      ]
+    }
+  },
+  {
+    "title": "Anti-Hero",
+    "artist": "Taylor Swift",
+    "year": 2022,
+    "album": "Midnights",
+    "genre": "synth-pop",
+    "background": "The lead single from Midnights debuted at #1, with Taylor Swift describing it as a deeply personal song about her insecurities and self-loathing. The lyric 'It's me, hi, I'm the problem, it's me' became an instant cultural catchphrase, resonating with millions who related to its theme of being your own worst enemy.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "G",
+        "Am",
+        "F"
+      ],
+      "chorus": [
+        "C",
+        "G",
+        "Am",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "Easy on Me",
+    "artist": "Adele",
+    "year": 2021,
+    "album": "30",
+    "genre": "pop ballad",
+    "background": "The lead single from 30 broke Spotify's record for the most streams in a single day upon release. Written about her divorce from Simon Konecki, the song is a plea for understanding, with Adele's powerhouse vocals over sparse piano creating one of her most emotionally raw performances.",
+    "key": "F",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "F",
+        "Am",
+        "Dm",
+        "Bb"
+      ],
+      "chorus": [
+        "F",
+        "C",
+        "Dm",
+        "Bb"
+      ]
+    }
+  },
+  {
+    "title": "good 4 u",
+    "artist": "Olivia Rodrigo",
+    "year": 2021,
+    "album": "SOUR",
+    "genre": "pop punk",
+    "background": "A pop-punk breakout from Rodrigo's debut album SOUR that debuted at #1 on the Hot 100. The song drew immediate comparisons to Paramore's 'Misery Business,' ultimately leading to Hayley Williams and Josh Farro receiving retroactive songwriting credits.",
+    "key": "A",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "F",
+        "C",
+        "G"
+      ],
+      "chorus": [
+        "Am",
+        "F",
+        "C",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Peaches",
+    "artist": "Justin Bieber",
+    "year": 2021,
+    "album": "Justice",
+    "genre": "R&B pop",
+    "background": "Featuring Daniel Caesar and Giveon, this laid-back R&B track debuted at #1 on the Billboard Hot 100. The song's smooth, sun-soaked production and effortless vocal chemistry between the three artists made it one of the defining feel-good hits of 2021.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "G/B",
+        "Am",
+        "F"
+      ],
+      "chorus": [
+        "C",
+        "G",
+        "Am",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "Montero (Call Me By Your Name)",
+    "artist": "Lil Nas X",
+    "year": 2021,
+    "album": "Montero",
+    "genre": "pop rap",
+    "background": "Debuted at #1 amid massive controversy over its music video depicting Lil Nas X sliding down a pole to hell. Built on a flamenco guitar loop with Latin pop and trap influences, the song was a bold statement of self-expression and identity that dominated cultural conversation.",
+    "key": "B",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Bm",
+        "G",
+        "D",
+        "A"
+      ],
+      "chorus": [
+        "Bm",
+        "G",
+        "D",
+        "A"
+      ]
+    }
+  },
+  {
+    "title": "Dance Monkey",
+    "artist": "Tones and I",
+    "year": 2019,
+    "album": "The Kids Are Coming",
+    "genre": "electropop",
+    "background": "Australian busker Tones and I broke records in over 30 countries with this track, which became the most Shazamed song of all time at the time of its release. Written about the pressure of performing for demanding audiences, its quirky vocal delivery and infectious beat made it inescapable worldwide.",
+    "key": "F#",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "F#m",
+        "D",
+        "E",
+        "C#"
+      ],
+      "chorus": [
+        "F#m",
+        "D",
+        "E",
+        "C#"
+      ]
+    }
+  },
+  {
+    "title": "Señorita",
+    "artist": "Shawn Mendes & Camila Cabello",
+    "year": 2019,
+    "album": "Shawn Mendes (Deluxe) / Romance",
+    "genre": "Latin pop",
+    "background": "A sultry Latin-pop duet that fueled intense dating rumors between Mendes and Cabello, which turned out to be true. The song became the biggest duet of the summer, reaching #1 on the Hot 100 with its seductive rhythm and undeniable vocal chemistry.",
+    "key": "A",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "Cmaj7",
+        "Fmaj7",
+        "Em7"
+      ],
+      "chorus": [
+        "Am",
+        "Cmaj7",
+        "Fmaj7",
+        "Em7"
+      ]
+    }
+  },
+  {
+    "title": "Havana",
+    "artist": "Camila Cabello",
+    "year": 2017,
+    "album": "Camila",
+    "genre": "Latin pop",
+    "background": "Camila Cabello's first solo #1 hit after leaving Fifth Harmony, inspired by her Cuban heritage and featuring Young Thug. The song's Afro-Cuban rhythm and infectious hook helped launch the late-2010s Latin pop wave in mainstream American music.",
+    "key": "G",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Gm",
+        "Eb",
+        "D7",
+        "Gm"
+      ],
+      "chorus": [
+        "Gm",
+        "Eb",
+        "D",
+        "Gm"
+      ]
+    }
+  },
+  {
+    "title": "Perfect",
+    "artist": "Ed Sheeran",
+    "year": 2017,
+    "album": "÷ (Divide)",
+    "genre": "pop ballad",
+    "background": "Written for his now-wife Cherry Seaborn, this waltz-time ballad became one of the most popular wedding songs of the decade. A duet version with Beyoncé reached #1 on the Hot 100, cementing Sheeran's status as a master of romantic songwriting.",
+    "key": "G",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "G",
+        "Em",
+        "C",
+        "D"
+      ],
+      "chorus": [
+        "Em",
+        "C",
+        "G",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "Photograph",
+    "artist": "Ed Sheeran",
+    "year": 2014,
+    "album": "× (Multiply)",
+    "genre": "pop",
+    "background": "A sentimental ballad about the pain of long-distance love, accompanied by a music video featuring Sheeran's real childhood home movies and photographs. The song's gentle acoustic arrangement and emotional lyrics made it a fan favorite and a staple of his live performances.",
+    "key": "E",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "E",
+        "C#m",
+        "B",
+        "A"
+      ],
+      "chorus": [
+        "E",
+        "C#m",
+        "B",
+        "A"
+      ]
+    }
+  },
+  {
+    "title": "Radioactive",
+    "artist": "Imagine Dragons",
+    "year": 2012,
+    "album": "Night Visions",
+    "genre": "alternative rock",
+    "background": "Spent a record-breaking 87 weeks on the Billboard Hot 100, helping define the stadium-rock-meets-EDM sound that dominated the early 2010s. Its thunderous drums and apocalyptic lyrics made it a sync licensing powerhouse, appearing in countless trailers, video games, and TV shows.",
+    "key": "B",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Bm",
+        "D",
+        "A",
+        "E"
+      ],
+      "chorus": [
+        "Bm",
+        "D",
+        "A",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Believer",
+    "artist": "Imagine Dragons",
+    "year": 2017,
+    "album": "Evolve",
+    "genre": "alternative rock",
+    "background": "An empowerment anthem about transforming pain into creative fuel, inspired by frontman Dan Reynolds' battles with ankylosing spondylitis. The song became a massive sync licensing hit, used in everything from sports broadcasts to Nintendo Switch commercials.",
+    "key": "A",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "F",
+        "E",
+        "Am"
+      ],
+      "chorus": [
+        "Am",
+        "Am",
+        "F",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Stitches",
+    "artist": "Shawn Mendes",
+    "year": 2015,
+    "album": "Handwritten",
+    "genre": "pop",
+    "background": "The breakout single that transformed Vine star Shawn Mendes into a global pop sensation at just 16 years old. Its driving guitar riff and heartbreak lyrics reached the top 5 in multiple countries, proving that Mendes had staying power beyond social media.",
+    "key": "B",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Bm",
+        "G",
+        "D",
+        "A"
+      ],
+      "chorus": [
+        "Bm",
+        "G",
+        "D",
+        "A"
+      ]
+    }
+  },
+  {
+    "title": "Sorry",
+    "artist": "Justin Bieber",
+    "year": 2015,
+    "album": "Purpose",
+    "genre": "tropical house",
+    "background": "A tropical house-influenced comeback single from the Purpose album that marked Bieber's artistic reinvention, spending three weeks at #1. Produced by Skrillex and Blood, the dancehall-tinged track helped launch the tropical house trend in mainstream pop music.",
+    "key": "E",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Em",
+        "C",
+        "G",
+        "D"
+      ],
+      "chorus": [
+        "Em",
+        "C",
+        "G",
+        "D"
+      ]
+    }
+  },
+  {
+    "title": "Supermassive Black Hole",
+    "artist": "Muse",
+    "year": 2006,
+    "album": "Black Holes and Revelations",
+    "genre": "alternative rock",
+    "background": "A funk-rock departure from Muse's progressive rock roots that gained massive pop culture exposure through its use in the baseball scene in the Twilight film. The song's groovy bassline and falsetto vocals showed the band's willingness to experiment beyond their established sound.",
+    "key": "A",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "E",
+        "Am",
+        "E"
+      ],
+      "chorus": [
+        "Dm",
+        "Am",
+        "E",
+        "Am"
+      ]
+    }
+  },
+  {
+    "title": "No Scrubs",
+    "artist": "TLC",
+    "year": 1999,
+    "album": "FanMail",
+    "genre": "R&B",
+    "background": "A feminist anthem that defined the term 'scrub' in popular culture — a man who thinks he's fly but has nothing going for him. From the diamond-certified FanMail album, it reached #1 and became one of the most iconic girl group songs of the 1990s.",
+    "key": "C",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Cm",
+        "Ab",
+        "Bb",
+        "Cm"
+      ],
+      "chorus": [
+        "Cm",
+        "Ab",
+        "Bb",
+        "Cm"
+      ]
+    }
+  },
+  {
+    "title": "Sexual Healing",
+    "artist": "Marvin Gaye",
+    "year": 1982,
+    "album": "Midnight Love",
+    "genre": "R&B",
+    "background": "A comeback hit recorded after Gaye's self-imposed exile in Belgium, featuring a drum machine-driven sound that was revolutionary for its time. Tragically, it was his last major hit before his father shot and killed him in 1984, and it won two Grammy Awards.",
+    "key": "Eb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Eb",
+        "Cm7",
+        "Ab",
+        "Bb"
+      ],
+      "chorus": [
+        "Eb",
+        "Cm7",
+        "Ab",
+        "Bb"
+      ]
+    }
+  },
+  {
+    "title": "Kiss",
+    "artist": "Prince",
+    "year": 1986,
+    "album": "Parade",
+    "genre": "funk",
+    "background": "A minimalist funk masterpiece stripped down to little more than guitar, drums, and Prince's iconic falsetto, reaching #1 on the Billboard Hot 100. Originally given to the band Mazarati, Prince took it back after hearing their demo, recognizing its hit potential.",
+    "key": "A",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "A",
+        "A",
+        "E",
+        "D"
+      ],
+      "chorus": [
+        "A",
+        "A",
+        "D",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Signed Sealed Delivered",
+    "artist": "Stevie Wonder",
+    "year": 1970,
+    "album": "Signed, Sealed & Delivered",
+    "genre": "soul",
+    "background": "The first single that Stevie Wonder produced himself, marking a pivotal step toward the creative independence that would define his legendary 1970s run. A jubilant Motown classic, its irresistible groove and call-and-response structure made it an enduring favorite at celebrations worldwide.",
+    "key": "F",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "F",
+        "Bb",
+        "C",
+        "F"
+      ],
+      "chorus": [
+        "F",
+        "Bb",
+        "C",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "Ordinary People",
+    "artist": "John Legend",
+    "year": 2004,
+    "album": "Get Lifted",
+    "genre": "neo-soul",
+    "background": "A standout track from John Legend's debut album Get Lifted, co-written with will.i.am of the Black Eyed Peas, showcasing Legend's elegant piano ballad style. The song's honest portrayal of relationship struggles — acknowledging that love takes work — earned him mainstream recognition and a Grammy nomination.",
+    "key": "Eb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Eb",
+        "Cm",
+        "Ab",
+        "Bb"
+      ],
+      "chorus": [
+        "Eb",
+        "Cm",
+        "Ab",
+        "Bb"
+      ]
+    }
+  },
+  {
+    "title": "I Walk the Line",
+    "artist": "Johnny Cash",
+    "year": 1956,
+    "album": "Johnny Cash with His Hot and Blue Guitar",
+    "genre": "country",
+    "background": "Johnny Cash's first #1 hit, written as a pledge of devotion and faithfulness to his first wife Vivian Liberto while he was touring. The song's distinctive boom-chicka-boom rhythm and Cash's deep baritone, along with its unusual key changes between verses, made it a country music landmark.",
+    "key": "A",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "A",
+        "D",
+        "A",
+        "E"
+      ],
+      "chorus": [
+        "A",
+        "D",
+        "A",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "The Gambler",
+    "artist": "Kenny Rogers",
+    "year": 1978,
+    "album": "The Gambler",
+    "genre": "country",
+    "background": "A country storytelling classic written by Don Schlitz about a chance encounter with a wise gambler on a train, whose poker metaphors double as life advice. The song's success inspired a series of five TV movies starring Rogers, and 'know when to fold 'em' entered the American lexicon.",
+    "key": "E",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "E",
+        "A",
+        "E",
+        "B"
+      ],
+      "chorus": [
+        "E",
+        "A",
+        "E",
+        "B"
+      ]
+    }
+  },
+  {
+    "title": "Friends in Low Places",
+    "artist": "Garth Brooks",
+    "year": 1990,
+    "album": "No Fences",
+    "genre": "country",
+    "background": "The ultimate country sing-along anthem about crashing a black-tie affair in boots, written by Dewayne Blackwell and Earl Bud Lee. The song became Garth Brooks' signature crowd-participation moment at concerts, where audiences famously sing the unreleased third verse.",
+    "key": "A",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "A",
+        "Bm",
+        "D",
+        "E"
+      ],
+      "chorus": [
+        "A",
+        "Bm",
+        "D",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Dust in the Wind",
+    "artist": "Kansas",
+    "year": 1977,
+    "album": "Point of Know Return",
+    "genre": "folk rock",
+    "background": "A delicate finger-picked acoustic ballad about human mortality and the transience of life, an unexpected hit for the otherwise progressive rock band. Guitarist Kerry Livgren wrote it as a simple finger-picking exercise, and his wife encouraged him to develop it into a full song that became their most enduring work.",
+    "key": "C",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "C",
+        "Cmaj7",
+        "Cadd9",
+        "C"
+      ],
+      "chorus": [
+        "Am",
+        "Asus2",
+        "Am",
+        "G/B"
+      ]
+    }
+  },
+  {
+    "title": "Night and Day",
+    "artist": "Cole Porter",
+    "year": 1932,
+    "album": "Gay Divorce (musical)",
+    "genre": "jazz standard",
+    "background": "Cole Porter's most famous composition, written for the musical Gay Divorce and first performed by Fred Astaire. The song has been covered by virtually every major jazz and pop vocalist from Frank Sinatra to Ella Fitzgerald, and its sophisticated harmonic structure made it a cornerstone of the Great American Songbook.",
+    "key": "Eb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Ebmaj7",
+        "Cm7",
+        "Abmaj7"
+      ],
+      "chorus": [
+        "Fm7",
+        "Bb7",
+        "Ebmaj7"
+      ]
+    }
+  },
+  {
+    "title": "Clarity",
+    "artist": "Zedd",
+    "year": 2012,
+    "album": "Clarity",
+    "genre": "electro house",
+    "background": "Won the Grammy for Best Dance Recording, featuring British singer Foxes whose soaring vocals elevated it from club track to EDM-pop crossover classic. The song proved that electronic dance music could carry genuine emotional weight, helping to legitimize EDM in the mainstream pop landscape.",
+    "key": "Db",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Db",
+        "Ab",
+        "Bbm",
+        "Gb"
+      ],
+      "chorus": [
+        "Db",
+        "Ab",
+        "Bbm",
+        "Gb"
+      ]
+    }
+  },
+  {
+    "title": "Macarena",
+    "artist": "Los del Rio",
+    "year": 1996,
+    "album": "A mí me gusta",
+    "genre": "Latin pop",
+    "background": "Originally released in 1993 as a rumba, the 1996 Bayside Boys remix transformed it into a global phenomenon with an accompanying dance that swept the world. It spent a record 14 weeks at #1 on the Billboard Hot 100 and became one of the most iconic one-hit wonder dance crazes in music history.",
+    "key": "Bb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Bb",
+        "Bb",
+        "F",
+        "F"
+      ],
+      "chorus": [
+        "Bb",
+        "Bb",
+        "F",
+        "F"
+      ]
+    }
+  },
+  {
+    "title": "Scarborough Fair",
+    "artist": "Simon & Garfunkel",
+    "year": 1966,
+    "album": "Parsley, Sage, Rosemary and Thyme",
+    "genre": "folk",
+    "background": "An arrangement of a traditional English ballad dating back centuries, set against an original countermelody called 'Canticle' with anti-Vietnam War lyrics. The juxtaposition of the ancient love song with modern protest poetry created a hauntingly beautiful commentary on innocence lost to war.",
+    "key": "A",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "G",
+        "Am",
+        "C"
+      ],
+      "chorus": [
+        "Am",
+        "G",
+        "Am"
+      ]
+    }
+  },
+  {
+    "title": "No Diggity",
+    "artist": "Blackstreet",
+    "year": 1996,
+    "album": "Another Level",
+    "genre": "R&B",
+    "background": "A #1 hit featuring Dr. Dre and Queen Pen that became the definitive R&B jam of the mid-1990s. Its irresistible groove, built on a sample of Bill Withers' 'Grandma's Hands,' won the Grammy for Best R&B Performance by a Duo or Group.",
+    "key": "A",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "G",
+        "F",
+        "E"
+      ],
+      "chorus": [
+        "Am",
+        "G",
+        "F",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Killing Me Softly with His Song",
+    "artist": "Fugees",
+    "year": 1996,
+    "album": "The Score",
+    "genre": "hip hop soul",
+    "background": "Lauryn Hill's breathtaking cover far surpassed Roberta Flack's 1973 original in cultural impact, winning the Grammy for Best R&B Performance. The Fugees' stripped-back hip-hop arrangement let Hill's voice take center stage, and it became one of the most celebrated covers in music history.",
+    "key": "E",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Em",
+        "Am",
+        "D",
+        "G"
+      ],
+      "chorus": [
+        "Em",
+        "Am",
+        "D",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Basket Case",
+    "artist": "Green Day",
+    "year": 1994,
+    "album": "Dookie",
+    "genre": "pop punk",
+    "background": "Billie Joe Armstrong's anxious anthem about panic attacks and the fear of going crazy helped define the 90s pop-punk movement. From the diamond-selling album Dookie, its rapid-fire lyrics and driving power chords made it a punk rock singalong staple and brought Green Day to mainstream success.",
+    "key": "Eb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Eb",
+        "Bb",
+        "Cm",
+        "G",
+        "Ab",
+        "Eb",
+        "Bb",
+        "Bb"
+      ],
+      "chorus": [
+        "Eb",
+        "Bb",
+        "Cm",
+        "G"
+      ]
+    }
+  },
+  {
+    "title": "Everything I Wanted",
+    "artist": "Billie Eilish",
+    "year": 2019,
+    "album": "Everything I Wanted (single)",
+    "genre": "electropop",
+    "background": "A deeply personal song about Billie Eilish's relationship with her brother and producer Finneas, inspired by a dream about her own death. It won the Grammy for Record of the Year, and its minimalist, whisper-soft production became a signature of Eilish's boundary-pushing approach to pop.",
+    "key": "Eb",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "Eb",
+        "Cm",
+        "Ab",
+        "Bb"
+      ],
+      "chorus": [
+        "Eb",
+        "Cm",
+        "Ab",
+        "Bb"
+      ]
+    }
+  },
+  {
+    "title": "Bohemian Like You",
+    "artist": "The Dandy Warhols",
+    "year": 2000,
+    "album": "Thirteen Tales from Urban Bohemia",
+    "genre": "indie rock",
+    "background": "An indie rock anthem that initially flopped but found massive success after being featured in a Vodafone commercial across Europe. Its carefree, slacker-rock attitude and jangly guitar riff perfectly captured the bohemian spirit of early 2000s alternative culture.",
+    "key": "A",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "A",
+        "D",
+        "A",
+        "E"
+      ],
+      "chorus": [
+        "A",
+        "D",
+        "A",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Bitter Sweet Symphony",
+    "artist": "The Verve",
+    "year": 1997,
+    "album": "Urban Hymns",
+    "genre": "alternative rock",
+    "background": "Built on an orchestral sample from a Rolling Stones cover, the song's rights dispute cost The Verve all their royalties, with Mick Jagger and Keith Richards receiving full songwriting credit. In 2019, the Stones finally returned the rights to Richard Ashcroft, ending one of rock's most infamous legal battles.",
+    "key": "E",
+    "mode": "major",
+    "sections": {
+      "verse": [
+        "E",
+        "Bm",
+        "D",
+        "A"
+      ],
+      "chorus": [
+        "E",
+        "Bm",
+        "D",
+        "A"
+      ]
+    }
+  },
+  {
+    "title": "Crazy",
+    "artist": "Gnarls Barkley",
+    "year": 2006,
+    "album": "St. Elsewhere",
+    "genre": "Soul",
+    "background": "The first song to reach #1 in the UK based on downloads alone. Cee Lo Green and Danger Mouse created a genre-defying hit that topped charts in 20+ countries.",
+    "key": "A",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Am",
+        "C",
+        "F",
+        "E"
+      ],
+      "chorus": [
+        "Am",
+        "C",
+        "F",
+        "E"
+      ]
+    }
+  },
+  {
+    "title": "Take Me to Church",
+    "artist": "Hozier",
+    "year": 2013,
+    "album": "Hozier",
+    "genre": "Indie Rock",
+    "background": "Irish singer Hozier's debut single became a global hit, reaching #2 on the Hot 100. Its themes of sexuality and organized religion sparked cultural conversation.",
+    "key": "E",
+    "mode": "minor",
+    "sections": {
+      "verse": [
+        "Em",
+        "Am",
+        "Em",
+        "Am"
+      ],
+      "chorus": [
+        "C",
+        "G",
+        "Em",
+        "D"
+      ]
+    }
+  }
+]
