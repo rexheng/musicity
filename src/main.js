@@ -242,7 +242,15 @@ async function init() {
     music.decay();
     growth.updateNight();
 
-    if (cascade.update()) world.flush();
+    const cascadeActive = cascade.update();
+    if (cascadeActive) {
+      world.flush();
+    } else if (world.hasPending) {
+      // Cascades idle — bake blocks into face-culled chunk geometry
+      world.bake();
+    }
+    // Rebuild dirty chunks (throttled — max 2 per frame)
+    world.rebuildChunks();
 
     snow.update(dt);
     fireworks.update(dt);

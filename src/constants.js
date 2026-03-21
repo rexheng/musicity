@@ -17,7 +17,7 @@ export const BLOCKS = {
   cobblestone: { color: 0x757575 },
 };
 
-export const MAX_INST = 20000;
+export const MAX_INST = 5000; // staging only — baked blocks go to chunk geometry
 export const WORLD_R = 28;
 export const FLAT_R = 14;
 export const TOTAL_SLOTS = 25;

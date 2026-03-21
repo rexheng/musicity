@@ -1,10 +1,25 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js';
-import { BLOCKS, MAX_INST, _m4, _c3 } from './constants.js';
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js";
+import { BLOCKS, MAX_INST, _m4, _c3 } from "./constants.js";
+import { ChunkManager, BAKEABLE } from "./chunk-manager.js";
 
+// ═══════════════════════════════════════════════════════════════
+// TWO-PHASE VOXEL RENDERER
+//
+// Phase 1 (cascade): blocks appear via InstancedMesh (animated)
+// Phase 2 (baked):   blocks move to face-culled chunk geometry
+//
+// InstancedMesh is a temporary staging area. After cascades idle,
+// blocks are baked into chunks and instances freed.
+// ═══════════════════════════════════════════════════════════════
 export class VoxelWorld {
   constructor(scene) {
     this.scene = scene;
     this.types = {};
+    this.dirty = new Set();
+    this.pending = [];
+    this.bakeReady = false;
+    this.chunkManager = new ChunkManager(scene);
+
     const geo = new THREE.BoxGeometry(1, 1, 1);
     for (const [name, props] of Object.entries(BLOCKS)) {
       const mat = new THREE.MeshStandardMaterial({
@@ -24,7 +39,6 @@ export class VoxelWorld {
       scene.add(mesh);
       this.types[name] = { mesh, mat, count: 0 };
     }
-    this.dirty = new Set();
   }
 
   addBlock(x, y, z, type) {
@@ -38,6 +52,7 @@ export class VoxelWorld {
     d.count++;
     d.mesh.count = d.count;
     this.dirty.add(type);
+    this.pending.push({ x, y, z, type });
   }
 
   flush() {
@@ -47,5 +62,34 @@ export class VoxelWorld {
       if (d.mesh.instanceColor) d.mesh.instanceColor.needsUpdate = true;
     }
     this.dirty.clear();
+  }
+
+  // Move pending blocks into chunk manager
+  bake() {
+    if (this.pending.length === 0) return;
+    for (const b of this.pending) {
+      if (BAKEABLE.has(b.type)) {
+        this.chunkManager.addBlock(b.x, b.y, b.z, b.type);
+      }
+    }
+    this.pending = [];
+    this.bakeReady = true;
+  }
+
+  // Rebuild dirty chunks (throttled). Free InstancedMesh when done.
+  rebuildChunks() {
+    const moreWork = this.chunkManager.rebuildDirty(2);
+    if (!moreWork && this.bakeReady) {
+      for (const name of BAKEABLE) {
+        const d = this.types[name];
+        d.count = 0;
+        d.mesh.count = 0;
+      }
+      this.bakeReady = false;
+    }
+  }
+
+  get hasPending() {
+    return this.pending.length > 0;
   }
 }
