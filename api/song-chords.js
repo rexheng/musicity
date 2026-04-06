@@ -1,3 +1,17 @@
+const ALLOWED_ORIGINS = [
+  "https://musicity.dev",
+  "https://www.musicity.dev",
+];
+
+function setCors(req, res) {
+  const origin = req.headers.origin;
+  if (ALLOWED_ORIGINS.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+}
+
 const SYSTEM_PROMPT = `You are a music encyclopedia and chord database. The user will name a song (and optionally an artist).
 
 Return ONLY a JSON object with the song's chord progression AND a brief background. No explanation, no markdown, no code fences — just raw JSON.
@@ -30,16 +44,17 @@ Rules:
 - Return ONLY valid JSON. Nothing else.`;
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  setCors(req, res);
 
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST")
     return res.status(405).json({ error: "POST only" });
 
   const { query } = req.body;
-  if (!query) return res.status(400).json({ error: "query required" });
+  if (!query || typeof query !== "string")
+    return res.status(400).json({ error: "query required" });
+  if (query.length > 200)
+    return res.status(400).json({ error: "query too long" });
 
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey)

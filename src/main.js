@@ -26,7 +26,7 @@ import { CameraController } from "./camera-controller.js";
 
 // DOM setup
 (function setupDOM() {
-  document.title = "Voxel Christmas Village";
+  document.title = "Musicity";
 
   const fontLink = document.createElement("link");
   fontLink.href =

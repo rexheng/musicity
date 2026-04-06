@@ -16,6 +16,20 @@ const VALID_PRESETS = [
   "christmas",
 ];
 
+const ALLOWED_ORIGINS = [
+  "https://musicity.dev",
+  "https://www.musicity.dev",
+];
+
+function setCors(req, res) {
+  const origin = req.headers.origin;
+  if (ALLOWED_ORIGINS.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+}
+
 const SYSTEM_PROMPT = `You are a music vibe classifier for a voxel building visualizer.
 
 The user will describe a music style, genre, artist, movie, or mood.
@@ -28,16 +42,17 @@ Pick the closest match. If nothing fits well, pick the closest anyway.
 Respond with only the preset name. No explanation. No punctuation.`;
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  setCors(req, res);
 
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST")
     return res.status(405).json({ error: "POST only" });
 
   const { prompt } = req.body;
-  if (!prompt) return res.status(400).json({ error: "prompt required" });
+  if (!prompt || typeof prompt !== "string")
+    return res.status(400).json({ error: "prompt required" });
+  if (prompt.length > 500)
+    return res.status(400).json({ error: "prompt too long" });
 
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey)
